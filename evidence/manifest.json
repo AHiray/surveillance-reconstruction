@@ -1,0 +1,22 @@
+{
+  "description": "Measured summary outputs copied without recomputation; original benchmarks and later Oregon/context analyses have distinct selection histories.",
+  "files": {
+    "context/comparisons.csv": "3d79359e61235cdd3b14d4f8663452352c0a86b45d6d366b683d7f4d7de591d8",
+    "context/coverage_summary.csv": "a827f6553910cc19281e6fb28516e36981dec112918525582ea1ea45f6ca5070",
+    "context/summaries.csv": "f0b92f327da5695a1e37c5637e1a36586e10531fc1e0041eb0acd08410b108eb",
+    "datasets/cross_site_weekly_pairs.csv": "58ce18ed07eda4f63a2309fc4c35d51763f97bd478c2610749f6f7563611ea01",
+    "datasets/matched_train_test.csv": "bb9fd8de9907e6e9c9052c085c7707f5146a90a0fa805defb24276aa2729a343",
+    "datasets/measurement_properties.json": "9a076fb56053eb2c03cfcd3120ce093b999a923130a1007e9fad164b0bfd4740",
+    "datasets/summary.csv": "b4118c8440caa81f7e26393d5e713e22fd9cd8d64a62ecbe6e50c3b4a69aef98",
+    "development/revise_summary.csv": "cbab1ff75ab2519598770f38e302314a8d64a9754288f36bc14de013b7193385",
+    "development/screen_summary.csv": "43368025f09a8117d5728369c04e9358bf5b819660b15a39d19757b5b3ee350e",
+    "oregon/mae_summary.csv": "27a184b4dddfbdb08d6b3737f18471319c40956b1f897208464015bd073c6eaa",
+    "oregon/paired_alarm_effects.csv": "8db089a8b30f96c5b5d3436e5aad8a09d9185f485b217ee64fb9bb2eac713e4c",
+    "oregon/paired_mae_effects.csv": "60753b3cc15183ee4629c6f4051853266606fd97a00546caedc9c62bb89c1870",
+    "oregon/surveillance_summary.csv": "f5f158952f7b6f43d51ed8a76226cbc5eb92c31d534f7ca024b3d5c91f18f58a",
+    "original/mae_summary.csv": "1e3f9255ad003cb629058b27b7090ece48050f9ba1e7bd23860c888aa399a307",
+    "original/paired_mae_effects.csv": "c9349df7bc01583d0791451443e0738da0c29bc2bd14389cf5f4741aff4dd29d",
+    "original/surveillance_summary.csv": "ae55a836c98aa3dfa7a49d64f31b870426a9702457e8c768528fa9f4d75947d1",
+    "context/per_site.csv": "a4804d93f422b24db6198a8b5a7f68431570a3e366c46184452644270a8add57"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "common_context_persistence_alarm_decisions": {
+    "112": {
+      "changed_alarm_decisions": {
+        "fixed_ratio_1.25": 0,
+        "frozen_calibrated": 0
+      },
+      "evaluable_origins": 7484
+    },
+    "28": {
+      "changed_alarm_decisions": {
+        "fixed_ratio_1.25": 0,
+        "frozen_calibrated": 0
+      },
+      "evaluable_origins": 7484
+    },
+    "56": {
+      "changed_alarm_decisions": {
+        "fixed_ratio_1.25": 0,
+        "frozen_calibrated": 0
+      },
+      "evaluable_origins": 7484
+    }
+  },
+  "common_context_persistence_forecast_parity": {
+    "changed_origin_context_pairs": 14955,
+    "common_origins_including_warmup": 27319,
+    "equality": "Exact CDC/Stanford; Swiss equals precisely float32 rounding of original float64 baseline",
+    "forecast_values_compared": 1147398,
+    "maximum_concentration_relative_difference": 5.48605188023109e-07,
+    "maximum_log_prediction_difference": 2.3825461159532324e-07,
+    "runs": 357
+  },
+  "common_context_persistence_score_parity": {
+    "112": {
+      "full_key_coverage": true,
+      "maximum_absolute_difference": {
+        "actual_rise": 0.0,
+        "mae": 2.3505640905918668e-07,
+        "n_targets": 0.0,
+        "risk_ratio": 2.251933496566494e-06,
+        "signed_error": 2.3733015019899995e-07,
+        "trend_valid": 0.0
+      },
+      "rows": 9803,
+      "tolerances": {
+        "mae": {
+          "atol": 2.3825561159532324e-07,
+          "rtol": 0
+        },
+        "risk_ratio": {
+          "atol": 1e-12,
+          "rtol": 5.48606188023109e-07
+        },
+        "signed_error": {
+          "atol": 2.3825561159532324e-07,
+          "rtol": 0
+        }
+      },
+      "values_checked": [
+        "mae",
+        "signed_error",
+        "risk_ratio",
+        "n_targets",
+        "trend_valid",
+        "actual_rise"
+      ]
+    },
+    "28": {
+      "full_key_coverage": true,
+      "maximum_absolute_difference": {
+        "actual_rise": 0.0,
+        "mae": 2.3505640905918668e-07,
+        "n_targets": 0.0,
+        "risk_ratio": 2.251933496566494e-06,
+        "signed_error": 2.3733015019899995e-07,
+        "trend_valid": 0.0
+      },
+      "rows": 9803,
+      "tolerances": {
+        "mae": {
+          "atol": 2.3825561159532324e-07,
+          "rtol": 0
+        },
+        "risk_ratio": {
+          "atol": 1e-12,
+          "rtol": 5.48606188023109e-07
+        },
+        "signed_error": {
+          "atol": 2.3825561159532324e-07,
+          "rtol": 0
+        }
+      },
+      "values_checked": [
+        "mae",
+        "signed_error",
+        "risk_ratio",
+        "n_targets",
+        "trend_valid",
+        "actual_rise"
+      ]
+    },
+    "56": {
+      "full_key_coverage": true,
+      "maximum_absolute_difference": {
+        "actual_rise": 0.0,
+        "mae": 2.3505640905918668e-07,
+        "n_targets": 0.0,
+        "risk_ratio": 2.251933496566494e-06,
+        "signed_error": 2.3733015019899995e-07,
+        "trend_valid": 0.0
+      },
+      "rows": 9803,
+      "tolerances": {
+        "mae": {
+          "atol": 2.3825561159532324e-07,
+          "rtol": 0
+        },
+        "risk_ratio": {
+          "atol": 1e-12,
+          "rtol": 5.48606188023109e-07
+        },
+        "signed_error": {
+          "atol": 2.3825561159532324e-07,
+          "rtol": 0
+        }
+      },
+      "values_checked": [
+        "mae",
+        "signed_error",
+        "risk_ratio",
+        "n_targets",
+        "trend_valid",
+        "actual_rise"
+      ]
+    }
+  },
+  "completed": "2026-11-04T02:16:49.885287+00:00",
+  "generation_artifacts_checked": 2861,
+  "generation_code_hashes_match": true,
+  "historical_protected_files_checked": 1907,
+  "historical_protected_files_unchanged": true,
+  "input_sha256": {
+    "confirmation_results": "13fee7ba9f7902be639ebc4eb43e469de2a2788f3c2cb5bf97d5bd94bde4e50d",
+    "manifest.json": "7c02b764a6ff60b0146f9cb9031ad0ef87f1df6b076e44ccdad64d837deb0543",
+    "original_results": "2c6311b845c471f355ebcc3106120c23519061624f73016d655f0a14c56b00e8",
+    "origins.csv.gz": "ac99ec3cea82467bf08878012fd6b7c332b9f9177147b6f163be3107109eafe7"
+  },
+  "selection_hash_matches": true,
+  "source_result_parity_256": {
+    "oregon": {
+      "full_key_coverage": true,
+      "maximum_absolute_difference": {
+        "actual_rise": 0.0,
+        "mae": 0.0,
+        "n_targets": 0.0,
+        "risk_ratio": 0.0,
+        "signed_error": 0.0,
+        "trend_valid": 0.0
+      },
+      "rows": 49248,
+      "tolerances": {
+        "default": {
+          "atol": 1e-10,
+          "rtol": 1e-10
+        }
+      },
+      "values_checked": [
+        "mae",
+        "signed_error",
+        "risk_ratio",
+        "n_targets",
+        "trend_valid",
+        "actual_rise"
+      ]
+    },
+    "original": {
+      "full_key_coverage": true,
+      "maximum_absolute_difference": {
+        "actual_rise": 0.0,
+        "mae": 0.0,
+        "n_targets": 0.0,
+        "risk_ratio": 0.0,
+        "signed_error": 0.0,
+        "trend_valid": 0.0
+      },
+      "rows": 64980,
+      "tolerances": {
+        "default": {
+          "atol": 1e-10,
+          "rtol": 1e-10
+        }
+      },
+      "values_checked": [
+        "mae",
+        "signed_error",
+        "risk_ratio",
+        "n_targets",
+        "trend_valid",
+        "actual_rise"
+      ]
+    }
+  },
+  "status": "passed",
+  "unit_tests": {
+    "evidence": "Full-suite count supplied by coordinating agent; not rerun by this verifier",
+    "passed": 89
+  },
+  "verifier_sha256": "e9270cb93c2044d893adc625caa3e026c8b0177292025f4ae644ba806dfe0b11"
+}

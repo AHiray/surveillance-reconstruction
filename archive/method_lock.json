@@ -1,0 +1,66 @@
+{
+  "status": "locked_before_refit_and_new_outcomes",
+  "created_at_utc": "2026-11-03T20:07:23.977440+00:00",
+  "primary_method": "utility_diverse",
+  "secondary_method": "bias_diverse",
+  "primary_scenario": "weekly",
+  "secondary_scenarios": [
+    "native",
+    "outage"
+  ],
+  "horizon": 14,
+  "lag": 0,
+  "selection_basis": "Later-validation development audit only. No transfer audit or original test scores of these new variants examined. All original tests were previously examined for earlier methods; this is an exploratory development program.",
+  "reason": "For CDC, utility selection increases audit calibrated sensitivity and lowers FPR versus Kalman in all three conditions, while retaining some MAE benefit over pure native-missing Chronos in weekly/outage. Native-missing Chronos remains a particularly strong control, sometimes matching or beating the blend. Bias correction gives the best CDC MAE among tested new variants but does not establish improved alerts and worsens Swiss/San Jose results; retain as secondary accuracy tradeoff.",
+  "fit_rule": "Refit all predeclared grids on complete original development validation only, using run_ideation.py refit. No new-site global tuning. Same calibrated alarm opportunity for all controls. FPR budget applies to fitting only.",
+  "comparison_rule": "Primary weekly confirmation compares sensitivity and false-positive rate jointly at frozen learned thresholds against Kalman and native-missing Chronos, plus original FGR. Higher sensitivity alone is insufficient if FPR rises. All conditions and comparator outcomes reported; MAE is separate. Native and outage are secondary robustness. Descriptive paired intervals are not multiplicity-adjusted significance claims.",
+  "control_methods": [
+    "fgr4",
+    "equal4",
+    "kalman",
+    "chronos_missing",
+    "persistence",
+    "static_diverse",
+    "shrunk_unique"
+  ],
+  "confirmation_methods": [
+    "utility_diverse",
+    "bias_diverse",
+    "fgr4",
+    "equal4",
+    "kalman",
+    "chronos_missing",
+    "persistence",
+    "static_diverse",
+    "shrunk_unique"
+  ],
+  "confirmation": {
+    "cohort_ids": [
+      "cdc_1738_0dbefc03",
+      "cdc_1732_644e4bdf",
+      "cdc_1735_2925e29d",
+      "cdc_1747_31c5e495",
+      "cdc_1757_95a0d9a0",
+      "cdc_1731_d75e2949",
+      "cdc_1722_cc1e724e",
+      "cdc_1746_9fae44ef",
+      "cdc_1733_660c1d74",
+      "cdc_1728_7661c9d1"
+    ],
+    "snapshot_end": "2026-10-27",
+    "test_start": "2025-01-01",
+    "metadata_sha256": "d23b67634bc7f4a62abe2241e392c25c2c877492aa2fe87746694c68997d288d",
+    "no_replacement": true,
+    "no_global_retuning": true,
+    "local_online_feedback": "Only exact retained reports after release; full horizon maturity; unchanged feedback code."
+  },
+  "inputs": {
+    "protocol": "ce1095536d9231b1ae42cd572f49a4ebd731d1ae75a5933e51dd7872fb39b37b",
+    "config": "254902350774c6427536e6013fc18a323e6cb1e4f566a68100d8f871ebf008c6",
+    "round1": "304a83ed2d7c8db4f82ffdcfbaa91f968498af21aed052f7312e1526c3569c31",
+    "round2": "3811966a4c0120e356e1a3233ad9370e46d1a841d8b4adaf47d51d8b5531fc9b",
+    "round2plan": "534a6822851f4769e8202ae642d7d4a61b2540a841c115120f38dd5c2eb51df4",
+    "driver": "eec1f3241420244f0aaf24cc9fd9c15e9c3b69cd889d90c219230d7178b7d1c7",
+    "methods": "d2db7013f11e566c5f2d2e485ba6c170532052c50145c5926beccf3e06ff05d5"
+  }
+}

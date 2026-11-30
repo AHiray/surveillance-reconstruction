@@ -1,0 +1,17 @@
+{
+  "offline_unit_tests": 77,
+  "unit_tests_passed": true,
+  "synthetic_demo": "passed",
+  "evidence_hash_verification_and_paper_regeneration": "passed",
+  "pdf_pages": {
+    "main": 5,
+    "supplement": 7
+  },
+  "full_inference_rerun": false,
+  "scientific_source_unchanged": true,
+  "extracted_archive_unit_tests": 77,
+  "extracted_archive_demo_and_paper_regeneration": "passed",
+  "extracted_overleaf_compilation": "passed",
+  "portable_plot_cache_path": true,
+  "cross_site_aggregate_checks": 54
+}

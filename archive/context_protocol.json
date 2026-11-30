@@ -1,0 +1,40 @@
+{
+  "baseline_days": 14,
+  "code_sha256": {
+    "context_components.py": "6cd8025893537ef8de1df8aa86dae2e7a6b6cc77811c079413112abe350ac665",
+    "run_context_sensitivity.py": "93bac6143904df5f7c21019df7d26a71e5ece0b38859a2950dea4f4aa7ac81d9"
+  },
+  "comparison": "All methods receive same truncated history. Primary common-origin intersection across four lengths; secondary available-origin results and coverage.",
+  "context_days": [
+    28,
+    56,
+    112,
+    256
+  ],
+  "feedback_days": 84,
+  "horizon": 14,
+  "lag": 0,
+  "maximum_staleness_days": 42,
+  "methods": [
+    "fgr4",
+    "equal4",
+    "chronos_missing",
+    "kalman",
+    "persistence",
+    "static_diverse",
+    "shrunk_unique",
+    "bias_diverse",
+    "utility_diverse"
+  ],
+  "minimum_visible_samples": 3,
+  "parameters": "Frozen original refit parameters and thresholds; no new tuning",
+  "scenarios": [
+    "native",
+    "weekly",
+    "outage"
+  ],
+  "seeds": "Native0; weekly/outage0,1,2",
+  "selection_sha256": "f6bef12d0237b131e30b1101c752d229fd97596db1f367514fda539e8c9c4281",
+  "short_window_reason": "Four-week wastewater feature precedent; adapted sequence length, not claimed optimal",
+  "status": "Exploratory sensitivity on previously inspected data; not new confirmation"
+}

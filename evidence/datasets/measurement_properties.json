@@ -1,0 +1,19 @@
+{
+  "san_jose": {
+    "raw_vs_normalized_log_correlation": 0.9486532536520367,
+    "raw_log_sd": 0.6032387129280339,
+    "normalized_log_sd": 0.6110621089040116,
+    "pmmov_log_sd": 0.1947166101336022,
+    "median_abs_daily_change_raw": 0.15202792823765865,
+    "median_abs_daily_change_normalized": 0.15012228262654936
+  },
+  "swiss": {
+    "reported_zero_days": 19,
+    "valid_flow_days": 5523,
+    "repeated_positive_days": 5098,
+    "replicate_cv_median": 0.09439553013428174,
+    "replicate_cv_p90": 0.33046787937671124,
+    "median_site_flow_p90_p10": 2.438434681280961,
+    "sites": 14
+  }
+}

@@ -1,0 +1,1883 @@
+{
+  "cdc|native": {
+    "kalman": {
+      "parameters": {
+        "q": 0.01
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.12033818577936226,
+        "fit_fpr": 0.07789817171650378,
+        "positive_origins": 124,
+        "negative_origins": 279
+      }
+    },
+    "chronos_missing": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.1935478736949325,
+        "fit_fpr": 0.05898932041746051,
+        "positive_origins": 124,
+        "negative_origins": 279
+      }
+    },
+    "persistence": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.1170528817587641,
+        "fit_fpr": 0.0893794657635873,
+        "positive_origins": 124,
+        "negative_origins": 279
+      }
+    },
+    "damped_trend": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 3.0,
+        "available": true,
+        "fit_sensitivity": 0.08630174291938998,
+        "fit_fpr": 0.0583730022437752,
+        "positive_origins": 124,
+        "negative_origins": 279
+      }
+    },
+    "trend_plain": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 4.0,
+        "available": true,
+        "fit_sensitivity": 0.03562091503267974,
+        "fit_fpr": 0.06136078204314918,
+        "positive_origins": 124,
+        "negative_origins": 279
+      }
+    },
+    "trend_robust": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 4.0,
+        "available": true,
+        "fit_sensitivity": 0.08244631185807655,
+        "fit_fpr": 0.05911962042698758,
+        "positive_origins": 124,
+        "negative_origins": 279
+      }
+    },
+    "equal4": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.19081253713606658,
+        "fit_fpr": 0.08994516062752778,
+        "positive_origins": 124,
+        "negative_origins": 279
+      }
+    },
+    "median": {
+      "parameters": {
+        "window": 14
+      },
+      "calibration": {
+        "threshold": "infinity",
+        "available": true,
+        "fit_sensitivity": 0.0,
+        "fit_fpr": 0.0,
+        "positive_origins": 124,
+        "negative_origins": 279
+      }
+    },
+    "fgr4": {
+      "parameters": {
+        "eta": 8.0
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.1635818974054268,
+        "fit_fpr": 0.08290857581316519,
+        "positive_origins": 124,
+        "negative_origins": 279
+      }
+    },
+    "equal_diverse": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.5
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.14070855614973263,
+        "fit_fpr": 0.0524976147711655,
+        "positive_origins": 124,
+        "negative_origins": 279
+      }
+    },
+    "static_diverse": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.15675133689839574,
+        "fit_fpr": 0.08517474176481296,
+        "positive_origins": 124,
+        "negative_origins": 279
+      }
+    },
+    "adaptive_origin": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.5,
+        "eta": 2.0
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.1467691622103387,
+        "fit_fpr": 0.04764359421666184,
+        "positive_origins": 124,
+        "negative_origins": 279
+      }
+    },
+    "adaptive_unique": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.5,
+        "eta": 2.0
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.1506907308377897,
+        "fit_fpr": 0.045228135279463774,
+        "positive_origins": 124,
+        "negative_origins": 279
+      }
+    },
+    "shrunk_unique": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.25,
+        "eta": 8.0,
+        "tau": 4.0
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.15119578134284017,
+        "fit_fpr": 0.048700357501686,
+        "positive_origins": 124,
+        "negative_origins": 279
+      }
+    },
+    "bias_diverse": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.08901762725292137,
+        "fit_fpr": 0.05178442462322452,
+        "positive_origins": 124,
+        "negative_origins": 279
+      }
+    },
+    "utility_diverse": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.75
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.19898459383753503,
+        "fit_fpr": 0.058309972591373556,
+        "positive_origins": 124,
+        "negative_origins": 279
+      }
+    }
+  },
+  "cdc|weekly": {
+    "kalman": {
+      "parameters": {
+        "q": 0.01
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.15726212603663586,
+        "fit_fpr": 0.089948468589667,
+        "positive_origins": 138,
+        "negative_origins": 289
+      }
+    },
+    "chronos_missing": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.2005608425706465,
+        "fit_fpr": 0.07469450153830186,
+        "positive_origins": 138,
+        "negative_origins": 289
+      }
+    },
+    "persistence": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.09435150905739141,
+        "fit_fpr": 0.08704448313573027,
+        "positive_origins": 138,
+        "negative_origins": 289
+      }
+    },
+    "damped_trend": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 3.0,
+        "available": true,
+        "fit_sensitivity": 0.04674218845787473,
+        "fit_fpr": 0.07771053148251428,
+        "positive_origins": 138,
+        "negative_origins": 289
+      }
+    },
+    "trend_plain": {
+      "parameters": {},
+      "calibration": {
+        "threshold": "infinity",
+        "available": true,
+        "fit_sensitivity": 0.0,
+        "fit_fpr": 0.0,
+        "positive_origins": 138,
+        "negative_origins": 289
+      }
+    },
+    "trend_robust": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 4.0,
+        "available": true,
+        "fit_sensitivity": 0.03817021758198229,
+        "fit_fpr": 0.09567320622839098,
+        "positive_origins": 138,
+        "negative_origins": 289
+      }
+    },
+    "equal4": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.11467112589661607,
+        "fit_fpr": 0.08603340514974975,
+        "positive_origins": 138,
+        "negative_origins": 289
+      }
+    },
+    "median": {
+      "parameters": {
+        "window": 14
+      },
+      "calibration": {
+        "threshold": "infinity",
+        "available": true,
+        "fit_sensitivity": 0.0,
+        "fit_fpr": 0.0,
+        "positive_origins": 138,
+        "negative_origins": 289
+      }
+    },
+    "fgr4": {
+      "parameters": {
+        "eta": 32.0
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.10696795035030328,
+        "fit_fpr": 0.04471842564964863,
+        "positive_origins": 138,
+        "negative_origins": 289
+      }
+    },
+    "equal_diverse": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.5
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.16111518655636303,
+        "fit_fpr": 0.05593399886777503,
+        "positive_origins": 138,
+        "negative_origins": 289
+      }
+    },
+    "static_diverse": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.13313507117428683,
+        "fit_fpr": 0.03724128701144762,
+        "positive_origins": 138,
+        "negative_origins": 289
+      }
+    },
+    "adaptive_origin": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.5,
+        "eta": 2.0
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.17037444581562228,
+        "fit_fpr": 0.05955124447777427,
+        "positive_origins": 138,
+        "negative_origins": 289
+      }
+    },
+    "adaptive_unique": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.5,
+        "eta": 2.0
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.16759666803784454,
+        "fit_fpr": 0.060964863065305894,
+        "positive_origins": 138,
+        "negative_origins": 289
+      }
+    },
+    "shrunk_unique": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.25,
+        "eta": 2.0,
+        "tau": 4.0
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.1750090269207916,
+        "fit_fpr": 0.07781058041826962,
+        "positive_origins": 138,
+        "negative_origins": 289
+      }
+    },
+    "bias_diverse": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.12509042156100977,
+        "fit_fpr": 0.0704174566020909,
+        "positive_origins": 138,
+        "negative_origins": 289
+      }
+    },
+    "utility_diverse": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.75
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.21967694796126166,
+        "fit_fpr": 0.0716158752903922,
+        "positive_origins": 138,
+        "negative_origins": 289
+      }
+    }
+  },
+  "cdc|outage": {
+    "kalman": {
+      "parameters": {
+        "q": 0.01
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.13254985754985754,
+        "fit_fpr": 0.0744746048383151,
+        "positive_origins": 135,
+        "negative_origins": 279
+      }
+    },
+    "chronos_missing": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.18956154956154955,
+        "fit_fpr": 0.07199973474607185,
+        "positive_origins": 135,
+        "negative_origins": 279
+      }
+    },
+    "persistence": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.11733488733488733,
+        "fit_fpr": 0.08060119078769433,
+        "positive_origins": 135,
+        "negative_origins": 279
+      }
+    },
+    "damped_trend": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 3.0,
+        "available": true,
+        "fit_sensitivity": 0.11133422133422134,
+        "fit_fpr": 0.07973860269677509,
+        "positive_origins": 135,
+        "negative_origins": 279
+      }
+    },
+    "trend_plain": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 4.0,
+        "available": true,
+        "fit_sensitivity": 0.07963443963443964,
+        "fit_fpr": 0.09596483854368715,
+        "positive_origins": 135,
+        "negative_origins": 279
+      }
+    },
+    "trend_robust": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 3.0,
+        "available": true,
+        "fit_sensitivity": 0.09560920560920559,
+        "fit_fpr": 0.09283642004184015,
+        "positive_origins": 135,
+        "negative_origins": 279
+      }
+    },
+    "equal4": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.08854941354941355,
+        "fit_fpr": 0.051030021391295005,
+        "positive_origins": 135,
+        "negative_origins": 279
+      }
+    },
+    "median": {
+      "parameters": {
+        "window": 28
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.08892570392570393,
+        "fit_fpr": 0.07752903149066008,
+        "positive_origins": 135,
+        "negative_origins": 279
+      }
+    },
+    "fgr4": {
+      "parameters": {
+        "eta": 8.0
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.10477836977836977,
+        "fit_fpr": 0.05725526253282392,
+        "positive_origins": 135,
+        "negative_origins": 279
+      }
+    },
+    "equal_diverse": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.5
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.14471916971916973,
+        "fit_fpr": 0.0544005910391459,
+        "positive_origins": 135,
+        "negative_origins": 279
+      }
+    },
+    "static_diverse": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.15786676286676288,
+        "fit_fpr": 0.09435804495309336,
+        "positive_origins": 135,
+        "negative_origins": 279
+      }
+    },
+    "adaptive_origin": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.5,
+        "eta": 2.0
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.13941188441188443,
+        "fit_fpr": 0.054621281654573355,
+        "positive_origins": 135,
+        "negative_origins": 279
+      }
+    },
+    "adaptive_unique": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.5,
+        "eta": 2.0
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.17365079365079364,
+        "fit_fpr": 0.09948790232946637,
+        "positive_origins": 135,
+        "negative_origins": 279
+      }
+    },
+    "shrunk_unique": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.25,
+        "eta": 2.0,
+        "tau": 4.0
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.14028138528138528,
+        "fit_fpr": 0.054693194351423585,
+        "positive_origins": 135,
+        "negative_origins": 279
+      }
+    },
+    "bias_diverse": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.1092940392940393,
+        "fit_fpr": 0.05114213646405433,
+        "positive_origins": 135,
+        "negative_origins": 279
+      }
+    },
+    "utility_diverse": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 1.0
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.18956154956154955,
+        "fit_fpr": 0.07199973474607185,
+        "positive_origins": 135,
+        "negative_origins": 279
+      }
+    }
+  },
+  "stanford|native": {
+    "kalman": {
+      "parameters": {
+        "q": 0.1
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.5384615384615384,
+        "fit_fpr": 0.0,
+        "positive_origins": 13,
+        "negative_origins": 11
+      }
+    },
+    "chronos_missing": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.38461538461538464,
+        "fit_fpr": 0.0,
+        "positive_origins": 13,
+        "negative_origins": 11
+      }
+    },
+    "persistence": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 0.75,
+        "available": true,
+        "fit_sensitivity": 0.7692307692307693,
+        "fit_fpr": 0.09090909090909091,
+        "positive_origins": 13,
+        "negative_origins": 11
+      }
+    },
+    "damped_trend": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.46153846153846156,
+        "fit_fpr": 0.0,
+        "positive_origins": 13,
+        "negative_origins": 11
+      }
+    },
+    "trend_plain": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.6153846153846154,
+        "fit_fpr": 0.09090909090909091,
+        "positive_origins": 13,
+        "negative_origins": 11
+      }
+    },
+    "trend_robust": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 2.0,
+        "available": true,
+        "fit_sensitivity": 0.23076923076923078,
+        "fit_fpr": 0.09090909090909091,
+        "positive_origins": 13,
+        "negative_origins": 11
+      }
+    },
+    "equal4": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.38461538461538464,
+        "fit_fpr": 0.0,
+        "positive_origins": 13,
+        "negative_origins": 11
+      }
+    },
+    "median": {
+      "parameters": {
+        "window": 7
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.15384615384615385,
+        "fit_fpr": 0.09090909090909091,
+        "positive_origins": 13,
+        "negative_origins": 11
+      }
+    },
+    "fgr4": {
+      "parameters": {
+        "eta": 0.5
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.38461538461538464,
+        "fit_fpr": 0.0,
+        "positive_origins": 13,
+        "negative_origins": 11
+      }
+    },
+    "equal_diverse": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.5
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.5384615384615384,
+        "fit_fpr": 0.0,
+        "positive_origins": 13,
+        "negative_origins": 11
+      }
+    },
+    "static_diverse": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 1.0
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.38461538461538464,
+        "fit_fpr": 0.0,
+        "positive_origins": 13,
+        "negative_origins": 11
+      }
+    },
+    "adaptive_origin": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.5,
+        "eta": 0.5
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.5384615384615384,
+        "fit_fpr": 0.0,
+        "positive_origins": 13,
+        "negative_origins": 11
+      }
+    },
+    "adaptive_unique": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.5,
+        "eta": 0.5
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.5384615384615384,
+        "fit_fpr": 0.0,
+        "positive_origins": 13,
+        "negative_origins": 11
+      }
+    },
+    "shrunk_unique": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 1.0,
+        "eta": 0.5,
+        "tau": 12.0
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.5384615384615384,
+        "fit_fpr": 0.0,
+        "positive_origins": 13,
+        "negative_origins": 11
+      }
+    },
+    "bias_diverse": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 1.0
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.23076923076923078,
+        "fit_fpr": 0.0,
+        "positive_origins": 13,
+        "negative_origins": 11
+      }
+    },
+    "utility_diverse": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.75
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.6153846153846154,
+        "fit_fpr": 0.09090909090909091,
+        "positive_origins": 13,
+        "negative_origins": 11
+      }
+    }
+  },
+  "stanford|weekly": {
+    "kalman": {
+      "parameters": {
+        "q": 1.0
+      },
+      "calibration": {
+        "threshold": "infinity",
+        "available": true,
+        "fit_sensitivity": 0.0,
+        "fit_fpr": 0.0,
+        "positive_origins": 16,
+        "negative_origins": 16
+      }
+    },
+    "chronos_missing": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.0,
+        "available": true,
+        "fit_sensitivity": 0.3625,
+        "fit_fpr": 0.06845238095238095,
+        "positive_origins": 16,
+        "negative_origins": 16
+      }
+    },
+    "persistence": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.13749999999999998,
+        "fit_fpr": 0.041666666666666664,
+        "positive_origins": 16,
+        "negative_origins": 16
+      }
+    },
+    "damped_trend": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 3.0,
+        "available": true,
+        "fit_sensitivity": 0.03333333333333333,
+        "fit_fpr": 0.0625,
+        "positive_origins": 16,
+        "negative_origins": 16
+      }
+    },
+    "trend_plain": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 4.0,
+        "available": true,
+        "fit_sensitivity": 0.0625,
+        "fit_fpr": 0.0625,
+        "positive_origins": 16,
+        "negative_origins": 16
+      }
+    },
+    "trend_robust": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 4.0,
+        "available": true,
+        "fit_sensitivity": 0.020833333333333332,
+        "fit_fpr": 0.0625,
+        "positive_origins": 16,
+        "negative_origins": 16
+      }
+    },
+    "equal4": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.25,
+        "fit_fpr": 0.020833333333333332,
+        "positive_origins": 16,
+        "negative_origins": 16
+      }
+    },
+    "median": {
+      "parameters": {
+        "window": 7
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.13749999999999998,
+        "fit_fpr": 0.041666666666666664,
+        "positive_origins": 16,
+        "negative_origins": 16
+      }
+    },
+    "fgr4": {
+      "parameters": {
+        "eta": 0.5
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.25,
+        "fit_fpr": 0.020833333333333332,
+        "positive_origins": 16,
+        "negative_origins": 16
+      }
+    },
+    "equal_diverse": {
+      "parameters": {
+        "q": 1.0,
+        "alpha": 0.5
+      },
+      "calibration": {
+        "threshold": 1.0,
+        "available": true,
+        "fit_sensitivity": 0.3958333333333333,
+        "fit_fpr": 0.020833333333333332,
+        "positive_origins": 16,
+        "negative_origins": 16
+      }
+    },
+    "static_diverse": {
+      "parameters": {
+        "q": 1.0,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.0,
+        "available": true,
+        "fit_sensitivity": 0.65,
+        "fit_fpr": 0.0625,
+        "positive_origins": 16,
+        "negative_origins": 16
+      }
+    },
+    "adaptive_origin": {
+      "parameters": {
+        "q": 1.0,
+        "alpha": 0.5,
+        "eta": 0.5
+      },
+      "calibration": {
+        "threshold": 1.0,
+        "available": true,
+        "fit_sensitivity": 0.3958333333333333,
+        "fit_fpr": 0.020833333333333332,
+        "positive_origins": 16,
+        "negative_origins": 16
+      }
+    },
+    "adaptive_unique": {
+      "parameters": {
+        "q": 1.0,
+        "alpha": 0.5,
+        "eta": 0.5
+      },
+      "calibration": {
+        "threshold": 1.0,
+        "available": true,
+        "fit_sensitivity": 0.3958333333333333,
+        "fit_fpr": 0.020833333333333332,
+        "positive_origins": 16,
+        "negative_origins": 16
+      }
+    },
+    "shrunk_unique": {
+      "parameters": {
+        "q": 1.0,
+        "alpha": 0.25,
+        "eta": 0.5,
+        "tau": 12.0
+      },
+      "calibration": {
+        "threshold": 1.0,
+        "available": true,
+        "fit_sensitivity": 0.5208333333333334,
+        "fit_fpr": 0.0625,
+        "positive_origins": 16,
+        "negative_origins": 16
+      }
+    },
+    "bias_diverse": {
+      "parameters": {
+        "q": 1.0,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.25416666666666665,
+        "fit_fpr": 0.020833333333333332,
+        "positive_origins": 16,
+        "negative_origins": 16
+      }
+    },
+    "utility_diverse": {
+      "parameters": {
+        "q": 1.0,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.0,
+        "available": true,
+        "fit_sensitivity": 0.65,
+        "fit_fpr": 0.0625,
+        "positive_origins": 16,
+        "negative_origins": 16
+      }
+    }
+  },
+  "stanford|outage": {
+    "kalman": {
+      "parameters": {
+        "q": 1.0
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.5944444444444444,
+        "fit_fpr": 0.06666666666666667,
+        "positive_origins": 13,
+        "negative_origins": 12
+      }
+    },
+    "chronos_missing": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.37777777777777777,
+        "fit_fpr": 0.03333333333333333,
+        "positive_origins": 13,
+        "negative_origins": 12
+      }
+    },
+    "persistence": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.4777777777777778,
+        "fit_fpr": 0.09444444444444444,
+        "positive_origins": 13,
+        "negative_origins": 12
+      }
+    },
+    "damped_trend": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.5333333333333333,
+        "fit_fpr": 0.10000000000000002,
+        "positive_origins": 13,
+        "negative_origins": 12
+      }
+    },
+    "trend_plain": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 3.0,
+        "available": true,
+        "fit_sensitivity": 0.22777777777777777,
+        "fit_fpr": 0.10000000000000002,
+        "positive_origins": 13,
+        "negative_origins": 12
+      }
+    },
+    "trend_robust": {
+      "parameters": {},
+      "calibration": {
+        "threshold": "infinity",
+        "available": true,
+        "fit_sensitivity": 0.0,
+        "fit_fpr": 0.0,
+        "positive_origins": 13,
+        "negative_origins": 12
+      }
+    },
+    "equal4": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.45,
+        "fit_fpr": 0.09444444444444444,
+        "positive_origins": 13,
+        "negative_origins": 12
+      }
+    },
+    "median": {
+      "parameters": {
+        "window": 7
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.22777777777777777,
+        "fit_fpr": 0.06666666666666667,
+        "positive_origins": 13,
+        "negative_origins": 12
+      }
+    },
+    "fgr4": {
+      "parameters": {
+        "eta": 32.0
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.6277777777777778,
+        "fit_fpr": 0.09444444444444444,
+        "positive_origins": 13,
+        "negative_origins": 12
+      }
+    },
+    "equal_diverse": {
+      "parameters": {
+        "q": 1.0,
+        "alpha": 0.5
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.5333333333333333,
+        "fit_fpr": 0.08888888888888889,
+        "positive_origins": 13,
+        "negative_origins": 12
+      }
+    },
+    "static_diverse": {
+      "parameters": {
+        "q": 1.0,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.5944444444444444,
+        "fit_fpr": 0.09444444444444444,
+        "positive_origins": 13,
+        "negative_origins": 12
+      }
+    },
+    "adaptive_origin": {
+      "parameters": {
+        "q": 1.0,
+        "alpha": 0.5,
+        "eta": 0.5
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.5,
+        "fit_fpr": 0.08888888888888889,
+        "positive_origins": 13,
+        "negative_origins": 12
+      }
+    },
+    "adaptive_unique": {
+      "parameters": {
+        "q": 1.0,
+        "alpha": 0.5,
+        "eta": 0.5
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.5333333333333333,
+        "fit_fpr": 0.08888888888888889,
+        "positive_origins": 13,
+        "negative_origins": 12
+      }
+    },
+    "shrunk_unique": {
+      "parameters": {
+        "q": 1.0,
+        "alpha": 0.25,
+        "eta": 0.5,
+        "tau": 12.0
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.5666666666666667,
+        "fit_fpr": 0.08888888888888889,
+        "positive_origins": 13,
+        "negative_origins": 12
+      }
+    },
+    "bias_diverse": {
+      "parameters": {
+        "q": 1.0,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.29444444444444445,
+        "fit_fpr": 0.06666666666666667,
+        "positive_origins": 13,
+        "negative_origins": 12
+      }
+    },
+    "utility_diverse": {
+      "parameters": {
+        "q": 1.0,
+        "alpha": 0.0
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.5944444444444444,
+        "fit_fpr": 0.06666666666666667,
+        "positive_origins": 13,
+        "negative_origins": 12
+      }
+    }
+  },
+  "swiss|native": {
+    "kalman": {
+      "parameters": {
+        "q": 0.01
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.0736111111111111,
+        "fit_fpr": 0.048481051112630055,
+        "positive_origins": 65,
+        "negative_origins": 154
+      }
+    },
+    "chronos_missing": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 2.0,
+        "available": true,
+        "fit_sensitivity": 0.07833333333333332,
+        "fit_fpr": 0.072252886002886,
+        "positive_origins": 65,
+        "negative_origins": 154
+      }
+    },
+    "persistence": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 2.0,
+        "available": true,
+        "fit_sensitivity": 0.05472222222222223,
+        "fit_fpr": 0.04009341535657325,
+        "positive_origins": 65,
+        "negative_origins": 154
+      }
+    },
+    "damped_trend": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 2.0,
+        "available": true,
+        "fit_sensitivity": 0.11817460317460318,
+        "fit_fpr": 0.08400575301891092,
+        "positive_origins": 65,
+        "negative_origins": 154
+      }
+    },
+    "trend_plain": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 2.0,
+        "available": true,
+        "fit_sensitivity": 0.13980158730158732,
+        "fit_fpr": 0.08070688083845978,
+        "positive_origins": 65,
+        "negative_origins": 154
+      }
+    },
+    "trend_robust": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 2.0,
+        "available": true,
+        "fit_sensitivity": 0.13980158730158732,
+        "fit_fpr": 0.08140132528290422,
+        "positive_origins": 65,
+        "negative_origins": 154
+      }
+    },
+    "equal4": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.08833333333333333,
+        "fit_fpr": 0.0591159717475507,
+        "positive_origins": 65,
+        "negative_origins": 154
+      }
+    },
+    "median": {
+      "parameters": {
+        "window": 14
+      },
+      "calibration": {
+        "threshold": "infinity",
+        "available": true,
+        "fit_sensitivity": 0.0,
+        "fit_fpr": 0.0,
+        "positive_origins": 65,
+        "negative_origins": 154
+      }
+    },
+    "fgr4": {
+      "parameters": {
+        "eta": 32.0
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.07166666666666666,
+        "fit_fpr": 0.05266755904913799,
+        "positive_origins": 65,
+        "negative_origins": 154
+      }
+    },
+    "equal_diverse": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.5
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.049166666666666664,
+        "fit_fpr": 0.0431024531024531,
+        "positive_origins": 65,
+        "negative_origins": 154
+      }
+    },
+    "static_diverse": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.08928571428571429,
+        "fit_fpr": 0.03260803523961418,
+        "positive_origins": 65,
+        "negative_origins": 154
+      }
+    },
+    "adaptive_origin": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.5,
+        "eta": 0.5
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.0325,
+        "fit_fpr": 0.026868686868686865,
+        "positive_origins": 65,
+        "negative_origins": 154
+      }
+    },
+    "adaptive_unique": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.5,
+        "eta": 0.5
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.0325,
+        "fit_fpr": 0.0431024531024531,
+        "positive_origins": 65,
+        "negative_origins": 154
+      }
+    },
+    "shrunk_unique": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.25,
+        "eta": 0.5,
+        "tau": 12.0
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.14928571428571427,
+        "fit_fpr": 0.08325539226855017,
+        "positive_origins": 65,
+        "negative_origins": 154
+      }
+    },
+    "bias_diverse": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.12928571428571428,
+        "fit_fpr": 0.08826839826839826,
+        "positive_origins": 65,
+        "negative_origins": 154
+      }
+    },
+    "utility_diverse": {
+      "parameters": {
+        "q": 0.01,
+        "alpha": 0.75
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.12595238095238095,
+        "fit_fpr": 0.07030483405483405,
+        "positive_origins": 65,
+        "negative_origins": 154
+      }
+    }
+  },
+  "swiss|weekly": {
+    "kalman": {
+      "parameters": {
+        "q": 0.1
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.21035566285566282,
+        "fit_fpr": 0.07500717749169762,
+        "positive_origins": 116,
+        "negative_origins": 182
+      }
+    },
+    "chronos_missing": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.09853276353276352,
+        "fit_fpr": 0.0637085686930888,
+        "positive_origins": 116,
+        "negative_origins": 182
+      }
+    },
+    "persistence": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.08930606430606432,
+        "fit_fpr": 0.02774772741878005,
+        "positive_origins": 116,
+        "negative_origins": 182
+      }
+    },
+    "damped_trend": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 2.0,
+        "available": true,
+        "fit_sensitivity": 0.03830484330484331,
+        "fit_fpr": 0.0478365240710442,
+        "positive_origins": 116,
+        "negative_origins": 182
+      }
+    },
+    "trend_plain": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 2.0,
+        "available": true,
+        "fit_sensitivity": 0.06523115773115773,
+        "fit_fpr": 0.08682709977214623,
+        "positive_origins": 116,
+        "negative_origins": 182
+      }
+    },
+    "trend_robust": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 2.0,
+        "available": true,
+        "fit_sensitivity": 0.06152745402745402,
+        "fit_fpr": 0.08682709977214623,
+        "positive_origins": 116,
+        "negative_origins": 182
+      }
+    },
+    "equal4": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.043136493136493134,
+        "fit_fpr": 0.025547065020749226,
+        "positive_origins": 116,
+        "negative_origins": 182
+      }
+    },
+    "median": {
+      "parameters": {
+        "window": 14
+      },
+      "calibration": {
+        "threshold": "infinity",
+        "available": true,
+        "fit_sensitivity": 0.0,
+        "fit_fpr": 0.0,
+        "positive_origins": 116,
+        "negative_origins": 182
+      }
+    },
+    "fgr4": {
+      "parameters": {
+        "eta": 32.0
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.046466588966588965,
+        "fit_fpr": 0.026688029319608265,
+        "positive_origins": 116,
+        "negative_origins": 182
+      }
+    },
+    "equal_diverse": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.5
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.13072973322973325,
+        "fit_fpr": 0.05591284933390196,
+        "positive_origins": 116,
+        "negative_origins": 182
+      }
+    },
+    "static_diverse": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.2312555037555037,
+        "fit_fpr": 0.09140732074942601,
+        "positive_origins": 116,
+        "negative_origins": 182
+      }
+    },
+    "adaptive_origin": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.5,
+        "eta": 2.0
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.0971114996114996,
+        "fit_fpr": 0.030943004364056996,
+        "positive_origins": 116,
+        "negative_origins": 182
+      }
+    },
+    "adaptive_unique": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.5,
+        "eta": 2.0
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.0971114996114996,
+        "fit_fpr": 0.03350710692815956,
+        "positive_origins": 116,
+        "negative_origins": 182
+      }
+    },
+    "shrunk_unique": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.25,
+        "eta": 2.0,
+        "tau": 12.0
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.09016705516705517,
+        "fit_fpr": 0.030943004364056996,
+        "positive_origins": 116,
+        "negative_origins": 182
+      }
+    },
+    "bias_diverse": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.12405224405224406,
+        "fit_fpr": 0.06558397742608268,
+        "positive_origins": 116,
+        "negative_origins": 182
+      }
+    },
+    "utility_diverse": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.1,
+        "available": true,
+        "fit_sensitivity": 0.2312555037555037,
+        "fit_fpr": 0.09140732074942601,
+        "positive_origins": 116,
+        "negative_origins": 182
+      }
+    }
+  },
+  "swiss|outage": {
+    "kalman": {
+      "parameters": {
+        "q": 0.1
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.10001443001443003,
+        "fit_fpr": 0.04924277519865755,
+        "positive_origins": 75,
+        "negative_origins": 162
+      }
+    },
+    "chronos_missing": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 2.0,
+        "available": true,
+        "fit_sensitivity": 0.043322510822510825,
+        "fit_fpr": 0.0557331693361105,
+        "positive_origins": 75,
+        "negative_origins": 162
+      }
+    },
+    "persistence": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 2.0,
+        "available": true,
+        "fit_sensitivity": 0.04673400673400674,
+        "fit_fpr": 0.026188865600630308,
+        "positive_origins": 75,
+        "negative_origins": 162
+      }
+    },
+    "damped_trend": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 2.0,
+        "available": true,
+        "fit_sensitivity": 0.14822991822991824,
+        "fit_fpr": 0.08757041433512021,
+        "positive_origins": 75,
+        "negative_origins": 162
+      }
+    },
+    "trend_plain": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 2.0,
+        "available": true,
+        "fit_sensitivity": 0.14047739297739298,
+        "fit_fpr": 0.09708476164358518,
+        "positive_origins": 75,
+        "negative_origins": 162
+      }
+    },
+    "trend_robust": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 2.0,
+        "available": true,
+        "fit_sensitivity": 0.14047739297739298,
+        "fit_fpr": 0.09095030786207256,
+        "positive_origins": 75,
+        "negative_origins": 162
+      }
+    },
+    "equal4": {
+      "parameters": {},
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.07342592592592592,
+        "fit_fpr": 0.04417893653187771,
+        "positive_origins": 75,
+        "negative_origins": 162
+      }
+    },
+    "median": {
+      "parameters": {
+        "window": 28
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.11461880711880709,
+        "fit_fpr": 0.07781010111892465,
+        "positive_origins": 75,
+        "negative_origins": 162
+      }
+    },
+    "fgr4": {
+      "parameters": {
+        "eta": 32.0
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.0799074074074074,
+        "fit_fpr": 0.045015507368448546,
+        "positive_origins": 75,
+        "negative_origins": 162
+      }
+    },
+    "equal_diverse": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.5
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.06637806637806638,
+        "fit_fpr": 0.04738673363673364,
+        "positive_origins": 75,
+        "negative_origins": 162
+      }
+    },
+    "static_diverse": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.11415584415584415,
+        "fit_fpr": 0.06814609410197646,
+        "positive_origins": 75,
+        "negative_origins": 162
+      }
+    },
+    "adaptive_origin": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.5,
+        "eta": 0.5
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.06637806637806638,
+        "fit_fpr": 0.04934751795045913,
+        "positive_origins": 75,
+        "negative_origins": 162
+      }
+    },
+    "adaptive_unique": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.5,
+        "eta": 0.5
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.06637806637806638,
+        "fit_fpr": 0.04738673363673364,
+        "positive_origins": 75,
+        "negative_origins": 162
+      }
+    },
+    "shrunk_unique": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.25,
+        "eta": 0.5,
+        "tau": 12.0
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.05415584415584416,
+        "fit_fpr": 0.028735939985939984,
+        "positive_origins": 75,
+        "negative_origins": 162
+      }
+    },
+    "bias_diverse": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.5,
+        "available": true,
+        "fit_sensitivity": 0.05137806637806638,
+        "fit_fpr": 0.03664599289599289,
+        "positive_origins": 75,
+        "negative_origins": 162
+      }
+    },
+    "utility_diverse": {
+      "parameters": {
+        "q": 0.1,
+        "alpha": 0.25
+      },
+      "calibration": {
+        "threshold": 1.25,
+        "available": true,
+        "fit_sensitivity": 0.11415584415584415,
+        "fit_fpr": 0.06814609410197646,
+        "positive_origins": 75,
+        "negative_origins": 162
+      }
+    }
+  }
+}

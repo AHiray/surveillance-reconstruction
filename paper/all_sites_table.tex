@@ -1,0 +1,11 @@
+\begin{table}[t]
+\caption{Original test sites: weekly sampling, fourteen days ahead, 256-day history. Mean absolute error on each source\textquotesingle s log scale; lower is better. All eligible sites are included (15 CDC, one San Jos\'e, ten Swiss). Later-method comparisons are exploratory.}
+\centering\small\begin{tabular}{lrrr}\toprule
+Method & CDC & San Jos\'e & Swiss \\ \midrule
+Raw Chronos & 0.644 & 0.203 & 0.246 \\
+Equal four & 0.624 & 0.209 & 0.260 \\
+FGR & 0.616 & 0.209 & 0.261 \\
+Kalman & 0.549 & 0.207 & 0.245 \\
+Utility blend & 0.613 & 0.195 & 0.242 \\
+Shrinkage blend & 0.569 & 0.192 & 0.242 \\
+\bottomrule\end{tabular}\label{tab:all}\end{table}

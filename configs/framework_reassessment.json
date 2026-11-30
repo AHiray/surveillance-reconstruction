@@ -1,0 +1,21 @@
+{
+  "status": "Exploratory design fixed after inspecting the existing pilot; not an untouched confirmation",
+  "purpose": "Return to the original FGR framework and isolate a wastewater-specific feedback change",
+  "datasets": ["cdc", "stanford"],
+  "horizon": 14,
+  "lag": 0,
+  "scenarios": ["native", "weekly", "outage"],
+  "candidate_indices": [0, 1, 2, 3],
+  "new_method": "fgr_report_interval",
+  "single_change": "Use distance to reported singleton or working [0,LOD] interval in mature historical feedback",
+  "unchanged": ["cached median forecasts", "per-origin loss averaging", "84-day lookback", "3-window equal-weight fallback", "frozen fgr eta", "pre-validation scale", "permanent observation masks", "mature horizons"],
+  "new_tuning": false,
+  "interval_interpretation": "Working reporting-set sensitivity, not a calibrated assay likelihood or bound on latent truth",
+  "primary_score": "Site-macro uncensored observed-date MAE on the original transformed scale",
+  "secondary_score": "Distance to working reported intervals across all observed target dates",
+  "controls": ["fgr", "equal4", "fgr5", "equal5", "native_missing", "kalman_level", "persistence"],
+  "paired_uncertainty": {"draws": 2000, "block_weeks": 8, "seed": 918731, "method": "Existing paired site and synchronized calendar-block bootstrap; report invalid draws"},
+  "support_sensitivity": "At least 10 exact-evaluable test origins per site/seed, using common all-seven-run support for eligibility",
+  "feedback_diagnostics": ["scored windows", "distinct target dates", "target-date incidences", "fallback transitions", "non-detect incidences with zero or identical candidate loss"],
+  "future_work_only": ["assay-specific history resets", "probabilistic observation likelihood", "distributional calibration", "new candidate libraries", "new external confirmation"]
+}

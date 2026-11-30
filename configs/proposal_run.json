@@ -1,0 +1,23 @@
+{
+  "status": "Exploratory extension after prior CDC and Stanford test inspection; Swiss descriptive audit already inspected",
+  "swiss_validation_start": "2024-07-01",
+  "swiss_test_start": "2025-01-01",
+  "swiss_end": "2025-05-31",
+  "scenarios": ["native", "weekly", "outage"],
+  "seeds": [0, 1, 2],
+  "lags": [0, 2, 7],
+  "horizons": [7, 14],
+  "eta_grid": [0.5, 2.0, 8.0, 32.0],
+  "direction_lambda_grid": [0.0, 0.25],
+  "rise_thresholds": [0.25, 0.5, 1.0],
+  "extension": "Swiss only: add one flow-informed linear past reconstruction to the original four-candidate library; forecast concentration with the same frozen Chronos model",
+  "flow_availability": "Only flow paired with retained, available viral samples; no future or masked flow",
+  "selection": "Earlier development-site validation MAE; lag sensitivities inherit lag-zero selection",
+  "notes": [
+    "Reuse and verify frozen CDC/Stanford caches and selections; do not overwrite them.",
+    "Swiss zeros are observed dPCR outputs, not imputed values or invented LOD intervals.",
+    "The original masks are first-observation weekly bins and recurrent phased 21-day outages, not random isolated blocks.",
+    "Flow extension changes past reconstruction only. Every forecast and feedback loss remains on log10(1+concentration).",
+    "No new clinical model, weather download, second foundation model or neural training."
+  ]
+}
