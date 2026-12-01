@@ -1,0 +1,7 @@
+dataset,split,selected,active,evaluable_series,grid_start,grid_end,first_report,last_report,reports,grid,coverage,zeros,censored,origins,handling
+tycho,train,8,8,8,1940-01-06,1949-12-31,1940-01-06,1949-12-31,3896,4176,0.9329501915708812,16,0,912,Reported zero retained; absent week missing
+tycho,validation,8,8,8,1950-01-07,1951-12-29,1950-01-07,1951-12-08,803,832,0.9651442307692307,0,0,199,Reported zero retained; absent week missing
+tycho,test,8,8,8,1952-01-05,1953-12-26,1952-01-05,1953-12-19,770,832,0.9254807692307693,0,0,180,Reported zero retained; absent week missing
+cdc,train,30,30,30,2020-08-03,2023-12-31,2020-08-03,2023-12-31,7679,37380,0.2054307116104869,0,688,904,Nondetect or raw zero: LOD/2 inputs only; exclude censored targets and feedback
+cdc,validation,30,27,26,2024-01-01,2024-12-31,2024-01-01,2024-12-31,1758,10980,0.16010928961748633,0,452,219,Nondetect or raw zero: LOD/2 inputs only; exclude censored targets and feedback
+cdc,test,30,19,14,2025-01-01,2026-10-27,2025-01-01,2026-10-27,1669,19950,0.08365914786967418,0,419,215,Nondetect or raw zero: LOD/2 inputs only; exclude censored targets and feedback

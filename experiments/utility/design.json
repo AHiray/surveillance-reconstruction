@@ -1,0 +1,11 @@
+{
+ "A":"grid_gru","B":"time_gru","model_seeds":[8803,8804,8805],"mask_seeds":[8803,8804,8805],
+ "tycho":{"selector_train":["1952-01-01","1953-12-31"],"selector_validation":["1954-01-01","1955-12-31"],"past_test":["1956-01-01","1957-12-31"],"fresh_test":["1958-01-01","1959-12-31"]},
+ "cdc_matched":{"selector_train":["2025-01-01","2025-09-30"],"selector_validation":["2025-10-01","2025-12-31"],"past_test":["2026-01-01","2026-10-27"]},
+ "primary":"regular/random/block, equal weight per mask repetition within origin and condition, then origin within series, then series, conditions and training seeds; datasets separate",
+ "selector":"Fixed standardized ridge alpha 10 per source and base seed. Raw signed future MAE difference. Pre-issue features only. No hyperparameter search. Adaptive includes two products (age x recent slope, longest gap x volatility).",
+ "history":"Replay up to three mature non-overlapping forecast horizons from current retained prefix; mean paired exact visible-target MAE, fallback A.",
+ "alerts":"Common >25% ratio over retained exact past median. CDC final seven forecast calendar days vs last fourteen history days, original concentration scale. Tycho one-week cases vs last four history weeks. Baseline must be positive. Measured rises only.",
+ "reliability":"Report per seed; paired site bootstrap of mean effect, exploratory without time or multiplicity adjustment. Masks are not independent samples.",
+ "extra_masks":"Near/far fixed contiguous deletions; fast/calm delete consecutive observed ranks with greatest/least mean absolute observed rate of change (evaluator-only). All interventions preserve ceil(N/2). Main selector training and primary evaluation exclude evaluator-designed fast/calm masks."
+}

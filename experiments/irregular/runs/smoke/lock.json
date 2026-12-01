@@ -1,0 +1,63 @@
+{
+  "dataset": "tycho",
+  "streams": [
+    "CT",
+    "IA"
+  ],
+  "sha256": "235cf2c4acd2716ce65fd173a75dcd8390a69e51439dc8ddf47a51910665a6f6",
+  "smoke": true,
+  "config": {
+    "seed": 8803,
+    "retain": 0.5,
+    "hidden_size": 16,
+    "epochs": 12,
+    "batch": 128,
+    "learning_rate": 0.003,
+    "kalman_q_over_r": 0.14285714285714285,
+    "fgr_eta": 4,
+    "alarm_fpr_budget": 0.1,
+    "tycho": {
+      "start": "1940-01-06",
+      "validation": "1950-01-01",
+      "test": "1952-01-01",
+      "end": "1953-12-31",
+      "freq": "W-SAT",
+      "history": 26,
+      "horizon": 1,
+      "stride": 4,
+      "min_training_coverage": 0.8,
+      "max_series": 8,
+      "conditions": [
+        "native",
+        "regular",
+        "random",
+        "block"
+      ]
+    },
+    "cdc": {
+      "start": "2020-08-03",
+      "validation": "2024-01-01",
+      "test": "2025-01-01",
+      "end": "2026-10-27",
+      "freq": "D",
+      "history": 56,
+      "horizon": 14,
+      "stride": 28,
+      "conditions": [
+        "native",
+        "weekly",
+        "outage"
+      ]
+    }
+  },
+  "python": "3.12.4",
+  "packages": {
+    "torch": "2.7.1",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "transformers": "4.54.0",
+    "accelerate": "1.9.0",
+    "chronos-forecasting": "1.5.3",
+    "matplotlib": "3.8.4"
+  }
+}

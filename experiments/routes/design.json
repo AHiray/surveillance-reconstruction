@@ -1,0 +1,11 @@
+{
+  "route": "A: masked linear interpolation with a trained Grid-GRU",
+  "basis": "Three training seeds on archived validation windows. Same-backbone grid leads on Tycho and exploratory matched CDC; native CDC protocol nearly tied.",
+  "failure": "A trailing gap generates repeated final reports. In the 15 Tycho validation windows with age >=8 weeks, grid MAE 390 versus 357 for no-time. The subgroup is small; age strata do not establish causation.",
+  "change": "Only replace carried tail values. Use the median of the three pairwise slopes from the latest three retained reports. Let s be their median interval in grid steps. At distance d project the last value by slope*s*(1-exp(-d/s)). Cap the correction by the three-report range and floor at zero. With fewer than three reports or no tail, use original features.",
+  "ablation": "Original linear interior + flat-tail Grid-GRU, same masks, initializations, epochs, scale and optimization.",
+  "seeds": [8803,8804,8805],
+  "holdout_tycho": "Same eight training-selected states, first origins in 1954 through end of 1955, no retraining on 1952-53. No inspection of these forecast outcomes before lock.",
+  "holdout_cdc": "Remaining distinct eligible sites in cached pre-2024 training metadata, excluding all 30 core sites and ten previously examined Oregon sites. Select best training coverage assay per site, all remaining sites with no replacement. Evaluate 2025-01-01 onwards with standard core CDC protocol. Never fit on new sites.",
+  "primary": "Paired future MAE difference new minus original Grid-GRU, equal origins within series, equal series then equal conditions. Report per seed and per condition, separately by protocol. Replicated gain requires negative aggregate difference at all three seeds on fresh evaluation for that source. Do not revise after examining results."
+}

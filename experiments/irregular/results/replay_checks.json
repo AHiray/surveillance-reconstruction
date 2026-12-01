@@ -1,0 +1,18 @@
+{
+  "tycho": {
+    "origins.csv.gz": "9d688d5c361a0ed1016a6ccfe4e0eac16cdcf7fe012b31a1ef458ec6e66d161a",
+    "audit.csv": "6fa9025ab4164df61f06f2cea76840e558bd2148d3570606a24020365a6ca236",
+    "summary.csv": "7bf0a0ff491594fc87886813f87e4e0ebe888b70d21c8ab75a2cdefc04c9698f",
+    "series.csv": "868b1513412f8e741016ecb28ac463e2db25430b6ee55e98c2fda33e4690146c",
+    "paired.csv": "ecf4bdc22bb4d1808654faf1efe20e072d4f762be58318c1caff9fe485bc27f5"
+  },
+  "cdc": {
+    "origins.csv.gz": "f3134061e9a2b76cae7b069f5b00dc9a4cbfabb4b4a0ec17a533527053a79c7f",
+    "audit.csv": "08f928394b3bac3fae260f30f7c88cfebde3e6e74f6b5657dd7f9d0114fa3c8a",
+    "summary.csv": "b896441565f7c08600c7605cc742be807700985e63496e09cffa5fa41d318a41",
+    "series.csv": "36b4e646f055f6a4128c855a932bb7f40cc432823813a732db2da86823bd4e41",
+    "paired.csv": "90e99aee7d9ad1893485f084b215b9d4c350b8e716249f26ddc788f36bf551b5",
+    "alerts.csv": "8e03d12ad3e400450deceae56de6509709249d6f7b8b0a8b7c1ed73b9076ddf4"
+  },
+  "scope": "Independent CPU runs, same fixed snapshot and seed. SHA-256 of uncompressed contents. Timings excluded."
+}

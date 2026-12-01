@@ -1,0 +1,131 @@
+{
+  "sha256": "3b935fb302ebbb4f91b591b2d1fa3e05a047db46dcc3b3a8b5f2fbfba2e8099a",
+  "requests": [
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271734%27+AND+state_territory+%3D+%27or%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%2724-hr+flow-weighted+composite%27+AND+major_lab_method+%3D+%271%27+AND+pcr_type+%3D+%27ddpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1734_e41ca2d5.json",
+      "retrieved_utc": "2026-12-01T17:20:53.521285+00:00",
+      "bytes": 269198,
+      "sha256": "ecf594ca35c967a79477b9014fd24f8c1108c17db8753882d48281354a494e3c"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271923%27+AND+state_territory+%3D+%27ut%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%2724-hr+time-weighted+composite%27+AND+major_lab_method+%3D+%272%27+AND+pcr_type+%3D+%27qpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1923_50880695.json",
+      "retrieved_utc": "2026-12-01T17:20:54.235092+00:00",
+      "bytes": 152837,
+      "sha256": "ad8d24da086b7a4fe69d9555f59faa651c9377a73e4daa16b49d768334a7a3aa"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271935%27+AND+state_territory+%3D+%27ut%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%2724-hr+flow-weighted+composite%27+AND+major_lab_method+%3D+%272%27+AND+pcr_type+%3D+%27qpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1935_d245e0dc.json",
+      "retrieved_utc": "2026-12-01T17:20:56.054159+00:00",
+      "bytes": 153585,
+      "sha256": "582980d66f8ba205372e0d32c45d670a51bf67b8a21b19dbb164e6ac44711ccb"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271944%27+AND+state_territory+%3D+%27ut%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%276-hr+manual+composite%27+AND+major_lab_method+%3D+%272%27+AND+pcr_type+%3D+%27qpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1944_c940ef15.json",
+      "retrieved_utc": "2026-12-01T17:20:56.545823+00:00",
+      "bytes": 151099,
+      "sha256": "be850a46de2f7492c4cf27d8c5fcd7e0418b82205ac207cf3926d10df04f6e4a"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271945%27+AND+state_territory+%3D+%27ut%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%276-hr+manual+composite%27+AND+major_lab_method+%3D+%272%27+AND+pcr_type+%3D+%27qpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1945_f1b8b988.json",
+      "retrieved_utc": "2026-12-01T17:21:01.318291+00:00",
+      "bytes": 151004,
+      "sha256": "81dfc8382c3f5f917e4fc30e7fd592134e069bbab2762367df30cad70b73b62b"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271744%27+AND+state_territory+%3D+%27or%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%2724-hr+flow-weighted+composite%27+AND+major_lab_method+%3D+%271%27+AND+pcr_type+%3D+%27ddpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1744_821db0a3.json",
+      "retrieved_utc": "2026-12-01T17:21:03.144237+00:00",
+      "bytes": 221021,
+      "sha256": "1bcaa3a85e2448fa7623a54a322bdce06995a13f8ac7435e70c016fc1e21cde2"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271933%27+AND+state_territory+%3D+%27ut%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%2724-hr+flow-weighted+composite%27+AND+major_lab_method+%3D+%272%27+AND+pcr_type+%3D+%27qpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1933_5dc61687.json",
+      "retrieved_utc": "2026-12-01T17:21:03.620708+00:00",
+      "bytes": 152972,
+      "sha256": "bc92b657fe67b37b1ceeb30bea02c10eee9d5ddabee214fb8cfc3ab418f18e1b"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271953%27+AND+state_territory+%3D+%27ut%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%2724-hr+time-weighted+composite%27+AND+major_lab_method+%3D+%272%27+AND+pcr_type+%3D+%27qpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1953_11ad26c8.json",
+      "retrieved_utc": "2026-12-01T17:21:05.297754+00:00",
+      "bytes": 152259,
+      "sha256": "879d0829d9e3e20ea44742ddea88eaa4804d9baaeb005871a36f7fe645957d0d"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271948%27+AND+state_territory+%3D+%27ut%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%2724-hr+flow-weighted+composite%27+AND+major_lab_method+%3D+%272%27+AND+pcr_type+%3D+%27qpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1948_7fb348ba.json",
+      "retrieved_utc": "2026-12-01T17:21:06.468595+00:00",
+      "bytes": 151580,
+      "sha256": "446e8162897b5285117300e14e1de5f8fb7889a5fe7bc490a381adb37eac40aa"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271928%27+AND+state_territory+%3D+%27ut%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%2722-hr+time-weighted+composite%27+AND+major_lab_method+%3D+%272%27+AND+pcr_type+%3D+%27qpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1928_4af84db2.json",
+      "retrieved_utc": "2026-12-01T17:21:07.684154+00:00",
+      "bytes": 150416,
+      "sha256": "bb1f654c40a044894b66798494b8412a87d1bf1ba85b5cbf1f149e0e295a720f"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271748%27+AND+state_territory+%3D+%27or%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%2724-hr+flow-weighted+composite%27+AND+major_lab_method+%3D+%271%27+AND+pcr_type+%3D+%27ddpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1748_8b358d0d.json",
+      "retrieved_utc": "2026-12-01T17:21:07.989754+00:00",
+      "bytes": 211027,
+      "sha256": "6054404d57add7ad29f49ac3aa02e527056b7467597faa01747cd288d033faa7"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271932%27+AND+state_territory+%3D+%27ut%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%27grab%27+AND+major_lab_method+%3D+%272%27+AND+pcr_type+%3D+%27qpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1932_f26a1b71.json",
+      "retrieved_utc": "2026-12-01T17:21:12.998169+00:00",
+      "bytes": 142315,
+      "sha256": "23ab4a2670fb9bd011d3c1962d923dd964e3a89615f2fe818d249359f0245fec"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271946%27+AND+state_territory+%3D+%27ut%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%2724-hr+flow-weighted+composite%27+AND+major_lab_method+%3D+%272%27+AND+pcr_type+%3D+%27qpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1946_583b6d28.json",
+      "retrieved_utc": "2026-12-01T17:21:13.866294+00:00",
+      "bytes": 147896,
+      "sha256": "beacebe2f4fdab381ef057fc46061d67d906237dadb5556dc918659b2d9db23d"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271955%27+AND+state_territory+%3D+%27ut%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%2724-hr+time-weighted+composite%27+AND+major_lab_method+%3D+%272%27+AND+pcr_type+%3D+%27qpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1955_1eac5a30.json",
+      "retrieved_utc": "2026-12-01T17:21:14.602791+00:00",
+      "bytes": 146629,
+      "sha256": "18066ae77d662f617726ed590fe8d986f4a8e0a0218ec556c98da7d3a8fcef43"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271952%27+AND+state_territory+%3D+%27ut%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%2724-hr+time-weighted+composite%27+AND+major_lab_method+%3D+%272%27+AND+pcr_type+%3D+%27qpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1952_501d2e52.json",
+      "retrieved_utc": "2026-12-01T17:21:20.349237+00:00",
+      "bytes": 147157,
+      "sha256": "0e535eb4c5b1bd24e001aa9192d257c5a039461e2acea0f090a3d787cc0aecd5"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271950%27+AND+state_territory+%3D+%27ut%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%2724-hr+flow-weighted+composite%27+AND+major_lab_method+%3D+%272%27+AND+pcr_type+%3D+%27qpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1950_e36f339e.json",
+      "retrieved_utc": "2026-12-01T17:21:20.679673+00:00",
+      "bytes": 143353,
+      "sha256": "d3b4a36974c07ba0f4e474f9af7f170cf75088415de66227cdf69e4817eb5716"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271949%27+AND+state_territory+%3D+%27ut%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%2724-hr+flow-weighted+composite%27+AND+major_lab_method+%3D+%272%27+AND+pcr_type+%3D+%27qpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1949_d1f69034.json",
+      "retrieved_utc": "2026-12-01T17:21:26.992189+00:00",
+      "bytes": 142156,
+      "sha256": "8224089921ab92351d5b22ddad29e5375570b372c58e6979651f6ea36806874a"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/j9g8-acpt.json?%24select=site%2Cstate_territory%2Csource%2Csample_matrix%2Csample_type%2Cmajor_lab_method%2Cpcr_type%2Cpcr_gene_target_agg%2Cpcr_target_units%2Crecord_id%2Csample_id%2Csample_collect_date%2Csample_location%2Cpcr_target_avg_conc%2Cpcr_target_avg_conc_lin%2Clod_sewage%2Cpcr_target_detect%2Cntc_amplify%2Cinhibition_detect%2Cinhibition_adjust%2Cdate_updated&%24where=site+%3D+%271959%27+AND+state_territory+%3D+%27ut%27+AND+source+%3D+%27State_Territory%27+AND+sample_matrix+%3D+%27raw+wastewater%27+AND+sample_type+%3D+%2724-hr+time-weighted+composite%27+AND+major_lab_method+%3D+%272%27+AND+pcr_type+%3D+%27qpcr%27+AND+pcr_gene_target_agg+%3D+%27n1+and+n2+combined%27+AND+pcr_target_units+%3D+%27copies%2Fl+wastewater%27+AND+sample_location+%3D+%27wwtp%27+AND+sample_collect_date+%3C%3D+%272026-10-27%27&%24order=sample_collect_date%2Crecord_id&%24limit=10000",
+      "path": "experiments/routes/new_sites/raw/cdc_1959_9493c40d.json",
+      "retrieved_utc": "2026-12-01T17:21:27.262922+00:00",
+      "bytes": 135070,
+      "sha256": "d344e4bd1893dedb2643e3d417263e0e9624e57e2c3db4a5a33546e9a2d0a182"
+    }
+  ]
+}

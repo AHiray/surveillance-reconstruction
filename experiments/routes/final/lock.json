@@ -1,0 +1,35 @@
+{
+  "A": "grid_gru",
+  "B": {
+    "cdc_matched": "time_gru",
+    "tycho": "time_gru"
+  },
+  "selection": "Same matched-count protocol, previously reported validation MAE equally averaged over the four original conditions and seeds. One B per source.",
+  "validation": {
+    "cdc_matched": {
+      "time_gru": 0.4901963600614157,
+      "no_time_gru": 0.4911373831554026
+    },
+    "tycho": {
+      "time_gru": 89.20722952399575,
+      "no_time_gru": 89.68537272080056
+    }
+  },
+  "seeds": [
+    8803,
+    8804,
+    8805
+  ],
+  "conditions": [
+    "regular",
+    "random",
+    "block"
+  ],
+  "mask_seed": 8803,
+  "heldout_tycho": [
+    "1956-01-01",
+    "1957-12-31"
+  ],
+  "cdc": "Previously seen matched-count archive; no untouched cohort in the locked local benchmark",
+  "metric": "Difference A minus B at each common origin; average origins within stream, then streams equally, then seeds equally. Never pool domains or count seeds as samples."
+}

@@ -1,0 +1,39 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.8in]{geometry}
+\usepackage{booktabs,tabularx,parskip}
+\pagestyle{empty}
+\begin{document}
+{\Large\bfseries Forecasting with the same number of sparse observations}\par
+{\large Project Tycho measles and CDC wastewater}\par
+We evaluated ten methods on 180 one-week-ahead origins in eight US states and 215 fourteen-day origins in 14 evaluable CDC sites. All ten produced predictions at every planned test origin and condition. Each source had separate model fits. The table gives series-macro MAE; units are weekly cases for Tycho and $\log_{10}(1+C)$ for CDC. Each sparse condition retained exactly the same count within an origin. The CDC equal-count analysis was an exploratory follow-up to the native, weekly and outage benchmark.
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+Source & Method & Regular & Random & Contiguous gap \\
+\midrule
+Tycho & Grid-GRU & 123.48 & \textbf{135.11} & 196.32 \\
+& Observation GRU without time & \textbf{118.75} & 139.58 & 193.38 \\
+& Time-aware GRU & 119.39 & 139.32 & \textbf{191.60} \\
+& Linear fill + Chronos & 147.42 & 155.95 & 228.94 \\
+& Frozen backfill + Chronos & 203.05 & 220.96 & 236.83 \\
+\midrule
+CDC & Grid-GRU & .488 & .451 & .436 \\
+& Observation GRU without time & \textbf{.477} & \textbf{.439} & \textbf{.423} \\
+& Time-aware GRU & .486 & .447 & .449 \\
+& Linear fill + Chronos & .540 & .560 & .542 \\
+& Frozen backfill + Chronos & .535 & .445 & .479 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Gap shape and model ranking.}
+Tycho's sparse histories retained 12.19 reports on average. The longest missing run grew from 4.37 weeks under random removal to 12.78 weeks under block removal. The best observed method changed from Grid-GRU to Time-GRU. In the block condition Time-GRU improved on its no-time ablation in six of eight states, by 1.78 cases on average. On matched CDC histories (6.64 reports), the longest gap rose from 19.48 to 30.55 days, yet the no-time GRU ranked first in both conditions. The direction and size of the timing effect varied by source.
+
+\textbf{Filling the past and predicting the future.}
+Linear interpolation had lower imputation MAE in every matched sparse condition in both datasets. In Tycho blocks it averaged 226.05 versus 478.05 cases over the same 1,898 artificially hidden reports with left support. In CDC blocks it averaged .391 versus .434 over 970 scorable positions. Yet frozen backfill gave a better CDC block forecast (.479 versus .542). Closer reconstruction of held-out reports did not reliably identify the better forecast. In the core runs, historical backfill added 58 batched model calls in Tycho and 69 in CDC across validation and test.
+
+\textbf{Alert trade-offs.}
+In the matched CDC block condition the two fillers' frozen alert thresholds yielded test sensitivity/FPR of 3.6\%/3.8\% for backfill and 10.5\%/16.7\% for linear fill. The lower forecast MAE came with fewer false alerts and more missed rises. Both methods used a 10\% validation FPR budget; their realized test operating points differed.
+
+\textbf{Scope.}
+These descriptive rankings cover one chronological split, training seed and mask schedule. They do not quantify sampling uncertainty. CDC's primary native and weekly comparisons favored Kalman on MAE; Grid-GRU and the no-time GRU were close under outages. All results use retrospective snapshots and measured surveillance signals. No clinical outbreak endpoint was assessed.
+\end{document}

@@ -1,0 +1,15 @@
+condition,method,n_imputed,n_hidden,fallback_steps,filled_steps,fill_mae,dataset
+block,backfill_chronos,1898,2100,149.0,2244.0,478.04509614925814,tycho
+block,simple_chronos,1898,2100,0.0,0.0,226.0545006792703,tycho
+native,backfill_chronos,0,0,0.0,359.0,,tycho
+native,simple_chronos,0,0,0.0,0.0,,tycho
+random,backfill_chronos,1952,2100,211.0,2304.0,197.91610648470026,tycho
+random,simple_chronos,1952,2100,0.0,0.0,116.30462177391425,tycho
+regular,backfill_chronos,2061,2100,146.0,2420.0,164.81582917454168,tycho
+regular,simple_chronos,2061,2100,0.0,0.0,108.5817678095856,tycho
+native,backfill_chronos,0,0,1199.0,8829.0,,cdc
+native,simple_chronos,0,0,0.0,0.0,,cdc
+outage,backfill_chronos,388,538,1414.0,8733.0,0.5148908844630751,cdc
+outage,simple_chronos,388,538,0.0,0.0,0.43276089226436326,cdc
+weekly,backfill_chronos,907,1002,1533.0,9869.0,0.33495425303706927,cdc
+weekly,simple_chronos,907,1002,0.0,0.0,0.3336485461249505,cdc

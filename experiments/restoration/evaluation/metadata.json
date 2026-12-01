@@ -1,0 +1,43 @@
+{
+  "endpoint_cutoff": 0.3880657818611962,
+  "design": {
+    "source": "Original eight training-selected Tycho US measles series; use native eligible origins with all 26 historical case reports exact and a real next-week target. Preserve reported zeros.",
+    "train": [
+      "1940-01-01",
+      "1949-12-31"
+    ],
+    "validation": [
+      "1950-01-01",
+      "1951-12-31"
+    ],
+    "seen": [
+      "1958-01-01",
+      "1959-12-31"
+    ],
+    "fresh": [
+      "1960-01-01",
+      "1961-12-31"
+    ],
+    "mask_offsets_from_oldest_zero_based": {
+      "older_inside": 4,
+      "recent_inside": 21,
+      "trailing": 22
+    },
+    "gap_length": 4,
+    "seeds": [
+      8803,
+      8804,
+      8805
+    ],
+    "arms": [
+      "none",
+      "linear",
+      "restored"
+    ],
+    "primary": "One shared Grid-GRU per seed, balanced exposure to all three input types in training and epoch selection. At evaluation swap only the four hidden numeric inputs, keeping weights, original availability mask and retained-only scale fixed. Diagnostic only.",
+    "sensitivity": "Three separately trained models per seed; identical batch counts and input order via three copies per state-origin-location (one input type repeated). Training/validation use that model's own arm. No privileged inputs for deployable arms.",
+    "strata": "Mask location; for internal gaps, split by absolute endpoint difference divided by retained-history mean (floor 0.1), using one median cutoff from training windows only. Availability features only. No learned selector.",
+    "estimands": "Positive value = MAE(none)-MAE(restored); interpolation benefit = MAE(none)-MAE(linear); unrealized value = MAE(linear)-MAE(restored). Pair before aggregation, average origins within state then states equally, then model seeds. Average seeds before paired state bootstrap, 5000 draws. A descriptive small-effect band is +/-5% of no-fill MAE, not a public-health threshold. Claim practical equivalence only if the entire relative interval lies inside this band."
+  },
+  "smoke": false
+}

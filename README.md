@@ -4,6 +4,8 @@ A research benchmark for SARS-CoV-2 wastewater forecasting and recognition of me
 
 ## Start here
 
+- [Research progress](docs/RESEARCH_PROGRESS.md): matched-mask route comparisons and the reconstruction-aware forecasting study.
+
 - [Main paper](paper/main.pdf): questions, methods, findings and failure analysis.
 - [Numerical supplement](paper/supplement.pdf): separate forecast-horizon and input-history tables, data statistics and limitations.
 - [Methods](docs/METHODS.md): what each method does and where it is implemented.

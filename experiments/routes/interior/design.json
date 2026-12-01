@@ -1,0 +1,11 @@
+{
+  "first_stage": "Tycho train and validation only. No test or later-period examples in model fitting, inference or scoring.",
+  "seeds": [8803, 8804, 8805],
+  "mask_seed": 8803,
+  "minimum_observations_per_side": 2,
+  "methods": ["linear", "left", "bidirectional"],
+  "scope": "Interior gaps only. Left-to-right forecast from raw retained prefix, right-to-left forecast from reversed raw retained suffix ending at issuance. Both directions use the existing frozen nonnegative Chronos-Bolt Small median. Keep unobserved grid times as NaN in each context. Reverse backward leads to chronological order. At distance k in a gap of m grid steps the right forecast gets k/(m+1). Outside interior gaps preserve original Grid-GRU features exactly. Both neural fills use the same linear fallback when either side has fewer than two reports.",
+  "primary": "Within-origin available future target MAE, then equal states, then equal conditions. Three paired initialization/order seeds with fixed masks.",
+  "advance": "Bidirectional minus linear must be negative for the all-condition mean in each seed and for the seed-averaged MAE in at least two of the three sparse conditions. Otherwise stop at Tycho validation.",
+  "secondary": "Left-only shares the left prediction and fallback with bidirectional. Report interval and position fallback fractions and case MAE on originally observed, artificially hidden interior positions, including a breakdown restricted to model-supported positions."
+}

@@ -1,0 +1,8 @@
+seed,method,samples,distinct_origins
+8803,missing,64,8
+8803,signal,64,8
+8803,additive,64,8
+8803,adaptive,64,8
+8803,native_train,8,8
+8803,one_mask,8,8
+8803,paired_train,8,4

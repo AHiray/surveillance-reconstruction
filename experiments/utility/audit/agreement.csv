@@ -1,0 +1,8 @@
+domain,role,seed_winner_agreement
+tycho,fresh_test,0.5637962962962964
+tycho,past_test,0.5870263532763532
+tycho,selector_train,0.5689503732981994
+tycho,selector_validation,0.5699786324786325
+cdc_matched,past_test,0.43449074074074073
+cdc_matched,selector_train,0.4898589065255732
+cdc_matched,selector_validation,0.5074074074074074
