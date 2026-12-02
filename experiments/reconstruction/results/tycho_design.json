@@ -1,0 +1,18 @@
+{
+  "sha256": "235cf2c4acd2716ce65fd173a75dcd8390a69e51439dc8ddf47a51910665a6f6",
+  "withheld": [
+    "IL",
+    "MA"
+  ],
+  "adapter": {
+    "linear": 0.9261423580381449,
+    "pchip": 0.016680462468771213,
+    "kalman": 2.2675896571866067e-16,
+    "corrected": 0.057177179493084304
+  },
+  "adapter_no_bolt": {
+    "linear": 1.0,
+    "pchip": 0.0,
+    "kalman": 0.0
+  }
+}

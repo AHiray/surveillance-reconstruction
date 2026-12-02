@@ -1,0 +1,13 @@
+stream,input_rows,retained_detected,retained_censored_lod_half_for_model,positive_raw_value_but_detect_no,excluded_unadjusted_inhibition,output_days,train_days,train_censored_days,validation_days,validation_censored_days,test_days,test_censored_days
+cdc_2113_9d8a464e,845,648,195,164.0,2.0,843,43,0,300,14,500,181
+cdc_2071_4268fc3f,515,258,257,225.0,,515,24,0,174,54,317,203
+cdc_794_cd010b59,26,22,4,4.0,,26,4,0,22,4,0,0
+cdc_429_6472c706,344,313,31,4.0,,344,24,0,138,0,182,31
+cdc_419_e63fc82f,342,314,28,3.0,,342,24,0,137,1,181,27
+cdc_413_cd920bca,333,287,46,8.0,,333,24,0,131,4,178,42
+cdc_423_9759c08a,344,299,45,5.0,,344,24,0,138,7,182,38
+cdc_431_892da738,343,329,14,,,343,24,0,139,0,180,14
+cdc_111_171bb247,447,421,26,,,447,21,0,153,2,273,24
+cdc_417_c2ef9655,337,327,10,,,337,24,0,137,1,176,9
+cdc_418_11fdbf4f,342,304,38,6.0,,342,23,0,139,7,180,31
+cdc_430_735bfe02,340,330,10,,,340,24,0,137,0,179,10

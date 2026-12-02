@@ -1,0 +1,47 @@
+{
+  "development": [
+    "CT",
+    "IA",
+    "NJ",
+    "NY",
+    "OH",
+    "VA"
+  ],
+  "final": [
+    "IL",
+    "MA",
+    "WI",
+    "CA",
+    "KS",
+    "MD",
+    "TN",
+    "TX",
+    "WA",
+    "CO",
+    "MI",
+    "MT",
+    "OR",
+    "UT",
+    "AR",
+    "MN"
+  ],
+  "donors": [
+    "NC",
+    "ID",
+    "PA",
+    "FL",
+    "GA",
+    "IN",
+    "AL",
+    "ME",
+    "AZ",
+    "SC",
+    "NE",
+    "NM",
+    "DC",
+    "MO",
+    "OK",
+    "WV"
+  ],
+  "sha256": "235cf2c4acd2716ce65fd173a75dcd8390a69e51439dc8ddf47a51910665a6f6"
+}

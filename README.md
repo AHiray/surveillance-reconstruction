@@ -1,4 +1,11 @@
-# Does forecast-guided reconstruction improve sparse wastewater surveillance?
+# From Forecasting to Reconstruction: Evaluating Time Series Foundation Models for Epidemic Surveillance
+
+The final study evaluates how observations on both sides of a gap constrain weekly measles reconstruction, what long histories contribute, and whether filling naturally sparse wastewater histories improves a fixed downstream forecast.
+
+- [Final course report](paper/final_study/report.pdf) and [presentation slides](paper/final_study/presentation.pdf)
+- [Evidence by research question](experiments/final_study/EVIDENCE.md) and [CDC application data, forecasts and reproduction commands](experiments/final_study/README.md)
+
+## Earlier wastewater forecasting study
 
 A research benchmark for SARS-CoV-2 wastewater forecasting and recognition of measured rises. The main results cover every eligible original CDC, San José and Swiss test site, with Oregon reported separately as a locked-method validation cohort. **FGR does not consistently beat equal weighting or raw Chronos.** A simple local-level filter is strong; combining it with Chronos improves error against neural controls on an additional Oregon cohort but has not established uniformly better surveillance.
 
@@ -6,7 +13,7 @@ A research benchmark for SARS-CoV-2 wastewater forecasting and recognition of me
 
 - [Research progress](docs/RESEARCH_PROGRESS.md): matched-mask route comparisons and the reconstruction-aware forecasting study.
 
-- [Main paper](paper/main.pdf): questions, methods, findings and failure analysis.
+- [Earlier wastewater paper](paper/main.pdf): questions, methods, findings and failure analysis.
 - [Numerical supplement](paper/supplement.pdf): separate forecast-horizon and input-history tables, data statistics and limitations.
 - [Methods](docs/METHODS.md): what each method does and where it is implemented.
 - [Reproduction guide](docs/REPRODUCIBILITY.md): offline checks, fresh inference and historical replay boundaries.

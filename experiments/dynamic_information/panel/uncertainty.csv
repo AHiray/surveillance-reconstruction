@@ -1,0 +1,10 @@
+disease,period,subset,feature,mean_site_rank,sites
+MEASLES,old_validation,long,disagreement,-0.3691575827117996,6
+MEASLES,1970,long,disagreement,-0.05520147454079648,16
+MEASLES,1970,long,relative_spread,0.11938167750729968,16
+MEASLES,1972,long,disagreement,-0.1144565411426542,15
+MEASLES,1972,long,relative_spread,0.16213230426638064,15
+RABIES IN ANIMALS,1970,long,disagreement,-0.31166410144278145,9
+RABIES IN ANIMALS,1970,long,relative_spread,-0.1078524921468508,9
+RABIES IN ANIMALS,1972,long,disagreement,-0.0008331827796926902,9
+RABIES IN ANIMALS,1972,long,relative_spread,-0.08842773080274964,9

@@ -1,0 +1,23 @@
+{
+  "sha256": "3510c2620530f27f593b7be2bd1efc5c248dd719355c954a1f937bae6be77bab",
+  "withheld": [
+    "cdc_1367_40f0b6b1",
+    "cdc_1368_dab7f107",
+    "cdc_1699_37dcd9a1",
+    "cdc_1753_81f17089",
+    "cdc_1755_df079b5e",
+    "cdc_1925_f34d7759",
+    "cdc_1954_c5fa6b01"
+  ],
+  "adapter": {
+    "linear": 0.0,
+    "pchip": 2.5924429808350102e-18,
+    "kalman": 1.0,
+    "corrected": 0.0
+  },
+  "adapter_no_bolt": {
+    "linear": 1.3877787807814457e-17,
+    "pchip": 0.0,
+    "kalman": 1.0
+  }
+}

@@ -1,0 +1,116 @@
+dataset,split,withheld,gap,method,mean,size,points
+cdc,test,False,edge,bidirectional,0.3428641254065103,9,1089
+cdc,test,False,edge,corrected,0.3428641254065103,9,1089
+cdc,test,False,edge,kalman,0.33736911188827795,9,1089
+cdc,test,False,edge,linear,0.37200571712957875,9,1089
+cdc,test,False,edge,lora,0.33186340221269356,9,1089
+cdc,test,False,interior 1-2,bidirectional,0.23921665610363832,2,452
+cdc,test,False,interior 1-2,corrected,0.24067364884180534,2,452
+cdc,test,False,interior 1-2,kalman,0.21312493942155114,2,452
+cdc,test,False,interior 1-2,linear,0.23702545755270765,2,452
+cdc,test,False,interior 1-2,lora,0.21982424370642364,2,452
+cdc,test,False,interior 3-7,bidirectional,0.25606236564665974,4,367
+cdc,test,False,interior 3-7,corrected,0.2697349073205488,4,367
+cdc,test,False,interior 3-7,kalman,0.20036906463877854,4,367
+cdc,test,False,interior 3-7,linear,0.26146124531125103,4,367
+cdc,test,False,interior 3-7,lora,0.22695768269245212,4,367
+cdc,test,False,interior 8+,bidirectional,0.2982823724984851,9,1276
+cdc,test,False,interior 8+,corrected,0.3008996862007486,9,1276
+cdc,test,False,interior 8+,kalman,0.2866544761661967,9,1276
+cdc,test,False,interior 8+,linear,0.3000631083771995,9,1276
+cdc,test,False,interior 8+,lora,0.2927909538361353,9,1276
+cdc,test,True,edge,bidirectional,0.44249435011417787,3,301
+cdc,test,True,edge,corrected,0.44249435011417787,3,301
+cdc,test,True,edge,kalman,0.4292340933218988,3,301
+cdc,test,True,edge,linear,0.4750335704502067,3,301
+cdc,test,True,edge,lora,0.4316570259575407,3,301
+cdc,test,True,interior 3-7,bidirectional,0.3940210031121736,1,29
+cdc,test,True,interior 3-7,corrected,0.41015810319329293,1,29
+cdc,test,True,interior 3-7,kalman,0.38739140869687594,1,29
+cdc,test,True,interior 3-7,linear,0.4054179235275074,1,29
+cdc,test,True,interior 3-7,lora,0.3848896636359871,1,29
+cdc,test,True,interior 8+,bidirectional,0.3841003398076677,3,414
+cdc,test,True,interior 8+,corrected,0.390684730860154,3,414
+cdc,test,True,interior 8+,kalman,0.3787091959433541,3,414
+cdc,test,True,interior 8+,linear,0.3984198339864277,3,414
+cdc,test,True,interior 8+,lora,0.3798857392103719,3,414
+cdc,validation,False,edge,bidirectional,0.343277403129498,19,1893
+cdc,validation,False,edge,corrected,0.343277403129498,19,1893
+cdc,validation,False,edge,kalman,0.3333294279513873,19,1893
+cdc,validation,False,edge,linear,0.36149936715707937,19,1893
+cdc,validation,False,edge,lora,0.3375542327047845,19,1893
+cdc,validation,False,interior 1-2,bidirectional,0.18219398374570525,2,649
+cdc,validation,False,interior 1-2,corrected,0.18542779243908056,2,649
+cdc,validation,False,interior 1-2,kalman,0.1754252175235051,2,649
+cdc,validation,False,interior 1-2,linear,0.18816608990024786,2,649
+cdc,validation,False,interior 1-2,lora,0.17972384995026447,2,649
+cdc,validation,False,interior 3-7,bidirectional,0.24227440863547,14,606
+cdc,validation,False,interior 3-7,corrected,0.25140697901033665,14,606
+cdc,validation,False,interior 3-7,kalman,0.2354803268105079,14,606
+cdc,validation,False,interior 3-7,linear,0.25544811488518976,14,606
+cdc,validation,False,interior 3-7,lora,0.24076881958159563,14,606
+cdc,validation,False,interior 8+,bidirectional,0.28162150543787573,19,2100
+cdc,validation,False,interior 8+,corrected,0.2856820424633768,19,2100
+cdc,validation,False,interior 8+,kalman,0.27121770561245456,19,2100
+cdc,validation,False,interior 8+,linear,0.2928699863413357,19,2100
+cdc,validation,False,interior 8+,lora,0.27614510571889406,19,2100
+tycho,test,False,edge,bidirectional,147.8586954531697,6,1055
+tycho,test,False,edge,corrected,147.8586954531697,6,1055
+tycho,test,False,edge,kalman,206.34361503035748,6,1055
+tycho,test,False,edge,linear,181.4536700099799,6,1055
+tycho,test,False,edge,lora,160.55474883176055,6,1055
+tycho,test,False,interior 1-2,bidirectional,81.76957231420663,6,1293
+tycho,test,False,interior 1-2,corrected,81.52463547364155,6,1293
+tycho,test,False,interior 1-2,kalman,93.25812007353437,6,1293
+tycho,test,False,interior 1-2,linear,83.28797768319906,6,1293
+tycho,test,False,interior 1-2,lora,80.89393200317862,6,1293
+tycho,test,False,interior 3-7,bidirectional,84.9279301239411,6,514
+tycho,test,False,interior 3-7,corrected,79.3981505881633,6,514
+tycho,test,False,interior 3-7,kalman,103.7944449072582,6,514
+tycho,test,False,interior 3-7,linear,83.0038622795326,6,514
+tycho,test,False,interior 3-7,lora,78.25853061315975,6,514
+tycho,test,False,interior 8+,bidirectional,148.14614647010424,6,650
+tycho,test,False,interior 8+,corrected,135.707230068734,6,650
+tycho,test,False,interior 8+,kalman,163.8785424788192,6,650
+tycho,test,False,interior 8+,linear,144.04127211064983,6,650
+tycho,test,False,interior 8+,lora,133.81243526320074,6,650
+tycho,test,True,edge,bidirectional,113.17814411591031,2,345
+tycho,test,True,edge,corrected,113.17814411591031,2,345
+tycho,test,True,edge,kalman,146.29602192293225,2,345
+tycho,test,True,edge,linear,129.06568864690462,2,345
+tycho,test,True,edge,lora,116.50878145433,2,345
+tycho,test,True,interior 1-2,bidirectional,64.51420458783878,2,438
+tycho,test,True,interior 1-2,corrected,66.21131383177038,2,438
+tycho,test,True,interior 1-2,kalman,68.7351602456972,2,438
+tycho,test,True,interior 1-2,linear,69.13786089786382,2,438
+tycho,test,True,interior 1-2,lora,66.38677146340954,2,438
+tycho,test,True,interior 3-7,bidirectional,70.85563489970748,2,176
+tycho,test,True,interior 3-7,corrected,64.64140669867363,2,176
+tycho,test,True,interior 3-7,kalman,77.09838191921213,2,176
+tycho,test,True,interior 3-7,linear,65.76377753482345,2,176
+tycho,test,True,interior 3-7,lora,63.192238719871796,2,176
+tycho,test,True,interior 8+,bidirectional,127.01767923001947,2,217
+tycho,test,True,interior 8+,corrected,112.30810965224111,2,217
+tycho,test,True,interior 8+,kalman,121.78414929762056,2,217
+tycho,test,True,interior 8+,linear,113.84806322495001,2,217
+tycho,test,True,interior 8+,lora,115.80413279269419,2,217
+tycho,validation,False,edge,bidirectional,166.03228823484048,6,1082
+tycho,validation,False,edge,corrected,166.03228823484048,6,1082
+tycho,validation,False,edge,kalman,181.2844372119118,6,1082
+tycho,validation,False,edge,linear,150.72269712416553,6,1082
+tycho,validation,False,edge,lora,141.858714786398,6,1082
+tycho,validation,False,interior 1-2,bidirectional,75.80666042365189,6,1314
+tycho,validation,False,interior 1-2,corrected,73.46650253522746,6,1314
+tycho,validation,False,interior 1-2,kalman,84.17747280788952,6,1314
+tycho,validation,False,interior 1-2,linear,73.54256514320149,6,1314
+tycho,validation,False,interior 1-2,lora,72.32078814763331,6,1314
+tycho,validation,False,interior 3-7,bidirectional,79.66923912818969,6,560
+tycho,validation,False,interior 3-7,corrected,73.85686548917575,6,560
+tycho,validation,False,interior 3-7,kalman,91.59586311129772,6,560
+tycho,validation,False,interior 3-7,linear,74.98272662215052,6,560
+tycho,validation,False,interior 3-7,lora,70.88342684966186,6,560
+tycho,validation,False,interior 8+,bidirectional,122.24552976188191,6,612
+tycho,validation,False,interior 8+,corrected,101.06998496279375,6,612
+tycho,validation,False,interior 8+,kalman,136.02514536558132,6,612
+tycho,validation,False,interior 8+,linear,107.14115459201433,6,612
+tycho,validation,False,interior 8+,lora,96.02817780441579,6,612

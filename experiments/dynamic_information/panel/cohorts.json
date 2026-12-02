@@ -1,0 +1,31 @@
+{
+  "MEASLES": [
+    "CA",
+    "CO",
+    "IL",
+    "OH",
+    "TN",
+    "UT",
+    "MA",
+    "MI",
+    "WI",
+    "IA",
+    "NJ",
+    "OR",
+    "PA",
+    "ND",
+    "VA",
+    "WV"
+  ],
+  "RABIES IN ANIMALS": [
+    "IA",
+    "CA",
+    "MN",
+    "TN",
+    "TX",
+    "VA",
+    "MO",
+    "NY",
+    "AR"
+  ]
+}

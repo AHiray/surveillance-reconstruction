@@ -1,0 +1,95 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{sourcesanspro,booktabs,graphicx}
+\usefonttheme{professionalfonts}
+\definecolor{deep}{HTML}{193842}
+\definecolor{sea}{HTML}{216878}
+\setbeamercolor{normal text}{fg=deep,bg=white}
+\setbeamercolor{structure}{fg=sea}
+\setbeamercolor{frametitle}{fg=deep}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{footline}{\hfill\color{sea}\insertframenumber\ / \inserttotalframenumber\hspace{9mm}\vspace{3mm}}
+\newcommand{\take}[1]{\par\medskip{\color{sea}\bfseries #1}\par}
+\begin{document}
+\begin{frame}\relax
+{\Huge\bfseries From Forecasting to Reconstruction\par}
+\medskip
+{\Large Evaluating Time Series Foundation Models\\ for Epidemic Surveillance\par}
+\vfill
+How much of a missing epidemic curve can a pretrained forecast recover from the reports on either side?
+\end{frame}
+
+\begin{frame}{RQ1 \quad Use the reports on both sides of the gap}
+\begin{columns}
+\column{.58\linewidth}
+\includegraphics[width=\linewidth]{example.pdf}
+\column{.40\linewidth}
+Run frozen Chronos forward from the left and backward from the right. Compare each direction with known reports on the opposite side.
+\end{columns}
+\take{On validation gaps of at least eight weeks, MAE fell from 228 to 122 cases with two directions, then to 101 with endpoint correction.}
+\end{frame}
+
+\begin{frame}{RQ2 \quad Nearby forecast errors carry overlapping information}
+\textbf{Observation-Constrained Bidirectional Forecasting with Joint Residual Estimation}
+\medskip
+\begin{enumerate}
+\item Forecast through the hidden weeks to all available opposite-side anchors.
+\item Measure the forecast errors at those anchors.
+\item Use their training-estimated correlation to project the errors back into the gap. Combine the corrected directions.
+\end{enumerate}
+\take{The backbone is frozen. Only the error correlation is estimated on historical training reports.}
+\end{frame}
+
+\begin{frame}{Joint estimation improved on adaptive weighting}
+State-equal long-gap reconstruction MAE in weekly measles cases
+\begin{center}\begin{tabular}{lrr}\toprule
+ & 1966--67 & 1968--69\\\midrule
+Local-level Kalman & \textbf{13.35} & \textbf{5.59}\\
+Bidirectional Chronos & 13.93 & 6.02\\
+Adaptive weighting & 14.14 & 6.29\\
+Joint estimation & 13.70 & 6.02\\
+LoRA with endpoint correction & 14.26 & 6.12\\\bottomrule
+\end{tabular}\end{center}
+New states and new years; 24 and 19 jurisdictions respectively.
+\take{Kalman remained more accurate in both external periods.}
+\end{frame}
+
+\begin{frame}{RQ3 \quad What did the foundation model recover?}
+\begin{center}\includegraphics[width=.82\linewidth]{shape.pdf}\end{center}
+In 1972--73, joint Chronos reduced long-gap MAE from 13.26 to 11.97 cases. Its MSE improvement comprised 82\% level, 15\% slope and 3\% curvature.
+\take{A better estimate of the average case count can explain a better reconstruction even when peak shape remains uncertain.}
+\end{frame}
+
+\begin{frame}{Longer histories helped level estimation in some periods}
+\begin{itemize}
+\item Extending the same left context from 26 to 156 weeks reduced MAE by 3.10 and 2.63 cases in two holdouts. Level accounted for about 75\% of each MSE reduction.
+\item In development, preserving seasonal bins almost restored original-context accuracy after shuffling.
+\item In later holdouts, original minus randomly shuffled MAE was $-0.65$ and $+0.03$. Only three states contributed to the second period.
+\end{itemize}
+\take{The evidence did not justify a new global--local model.}
+\end{frame}
+
+\begin{frame}{CDC application \quad Does a better fill help the forecast?}
+New sites, native sampling, identical 56-day histories, fixed 14-day Chronos forecaster
+\begin{center}\begin{tabular}{lr}\toprule
+Input & Forecast MAE\\\midrule
+Raw history with gaps & \textbf{0.3533}\\
+Linear interpolation with constant edges & 0.3979\\
+Bidirectional fill & 0.3809\\
+Joint residual fill & 0.3771\\\bottomrule
+\end{tabular}\end{center}
+12 sites, 381 origins, 1,746 exact target-day instances. Units are $\log_{10}(1+\text{copies/L})$.
+\take{Joint filling beat linear interpolation. Raw histories beat joint filling at 10 of 12 sites.}
+\end{frame}
+
+\begin{frame}{What the evidence supports}
+\begin{itemize}
+\item Retain joint residual estimation as the primary Chronos reconstruction candidate.
+\item Keep Kalman and seasonal smoothing in the comparison. Their accuracy varied with period, gap and reporting level.
+\item Distinguish gap-level estimation, within-gap dynamics and downstream forecast accuracy. Each needs its own target and control.
+\end{itemize}
+\take{The clearest recurring benefit was recovery of the gap's average level. Reliable recovery of additional nonlinear shape remains unestablished.}
+\end{frame}
+\end{document}
