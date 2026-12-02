@@ -4,7 +4,11 @@
 
 The report draws its Tycho estimates from archived experiments. The new computation evaluates the retained joint residual estimator as an input to a fixed CDC wastewater forecaster. The cohort contains 12 previously unused physical sites, eight in Illinois. Independence is at the site level. Other project cohorts used overlapping calendar years. Sample collection dates stand in for availability because the archived release has no historical publication vintages.
 
-## Reproduce from the archived snapshot
+## Tycho Main Results and Ablation Study
+
+[Seven-method benchmark, four Chronos ablations, paired predictions and reproducibility](benchmark/README.md). Both original external periods are included for all gaps and long internal gaps.
+
+## Reproduce the CDC application from the archived snapshot
 
 Run from the repository root with NumPy, pandas, SciPy, Matplotlib, PyTorch and Chronos installed. The archived inference code uses Chronos Forecasting 1.5.3, a local copy of amazon/chronos-bolt-small in models/chronos-bolt-small, and the archived daily training masks in experiments/reconstruction/results. See the [project environment guide](../../docs/REPRODUCIBILITY.md) for model setup. The execution environment here provided Chronos under /tmp/fgr-runtime. An installed copy also works.
 

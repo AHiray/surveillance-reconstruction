@@ -14,7 +14,7 @@
 \begin{document}
 {\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont From Forecasting to Reconstruction:\\ Evaluating Time Series Foundation Models for Epidemic Surveillance\par}
 \vspace{6pt}
-\hd{Abstract.} A forecasting model can extrapolate into a gap from either side. Can the resulting trajectory recover the shape of an epidemic between reports? We adapted frozen Chronos-Bolt Small by conditioning its errors on known reports across the gap. On long gaps in two held-out US measles panels, joint residual estimation reduced mean absolute error (MAE) relative to adaptive residual weighting by 0.44 and 0.27 weekly cases. A local-level Kalman smoother retained a lower MAE in both. When Chronos outperformed Kalman in a later measles period, the gap mean accounted for 82\% of the squared-error improvement and curvature accounted for 3\%. In a separate application on 12 previously unused CDC wastewater sites, reconstructed inputs beat linear interpolation, but forecasts from the raw incomplete histories were more accurate. We retain joint estimation as the foundation-model candidate and distinguish level estimation from shape recovery.
+\hd{Abstract.} A forecasting model can extrapolate into a gap from either side. Can the resulting trajectory recover the shape of an epidemic between reports? We adapted frozen Chronos-Bolt Small by conditioning its errors on known reports across the gap. Across seven methods on two previously held-out US measles panels, joint estimation had the lowest overall MAE and RMSE in 1966--67. The Kalman smoother had the lowest overall errors in 1968--69 and the lowest long internal-gap errors in both periods. When Chronos outperformed Kalman in a later measles period, the gap mean accounted for 82\% of the squared-error improvement and curvature accounted for 3\%. In a separate application on 12 previously unused CDC wastewater sites, reconstructed inputs beat linear interpolation, but forecasts from the raw incomplete histories were more accurate. We retain joint estimation as the foundation-model candidate and distinguish level estimation from shape recovery.
 
 \section*{Three research questions}
 \hd{RQ1. How can forecasting models be adapted for data reconstruction?} Reverse the observed suffix to obtain a second forecast, then use observed errors at the far side to correct the trajectory. Compare each step on the same hidden reports.
@@ -29,7 +29,7 @@
 
 \newpage
 \section*{RQ1 and RQ2 \enspace From two forecasts to joint conditioning}
-\hd{Evaluation design.} Project Tycho Level 2 v1.1.0 provides US state-level weekly case reports. We select seven-day Saturday-ending intervals, preserve reported zeros, exclude conflicting duplicates and leave unreported weeks missing. Most method comparisons use nonoverlapping 26-week tiles with at least six exact reports. We hide approximately 25\% or 50\% of actual reports by regular sampling, random masking or a contiguous block, with separate edge conditions. Methods share hidden dates and retained values. The primary mechanism test concerns interior gaps of at least eight calendar weeks. MAE and RMSE are computed within each series and then averaged equally across series. A date can be scored under multiple masks. Intervals resample whole series. The source snapshots lack historical publication vintages.
+\hd{Evaluation design.} Project Tycho Level 2 v1.1.0 provides US state-level weekly case reports. We select seven-day Saturday-ending intervals, preserve reported zeros, exclude conflicting duplicates and leave unreported weeks missing. Most method comparisons use nonoverlapping 26-week tiles with at least six exact reports. We hide approximately 25\% or 50\% of actual reports by regular sampling, random masking or a contiguous block, with separate edge conditions. Methods share hidden dates and retained values. The primary mechanism test concerns interior gaps of at least eight calendar weeks. MAE and RMSE are computed within each series and then averaged equally across series. A date can be scored under multiple masks. Pointwise 95\% percentile intervals use 4,000 paired jurisdiction resamples (seed 37), keeping all masks and targets of each jurisdiction together. They describe between-jurisdiction variation within period and are unadjusted for multiple comparisons. The source snapshots lack historical publication vintages.
 
 \hd{Bidirectional forecasting.} For anchors $a,b$, run the frozen model on the visible prefix and on the visible suffix in reverse order. Both directions preserve natural missingness. At position $t$, the medians receive weights $1-z$ and $z$, with $z=(t-a)/(b-a)$. On the 1950--51 validation panel, MAE on long gaps fell from 228.36 cases with the forward forecast to 122.25 using both directions. The suffix is already known at reconstruction time. At an edge, only one direction is supported.
 
@@ -46,32 +46,51 @@ $K$ is a lag-indexed correlation matrix estimated from standardized training-pat
 \hd{Figure 1.} One validation window illustrates the inputs and held-back targets. It is the first eligible series/date under the 50\% internal-block mask with seed 37. Both methods see the dark points.
 
 \newpage
-\section*{RQ2 \enspace Joint estimation improves the Chronos comparison}
-The correlation estimate used 3,123 distinct directional paths from six measles states in 1940--49. The 1950--51 validation criterion selected 5\% diagonal shrinkage from 5\%, 25\% and 50\%. For the independent state/time comparison we excluded all 24 previously nominated jurisdictions and admitted remaining state-level series with at least 50\% training-period coverage. The 1966--67 panel includes DC. Some jurisdictions reappear in the second period.
+\section*{Main Results \enspace Comparison with reconstruction baselines}
+We retained both external panels specified for the original joint estimator. They cover 90 and 58 nonoverlapping 26-week tiles respectively, from jurisdictions outside the 24 previously nominated. Eligibility used only 1940--49 reporting coverage. These periods were already examined in earlier work. Every row uses identical visible reports, artificial masks and hidden targets; coverage is 100\%. The all-gap endpoint includes edges. Long internal gaps span at least eight missing calendar weeks between visible reports.
 
-\begin{center}\small
-\begin{tabular}{lrrr}\toprule
- & Development & \multicolumn{2}{c}{New jurisdictions and years}\\
-\cmidrule(lr){3-4}
-Weekly case MAE & 1950--51 & 1966--67 & 1968--69\\\midrule
+\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrr}\toprule
+ &\multicolumn{2}{c}{1966--67 (24 jurisdictions)}&\multicolumn{2}{c}{1968--69 (19 jurisdictions)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & All & Long internal & All & Long internal\\\midrule
 \tableinput{tycho_rows.tex}
-\midrule Series / hidden report instances & 6 / 612 & 24 / 1,959 & 19 / 1,227\\\bottomrule
-\end{tabular}
-\end{center}
-\hd{Table 1.} All rows use the same long-gap reports within a column. Counts, data coverage and eligible jurisdictions change across periods. Compare methods vertically.
+\midrule Hidden report instances & 9,912 & 1,959 & 6,016 & 1,227\\\bottomrule
+\end{tabular}\end{center}
+\hd{Table 1.} Reconstruction MAE / RMSE in weekly reported cases. Both metrics weight jurisdictions equally. Bold indicates the smallest error among the seven methods in a column.
 
-\hd{Which component helped?} Against adaptive correction, joint estimation reduced external MAE by 0.44 cases (95\% paired site bootstrap interval 0.09--0.91; 18/24 jurisdictions improved) and 0.27 (0.11--0.45; 16/19 improved). Replacing learned correlation by a fixed Brownian correlation raised MAE by 0.29 and 0.22. Holding learned correlation fixed, using all opposite reports instead of only the nearest anchor reduced MAE by a smaller 0.09 and 0.13. The first of those two intervals included zero.
+\begin{center}\includegraphics[width=.83\linewidth]{benchmark.pdf}\end{center}
+\hd{Figure 2.} A point left of zero indicates lower MAE than Kalman on the same cases.
 
-\hd{Where did it fail?} Kalman reduced long-gap MAE by a further 0.34 and 0.43 cases. Its RMSEs were 23.77 and 9.14 versus 24.46 and 9.92 for joint estimation. At 1--2 and 3--7 weeks the earlier adaptive method also beat joint estimation in both periods. The gain over basic bidirectional Chronos was small in 1966--67 and essentially zero at the displayed precision in 1968--69.
+\hd{Comparison with Kalman.} Joint estimation had the lowest overall errors in 1966--67. Its MAE difference from Kalman was $-0.53$ cases (95\% paired jurisdiction bootstrap interval $[-1.12,-0.03]$). The 1968--69 difference was $+0.08$ $[-0.08,0.26]$. For long internal gaps Kalman had lower MAE and RMSE both times. The MAE differences were $+0.34$ $[-0.24,0.96]$ and $+0.43$ $[0.06,0.99]$.
 
-\hd{Fine-tuning.} Rank-four LoRA updates to attention query/value projections improved some internal gaps. In a separate 1962--63 known-state panel they reduced internal error but increased single-sided edge MAE from 147.86 to 160.56. Combining tuned medians with joint conditioning did not consistently beat the frozen version. Native MOMENT, a time-indexed TabPFN subset, PCHIP and matched adaptive heads were also evaluated. Their differing panels are indexed with the component studies.
+\hd{How well was the gap average recovered?} For each gap we also compared the predicted and reported mean on the artificially hidden dates, weighting gaps equally within jurisdiction. On long gaps these absolute errors were 8.65 and 4.00 cases for joint estimation, compared with 7.73 and 3.41 for Kalman. They quantify error in the average reported burden during a gap. Weeks originally unreported have no reference value.
+
+\newpage
+\section*{Ablation Study \enspace Which Chronos components help?}
+All four versions use the same frozen Chronos-Bolt Small checkpoint. The forward version uses the visible prefix; at leading edges its original fallback carries the first visible report backward. The bidirectional version additionally uses the reversed visible suffix. Endpoint and joint correction share the bidirectional predictions at single-sided edges. The joint estimator uses only available reports inside the tile at inference.
+
+\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrr}\toprule
+ &\multicolumn{2}{c}{1966--67 (24 jurisdictions)}&\multicolumn{2}{c}{1968--69 (19 jurisdictions)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & All & Long internal & All & Long internal\\\midrule
+\tableinput{ablation_rows.tex}
+\bottomrule\end{tabular}\end{center}
+\hd{Table 2.} Reconstruction MAE / RMSE on exactly the targets in Table 1. Bold uses unrounded values within the four ablations.
+
+\hd{Where do the gains come from?} Adding the second direction lowered long-gap MAE from 17.01 to 13.93 cases in 1966--67 and from 7.05 to 6.02 in 1968--69. Endpoint correction improved the first result and worsened the second. Joint estimation reduced long-gap MAE by 0.23 relative to the plain bidirectional version in the first period and by less than 0.01 in the second. Across all gaps, plain bidirectional Chronos had slightly lower MAE in both periods. The paired MAE differences (joint minus bidirectional) on long gaps were $-0.230$ [$-0.926$, $+0.318$] and $-0.002$ [$-0.299$, $+0.214$]. Across all gaps they were $+0.079$ [$-0.125$, $+0.298$] and $+0.022$ [$-0.083$, $+0.129$]. All four RMSE intervals for this comparison also included zero. These panels leave the incremental benefit of joint estimation uncertain.
+
+\hd{Parameter selection and controls.} Six states in 1940--49 supplied 3,123 directional training paths. Long-gap state-macro validation MAE in 1950--51 selected 5\% diagonal shrinkage from 5\%, 25\% and 50\%. The Gaussian process uses a Mat\'ern $3/2$ kernel with a window-specific generalized least-squares mean. Training MAE shortlisted five of 20 length/noise combinations. The same validation criterion selected a 16-week length and noise-to-signal variance ratio of 0.01. Both choices were frozen across periods and endpoints.
+
+Mean imputation uses the visible within-tile mean. Linear and shape-preserving cubic (PCHIP) interpolation carry the nearest value at edges. The local-level Kalman smoother retains the project's fixed process-to-measurement variance ratio of $1/7$. MOMENT-Small uses its pretrained reconstruction head, native visibility mask and masked padding. No method receives dates or values beyond the common tile as test input.
 
 \newpage
 \section*{RQ3 \enspace Level recovery explains most of the gain}
 Within each scored gap, project the error onto a constant, a linear function of calendar week, and the remaining orthogonal deviation. Squared components sum exactly to total squared error. Curvature here means the residual after linear projection; it can include reporting noise. It does not directly measure latent incidence.
 
 \begin{center}\includegraphics[width=.88\linewidth]{shape.pdf}\end{center}
-\hd{Figure 2.} Positive bars favor joint Chronos. In 1972--73 it reduced long-gap MAE from 13.26 to 11.97 (paired difference $-1.28$, 95\% interval $[-2.43,-0.17]$, using unrounded scores). Of the 97.93 cases$^2$ MSE reduction, 80.16 came from level, 15.13 from slope and 2.64 from curvature. In 1970--71 its MAE was slightly lower but its squared error was higher.
+\hd{Figure 3.} Positive bars favor joint Chronos. In 1972--73 it reduced long-gap MAE from 13.26 to 11.97 (paired difference $-1.28$, 95\% interval $[-2.43,-0.17]$, using unrounded scores). Of the 97.93 cases$^2$ MSE reduction, 80.16 came from level, 15.13 from slope and 2.64 from curvature. In 1970--71 its MAE was slightly lower but its squared error was higher.
 
 \hd{Can the useful fluctuations be recognized?} An oracle choosing Chronos or Kalman once per gap could improve on the better fixed method by 9.7\% and 5.5\% in these periods. After subtracting each gap's mean, rank correlations between the Chronos correction and the true correction to Kalman were 0.019 and $-0.046$. A twelve-parameter shape head using Chronos did not consistently beat the same head using PCHIP. In a disease/time transfer to animal rabies, Kalman had lower MAE in both periods. In a semi-synthetic measles experiment, adding a concealed pulse to the known hidden intensity, with all visible observations fixed, reversed the MAE ranking.
 
@@ -91,11 +110,11 @@ Forecast input or reference & 2024 & 2025--Oct 2026 & Pooled MAE\\\midrule
 \tableinput{cdc_rows.tex}
 \midrule Sites / origins & 12 / 144 & 11 / 237 & 12 / 381\\\bottomrule
 \end{tabular}\end{center}
-\hd{Table 2.} MAE in $\log_{10}(1+\text{copies/L})$. All methods covered the same 1,746 target-day instances. Pooled scores weight sites equally across the full period.
+\hd{Table 3.} MAE in $\log_{10}(1+\text{copies/L})$. All methods covered the same 1,746 target-day instances. Pooled scores weight sites equally across the full period.
 
 Joint filling improved over linear interpolation by 0.0208 (95\% site bootstrap interval 0.0105--0.0313). Against bidirectional filling with identical edges, joint minus bidirectional was $-0.0038$ [$-0.0083$, $+0.0001$]. Raw histories gave lower MAE at 10/12 sites. Joint minus raw was $+0.0238$ [$+0.0095$, $+0.0387$]; pooled RMSE was 0.4820 versus 0.4520. Raw inputs are the better forecasting choice in this application. Natural gaps have no ground truth here.
 
-\hd{Scope and conclusion.} Eight application sites were in Illinois. Site bootstrap intervals omit correlated regional shocks. Retrospective snapshots cannot establish real-time data availability or exclude overlap with foundation-model pretraining. Masking observed reports does not identify error on naturally unreported weeks. Across these experiments the more reproducible benefit was in level estimation. We close method exploration with joint residual estimation as the primary foundation-model candidate and statistical smoothing as an essential comparator.
+\hd{Scope and conclusion.} Eight application sites were in Illinois. Site bootstrap intervals omit correlated regional shocks. Retrospective snapshots cannot establish real-time data availability or exclude overlap with foundation-model pretraining. Masking observed reports does not identify error on naturally unreported weeks. On the Tycho benchmark the frozen-backbone framework ranked in the top three on all eight descriptive metrics and outperformed MOMENT on each. The most consistent component gain came from access to both sides of a gap. Across the mechanism studies the more reproducible benefit was in level estimation. We close method exploration with joint residual estimation as the primary foundation-model candidate and statistical smoothing as an essential comparator.
 
 \hd{Sources and reproduction.} \href{https://zenodo.org/records/12608994}{Project Tycho Level 2 v1.1.0} (Van Panhuis et al.); \href{https://data.cdc.gov/d/j9g8-acpt}{CDC/NWSS and contributing jurisdictions}; \href{https://arxiv.org/abs/2403.07815}{Chronos} (Ansari et al.) and the \href{https://huggingface.co/amazon/chronos-bolt-small}{Bolt checkpoint}; \href{https://proceedings.mlr.press/v235/goswami24a.html}{MOMENT} (Goswami et al.); \href{https://arxiv.org/abs/2511.05980}{time-indexed imputation} (Le Naour et al.); \href{https://gaussianprocess.org/gpml/chapters/RW2.pdf}{conditional regression} (Rasmussen and Williams). Source tables, hashes and commands are indexed in \texttt{experiments/final\_study/README.md}.
 \end{document}

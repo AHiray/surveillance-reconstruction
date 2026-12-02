@@ -12,6 +12,7 @@
 \setbeamersize{text margin left=9mm,text margin right=9mm}
 \setbeamertemplate{footline}{\hfill\color{sea}\insertframenumber\ / \inserttotalframenumber\hspace{9mm}\vspace{3mm}}
 \newcommand{\take}[1]{\par\medskip{\color{sea}\bfseries #1}\par}
+\makeatletter\newcommand{\tableinput}[1]{\@@input #1 }\makeatother
 \begin{document}
 \begin{frame}\relax
 {\Huge\bfseries From Forecasting to Reconstruction\par}
@@ -42,18 +43,28 @@ Run frozen Chronos forward from the left and backward from the right. Compare ea
 \take{The backbone is frozen. Only the error correlation is estimated on historical training reports.}
 \end{frame}
 
-\begin{frame}{Joint estimation improved on adaptive weighting}
-State-equal long-gap reconstruction MAE in weekly measles cases
-\begin{center}\begin{tabular}{lrr}\toprule
- & 1966--67 & 1968--69\\\midrule
-Local-level Kalman & \textbf{13.35} & \textbf{5.59}\\
-Bidirectional Chronos & 13.93 & 6.02\\
-Adaptive weighting & 14.14 & 6.29\\
-Joint estimation & 13.70 & 6.02\\
-LoRA with endpoint correction & 14.26 & 6.12\\\bottomrule
-\end{tabular}\end{center}
-New states and new years; 24 and 19 jurisdictions respectively.
-\take{Kalman remained more accurate in both external periods.}
+\begin{frame}{Main Results \quad Seven methods on matched Tycho gaps}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrr}\toprule
+ &\multicolumn{2}{c}{1966--67 (24 jurisdictions)}&\multicolumn{2}{c}{1968--69 (19 jurisdictions)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & All & Long internal & All & Long internal\\\midrule
+\tableinput{tycho_rows.tex}
+\bottomrule\end{tabular}\end{center}
+MAE / RMSE in weekly reports. Each method covers all 15,928 hidden report instances. Long internal gaps span at least eight weeks.
+\take{Ours led overall in 1966--67. Kalman led overall in 1968--69 and on long internal gaps in both periods.}
+\end{frame}
+
+\begin{frame}{Ablation Study \quad What does each component add?}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrr}\toprule
+ &\multicolumn{2}{c}{1966--67 (24 jurisdictions)}&\multicolumn{2}{c}{1968--69 (19 jurisdictions)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & All & Long internal & All & Long internal\\\midrule
+\tableinput{ablation_rows.tex}
+\bottomrule\end{tabular}\end{center}
+Each column uses the same masks and targets as the main comparison.
+\take{The second direction improved both periods. Joint estimation improved long-gap MAE over plain bidirectional Chronos by 0.23 cases in the first period and less than 0.01 in the second. Both paired 95\% intervals include zero.}
 \end{frame}
 
 \begin{frame}{RQ3 \quad What did the foundation model recover?}

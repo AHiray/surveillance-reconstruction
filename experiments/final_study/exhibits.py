@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from benchmark.tables import main as benchmark_exhibits
 
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parent
@@ -33,22 +34,7 @@ def latex_rows(metric, methods, panels, fmt):
 
 
 def main():
-    d = pd.read_csv(
-        EXP / "residual_process/panel/metrics.csv", dtype={"split": str}
-    ).query("subset=='long'")
-    lookup = d.set_index(["method", "split"]).mae
-    methods = [
-        ("linear", "Linear interpolation"),
-        ("kalman", "Local-level Kalman smoother"),
-        ("bidirectional", "Bidirectional Chronos"),
-        ("corrected", "With endpoint correction"),
-        ("adaptive", "Adaptive multi-observation correction"),
-        ("process", r"\textbf{Joint residual estimation}"),
-        ("lora", "LoRA with endpoint correction"),
-    ]
-    (OUT / "tycho_rows.tex").write_text(
-        latex_rows(lookup, methods, ["validation", "1966", "1968"], ".2f")
-    )
+    benchmark_exhibits()
     c = pd.read_csv(HERE / "application/scores.csv").set_index(["method", "period"]).mae
     methods = [
         ("persistence", "Persistence"),
