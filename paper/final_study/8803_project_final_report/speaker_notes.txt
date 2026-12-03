@@ -1,0 +1,31 @@
+10-minute rehearsal plan. Reserve 10:00-12:00 for questions and transition.
+
+0:00-0:45  From Forecasting to Reconstruction
+Open with one missing week. A blank in a reporting system is not a zero. Ask the audience to imagine drawing the part of a curve nobody saw. State the full project title and distinguish historical reconstruction from forecasting.
+
+0:45-1:50  A missed sample leaves two different questions
+The proposal used forecast errors to weight four ways of filling wastewater histories. The milestone found little gain over equal weighting. If a sample was never collected, forecast error cannot tell us whether the historical concentration was right. We switched to masking real Tycho reports so that the hidden values could be checked, then returned to the original application with the method fixed.
+
+1:50-2:50  What the model sees
+Point to the dark dots before discussing the dashed hidden observations. This is one Connecticut validation window, not a chosen success case. The primary test uses 26-week tiles. Keep exact reported zeros, leave naturally missing slots blank, and hide only reports that can later serve as targets. A later observed week is allowed inside a retrospective window.
+
+2:50-4:10  Two forecasts give the gap two boundaries
+Read the top arrow from left to right. Continue past the hidden interval until the model predicts the observed reports on the right. Read the lower arrow the other way. A forecast near its own starting point has more weight in the blend. At a leading or trailing edge only one direction is supported. Both calls reuse exactly the same frozen weights.
+
+4:10-5:10  Use errors we can actually observe
+Suppose the forward forecast stays low when the next observed weeks are high. Correcting the missing weeks makes sense only to the extent that errors at those horizons tend to move together. Nearby reports often repeat the same evidence. Use a correlation learned on training states, solve for the joint correction, and finally combine the two directions. No fine-tuning of Chronos.
+
+5:10-6:20  The best method depends on which gaps we score
+These are two prespecified external cohorts, later reused for the full seven-way baseline comparison. Error is MAE in weekly cases, computed per jurisdiction and averaged. Point out the reversal between columns and the two long-gap rows. The report includes the mean, linear interpolation, PCHIP, GP and MOMENT, plus RMSE for all seven.
+
+6:20-7:20  Most of the gain came from the second direction
+Hold the backbone fixed. Trace the first row from left to right. Forward to bidirectional is the largest change. Endpoint correction helps in one period and hurts in the other. For joint minus bidirectional, the paired 95% intervals on long-gap MAE include zero in both periods. A good framework does not establish that every component is necessary.
+
+7:20-8:15  A better average can explain a better curve
+The bars partition squared error. Positive values favor Chronos. In 1972-73, when Chronos improved on Kalman, 82 percent of the gain was in the mean and just 3 percent was in curvature. In the preceding period the squared-error comparison went the other way. Avoid extending the 82 percent figure to all data or calling reporting noise an epidemic peak.
+
+8:15-9:15  Back to wastewater: should we fill first?
+Twelve new CDC sites were chosen using pre-2024 metadata. Every route uses the same 56-day history, 14-day forecasting model, 381 origins and 1,746 exact future targets. The median window has just 16 measured days. Native missing values beat our reconstruction at ten sites. These scores answer a forecasting question in log concentration units.
+
+9:15-10:00  What the evidence supports
+Close with three decisions. Use both sides for retrospective reconstruction. Keep a statistical smoother in the benchmark and distinguish level from peak shape. For downstream forecasting, test the raw history first. Invite questions at ten minutes, leaving two minutes for questions and transition. If asked about deployment, explain that no historical release vintages were available.

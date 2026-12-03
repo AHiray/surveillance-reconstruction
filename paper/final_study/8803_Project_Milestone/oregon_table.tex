@@ -1,0 +1,16 @@
+\begin{table}[t]
+\caption{Oregon weekly evaluation: fourteen-day forecasts, zero assumed lag. Lower MAE/FPR and higher sensitivity are preferable. Methods use their frozen fitted thresholds; this is not a matched-FPR comparison.}
+\label{tab:oregon}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Method & MAE & Sens. (\%) & FPR (\%) \\
+\midrule
+Raw Chronos & 0.487 & 21.0 & 15.1 \\
+FGR & 0.498 & 10.5 & 8.4 \\
+Local-level Kalman & 0.423 & 14.0 & 7.0 \\
+Utility-selected blend & 0.460 & 22.5 & 12.0 \\
+Shrinkage blend & 0.432 & 19.0 & 7.8 \\
+\bottomrule
+\end{tabular}
+\end{table}

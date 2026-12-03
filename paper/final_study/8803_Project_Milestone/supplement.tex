@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{booktabs,graphicx,amsmath,hyperref}
+\setlength{\emergencystretch}{1em}
+\title{Sparse Wastewater Surveillance: Numerical Supplement}
+\author{Lucheng Fu and Arnav Hiray}
+\date{November 3, 2026}
+\begin{document}\maketitle
+\section{Reading the experiments correctly}
+Forecast horizon means future days predicted; input history means past days supplied; reporting lag means an assumed delay before a sample becomes available. They are separate quantities. Original experiments evaluate both seven- and fourteen-day horizons with 256-day histories and reporting lags of zero, two or seven days. Later ideation, Oregon and shorter-history comparisons evaluate fourteen-day forecasts at zero lag only. Unrun history--horizon combinations must not be inferred from these tables.
+
+The main paper focuses on raw Chronos (missing daily positions preserved), equal-four, FGR, local-level Kalman, flow-informed reconstruction, and heterogeneous Kalman--Chronos blends. Raw Chronos still uses the prescribed cleaning and log transform. Equal-four/FGR share the same reconstruction library and backbone; their difference is weighting. A utility blend changes the forecast family and its alarm threshold. It is not another name for FGR.
+
+MAE is averaged within mask phase, within site, then across sites. Different target units prohibit pooling raw errors across sources. Rise sensitivity/FPR depend on eligible observed labels and the alarm threshold; a lower error does not establish better detection or clinical lead time. The Oregon sites were unused when the method was locked, but have since been inspected. Context sensitivity and subsequent method choices are exploratory. Full summary CSVs, including all reporting lags, controls and available-origin results, are bundled under \texttt{evidence/} in the code package.
+
+\section{Dataset statistics and interpretation}
+CDC comprises 30 selected assay streams, not the full national database; 19 have test-period reports and 15 contribute uncensored forecast errors. San Jos\'e is one plant and one primary daily target series with 670 observations. Its raw N and PMMoV measurements do not add independent sites. Swiss is a 14-plant SARS-N2/respv6 subset, not the entire multi-pathogen export.
+
+Median observed-day coverage within each stream's first-to-last-report span is 24.2\%, 100\% and 61.7\% for CDC, San Jos\'e and Swiss. These fractions include intentional non-daily sampling. CDC censoring rises from 9.2\% in training to 26.3\% in testing. San Jos\'e seven-day correlation falls from .840 to .503. Among the same ten Swiss plants with testing data, median seven-day correlation falls from .733 to .200 and log-target IQR from .803 to .339. These descriptive changes over unequal windows do not identify a biological regime shift.
+
+\begin{center}\includegraphics[width=\linewidth]{figures/datasets.pdf}\end{center}
+Each dot is a site; circles denote training and squares testing. IQR/correlation estimates require at least 20 exact reports/pairs. The correlation uses dates exactly seven days apart without interpolation. Supported sites can differ between periods in the figure. ``Exact'' means uncensored, not noiseless.
+
+San Jos\'e raw and PMMoV-normalized log signals correlate .949, but normalization does not simply smooth them (standard deviations .603/.611). Across the 91 Swiss plant pairs, median correlation of observed weekly medians is .826, indicating shared temporal patterns rather than independent wave replication. Among 5,098 positive Swiss sample-days with repeated measurements, median replicate coefficient of variation is .094 (90th percentile .330). The median plant flow P90/P10 ratio is 2.44. Replicate disagreement and flow motivate measurement-aware evaluation; they do not establish infection prevalence or dilution as the cause of a particular change.
+\clearpage
+\input{all_sites_supplement.tex}
+\clearpage
+\begin{center}\includegraphics[width=\linewidth]{figures/sparsity.pdf}\end{center}
+Relative MAE across sampling conditions in the original benchmark. The zero line is raw Chronos; negative values favor the comparison method. Conditions have different eligible outcomes.
+\input{supplement_tables.tex}
+\section{Availability and uncertainty}
+In Oregon, 28-day histories support 82.3\% of weekly and 53.0\% of outage forecast opportunities relative to the existing 256-day calendar; 56 days supports 99.6\% and 96.3\%, and 112 days retains all those opportunities. Eligibility requires at least three actual retained samples in the context. Common-date tables can therefore exclude difficult dates. The bundled summaries additionally provide the larger 56/112/256-day intersection and separate all-available scores.
+
+On the four-length common Oregon weekly subset, the utility blend's 112-minus-256-day MAE difference is $-.00224$ with descriptive 95\% site-bootstrap interval $[-.00914,.00426]$. Its small accuracy gain is uncertain and its rise sensitivity is lower. The history comparison does not refit parameters or thresholds for each length. These intervals resample sites, are conditional on observed histories and are not multiplicity-adjusted. The earlier primary Oregon comparisons instead use paired site/shared calendar-block resampling; do not conflate the two procedures.
+
+
+\end{document}

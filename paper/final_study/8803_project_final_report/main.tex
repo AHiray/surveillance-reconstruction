@@ -1,0 +1,176 @@
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{booktabs,amsmath}
+\settopmatter{printacmref=false,printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference{}{}{}
+\acmYear{2026}
+\copyrightyear{2026}
+\setcopyright{none}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=black}
+\setlength{\emergencystretch}{1em}
+
+\makeatletter\newcommand{\tableinput}[1]{\@@input #1 }\makeatother
+\begin{document}
+
+\title{From Forecasting to Reconstruction: Evaluating Time Series Foundation Models for Epidemic Surveillance}
+\subtitle{8803 EPI Project Final Report}
+
+\author{Lucheng Fu}
+\email{luchengfu@gatech.edu}
+\affiliation{
+  \institution{Georgia Institute of Technology}
+  \city{Atlanta}
+  \state{GA}
+  \country{USA}
+}
+
+\author{Arnav Hiray}
+\email{ahiray3@gatech.edu}
+\affiliation{
+  \institution{Georgia Institute of Technology}
+  \city{Atlanta}
+  \state{GA}
+  \country{USA}
+}
+
+\renewcommand{\shortauthors}{Fu and Hiray}
+
+\begin{abstract}
+A missing week in an epidemic curve leaves two questions open. Can we estimate how many cases were reported that week? Would filling the gap improve a forecast made later? We studied the first question by hiding known weekly measles reports and the second using naturally sparse wastewater records. Our method runs a frozen Chronos forecaster into a gap from both sides. It then corrects each forecast using its errors at reports on the opposite side. Across 15,928 masked report instances from Project Tycho, the method had the lowest overall error among seven methods in 1966--67. A local-level Kalman smoother led in 1968--69 and on long internal gaps in both periods. Using both sides helped more consistently than correcting the residuals. When Chronos improved on smoothing in a later period, most of the squared-error gain came from estimating the average level of the gap. On 12 separate wastewater sites, forecasting directly from the sparse history gave lower error than filling it first.
+\end{abstract}
+\keywords{epidemic surveillance, time series reconstruction, missing data, Chronos}
+\maketitle
+\section{Introduction}
+A missing report and a report of zero cases mean different things. Joining the surrounding weeks with a line gives a complete curve, but the straight segment can hide a rise or put its peak in the wrong week. For a retrospective description of an epidemic, the magnitude and timing of that rise matter. For a forecast made months later, the same gap may matter very little.
+
+We started with the forecast question. Our proposal asked whether recent forecast errors could tell us how to fill a sparse wastewater history. At the milestone we evaluated four reconstructions, gave each to the same frozen forecaster, and combined the forecasts. Adaptive weights added little over an equal average. A simple Kalman model was competitive. More importantly, when a site had never taken a sample, we could check the next forecast but could not check the reconstructed concentration. Those experiments left the accuracy of the reconstruction itself unresolved.
+
+We therefore moved the main evaluation to historical measles reports. We can set aside a recorded week, give every method exactly the same remaining observations, and compare its estimate with the actual count. This also lets us ask what a model recovered: the typical count during the gap, its direction of change, or a more complicated shape. We return to wastewater at the end, with the reconstruction rule fixed, to test its effect on a new forecast.
+
+\section{Problem definition}
+Let $x_t$ be a weekly report on a regular calendar grid. At reconstruction time we have values at a subset $V$ of the dates. Our task is to estimate historical $x_t$ for $t\notin V$ using only the reports in this window. An internal gap has visible reports on both sides. At a leading or trailing edge only one side is available. A report after an internal gap is legitimate evidence for a retrospective reconstruction. For downstream forecasting, every such report must still precede or coincide with the forecast origin.
+
+In the benchmark we start with the set $R$ of dates that have actual reports. We remove a known subset $H\subset R$ and give the methods $V=R\setminus H$. We score predictions only on $H$. Dates that were already missing remain missing throughout. The quantity we can evaluate is the reported weekly count. Neither a good reconstruction of reported cases nor a rising wastewater concentration establishes the number of infections that actually occurred.
+
+\section{Related work}
+\paragraph{Surveillance under irregular sampling.}
+Wastewater surveillance provides a community signal even when clinical testing patterns change~\cite{kirby}. Chan et al.~\cite{chan} studied how thinning wastewater samples affects trend estimates. Their experiment motivates our use of controlled masking: reducing a dense record leaves measured values against which a method can be checked. Censoring also matters in wastewater. A measurement below a laboratory's detection limit carries different information from a missed collection. Smoothers designed for censored observations explicitly account for that distinction~\cite{scou}. In our application, nondetects may contribute to the history, while only exact measurements contribute to forecast error.
+
+\paragraph{Classical reconstruction.}
+Linear interpolation connects two endpoints. Shape-preserving piecewise cubic interpolation (PCHIP) also draws on neighboring slopes. Both are useful when a trajectory changes smoothly between measured weeks. A local-level Kalman smoother assumes a latent level that moves by small random steps and noisy measurements around that level. It can discount a single large report rather than forcing the path through it. Gaussian process regression relates observations by a covariance function over their time separation~\cite{gp}. We include all three approaches, along with the visible-window mean. In low-count weeks even the mean can be a difficult baseline to beat.
+
+\paragraph{Pretrained models.}
+Chronos learns forecasting patterns across time series~\cite{chronos}. Chronos-Bolt predicts several future quantiles in one call~\cite{bolt}. It provides a trained model of what might follow a visible prefix, although its forward prediction cannot on its own use a later report. MOMENT offers a different starting point: its pretrained reconstruction head accepts masked inputs directly~\cite{moment}. Comparing both on the same window tests whether a forecasting backbone can be useful for a task with a purpose-built alternative. Task-oriented evaluations of imputation also distinguish recovering a hidden observation from improving the task that follows~\cite{wang}. Our two datasets let us examine each outcome separately.
+
+\section{Method}
+\subsection{Use both sides of the gap}
+Consider two observed weeks $a<b$ with no visible values between them. Forecast from the prefix ending at $a$. Then reverse the suffix starting at $b$ and run the same frozen model again. Reversal puts the nearest right-hand report at the end of the input, where a forecaster ordinarily sees its most recent observation. Natural missing weeks keep their calendar positions. At a missing week $t$, combine the forward and reverse medians with respective weights $1-z$ and $z$, where $z=(t-a)/(b-a)$. Near the left endpoint the forward forecast carries more weight; the reverse forecast dominates near the right.
+
+This construction makes a useful prediction even if the two directions disagree. It also exposes a way to check them. Suppose the forward forecast stays low throughout the gap and remains low in the next few weeks, where high counts were actually reported. That discrepancy is observable. Whether it should change the middle of the gap depends on how errors at those forecast horizons have moved together in earlier records. A single erratic report is a weaker reason to raise the whole trajectory.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/example.pdf}
+\caption{A 26-week Connecticut validation window. Only the dark reports enter reconstruction. The shaded interval and its withheld reports show which part of the curve can be checked. The example was selected by state and date under a fixed mask.}
+\Description{Observed weekly counts, masked values, and joint and Kalman reconstructions across the same historical gap.}
+\end{figure}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.88\textwidth]{figures/directions.pdf}
+\caption{Where the error signal comes from. Each arrow is a separate call to the same forecasting model. Filled dots are reports, and rings mark the reports used to check that direction's forecast. The shaded weeks stay hidden in both calls.}
+\Description{Two calendar strips show the forward forecast reaching later observations and the reverse forecast reaching earlier observations.}
+\end{figure*}
+
+\subsection{Condition on observable forecast errors}
+For each direction, forecast beyond the gap far enough to reach all the visible reports on the opposite side of the window. Index horizons starting at one. Write $O$ for the horizons with visible opposite-side reports and $G$ for the missing horizons. Let $\mu_h$ be the median and $s_h$ half the distance between the 20th and 80th forecast percentiles, floored at one case. The observed standardized error is $r_h=(x_h-\mu_h)/s_h$ for $h\in O$.
+
+We estimate a correlation matrix $K$ for errors at different horizons using historical training reports. To correct one directional forecast, solve
+\begin{align}
+ K_{OO}\alpha &= r_O,\\
+ \widetilde{x}_G &= \mu_G+s_G\odot(K_{GO}\alpha).
+\end{align}
+Here $\odot$ denotes elementwise multiplication. The first equation accounts for correlation among the observed errors. The second transfers their shared information to each hidden horizon and puts the adjustment back in counts. With a single opposite-side observation, the adjustment depends on its residual and its correlation with the hidden horizon. With several similar errors, the solve accounts for their redundancy. If the errors across the gap carry little relation to those at the anchors, the correction stays small. This is the conditional linear prediction used in Gaussian process regression~\cite{gp}, applied to forecast errors rather than directly to the counts.
+
+We correct the forward and reverse paths separately and combine them with the same distance weights as before. We clip negative counts to zero and preserve observed values. At an edge we keep the available one-sided forecast. The method makes point estimates. The two separately corrected directions do not define a joint posterior for the whole epidemic curve.
+
+\subsection{Learn the error correlation}
+We run the frozen backbone on masked training windows for which subsequent reports are known. At a given origin and direction, repeated identical contexts contribute one residual path. For each jurisdiction we accumulate products of standardized errors at each lag and normalize by the zero-lag sum. Originally missing labels contribute no error product. We average the jurisdiction correlations with equal weight. Filling the resulting lag profile along the diagonals gives a matrix $K_0$. We use $K=(1-\lambda)K_0+\lambda I$ to keep similar anchors from making the solve unstable.
+
+Six training states in 1940--49 yielded 3,123 distinct directional paths. We selected $\lambda$ from 0.05, 0.25 and 0.50 by mean absolute error on long internal gaps in the 1950--51 validation data. The selected value was 0.05. This training changes only the error correlation. We use the same Chronos-Bolt Small weights in both directions and throughout the ablation.
+
+\section{Experiments}
+\subsection{Questions and testbed}
+We asked three questions. (1) How does the final method compare with classical reconstruction methods and MOMENT on the same hidden reports? (2) How much comes from seeing both sides, how much from residual correction, and which part of the missing curve improves? (3) Does filling a naturally sparse wastewater history improve a future forecast?
+
+\paragraph{Weekly case reports.}
+We use US state-level measles case counts from Project Tycho Level 2, version 1.1.0~\cite{tycho}. We retain seven-day, Saturday-ending reports, preserve explicit zeros, and exclude conflicting duplicates. We never mix city reports, deaths, or reports covering other intervals. The primary test uses two periods from the original joint-estimator design. Jurisdictions had to meet 50\% coverage in 1940--49 and fall outside the 24 previously nominated jurisdictions. Some jurisdictions occur in both test periods. The seven-method comparison completed missing baselines on these already examined panels; it is a retrospective matched comparison.
+
+We divide each period into nonoverlapping 26-week windows and require six exact reports before masking. We hide 25\% or 50\% of recorded weeks by regular thinning, random removal, or a contiguous block. Separate masks remove reports at the beginning or end. Methods share the retained values and the target dates. We report all missingness conditions together and separately examine internal gaps of at least eight consecutive calendar weeks. This threshold was set in the original design.
+
+\begin{table}[t]\caption{Support for the primary Tycho evaluation. A report can be hidden under several masks.}\centering
+\begin{tabular}{lrr}\toprule &1966--67&1968--69\\\midrule
+Jurisdictions &24&19\\
+Original 26-week windows &90&58\\
+Distinct scored dates within series &1,671&998\\
+Hidden report instances &9,912&6,016\\
+Of these, in long internal gaps &1,959&1,227\\\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Baselines and scoring.}
+Mean imputation averages the visible values in the window. Linear and PCHIP interpolation use the nearest available report at an edge. The Kalman smoother retains the project's fixed process-to-measurement variance ratio of $1/7$. Gaussian process regression uses a Mat\'ern $3/2$ kernel and estimates a constant mean from each visible window. Training performance shortlisted five of 20 kernel length and noise settings. Validation selected a length of 16 weeks and a noise-to-signal variance ratio of 0.01. MOMENT-Small uses its native visibility mask and reconstruction head. All methods see the same 26 calendar slots, including any natural gaps. Masked padding for MOMENT supplies no additional reports.
+
+We compute mean absolute error (MAE) and root mean squared error (RMSE) within each jurisdiction, then average the jurisdiction scores equally. This prevents a state with many reports from determining the result. RMSE puts greater weight on large misses. For paired intervals we resample jurisdictions 4,000 times, keeping each jurisdiction's methods, targets and mask replicas together. The intervals describe variation among jurisdictions in that period. They are pointwise and do not adjust for multiple comparisons.
+
+\begin{table*}[t]\caption{Main results. MAE / RMSE in weekly reported measles cases. Each column compares the same hidden reports. Bold marks the lowest error among the seven methods.}\centering
+\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{1966--67}&\multicolumn{2}{c}{1968--69}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method & All gaps & Long internal & All gaps & Long internal\\\midrule
+\tableinput{tycho_rows.tex}
+\bottomrule\end{tabular}
+\end{table*}
+
+\subsection{Main results}
+Across all gaps in 1966--67, the joint estimator had the lowest MAE and RMSE. Relative to Kalman, it saved an average of 0.53 cases in MAE per scored week (paired 95\% interval for joint minus Kalman, $[-1.12,-0.03]$). In 1968--69 Kalman led overall, with a small MAE difference of $+0.08$ $[-0.08,0.26]$. The long-gap comparison favored Kalman in both periods. The two differences were $+0.34$ $[-0.24,0.96]$ and $+0.43$ $[0.06,0.99]$. Distinguishing these subsets matters: a win averaged over all masks does not establish a win in the long gaps that motivated the correction.
+
+The joint estimator beat linear interpolation, PCHIP, the Gaussian process and MOMENT in MAE in each of the four comparisons. The window mean is a useful check on that finding. In the later long-gap panel it scored 5.85, ahead of the joint estimate at 6.02. When the timing of a rise is poorly determined, a method that follows a plausible but misplaced rise can lose to a flat estimate. These comparisons concern reported counts and the specified model configurations.
+
+\subsection{Ablation study}
+We next hold the forecasting backbone fixed and change the information it uses. The forward-only version uses the left prefix and falls back to the first available value at a leading edge. The second version adds the reverse forecast. A third uses each direction's error at the nearest opposite endpoint and propagates that correction by distance. The final version uses the learned correlation and all visible opposite reports. On a single-sided edge the latter three versions give the same result.
+
+\begin{table}[t]\caption{Ablation on long internal gaps. Lower MAE is better.}\centering
+\begin{tabular}{lrr}\toprule Frozen Chronos input or correction&1966--67&1968--69\\\midrule
+Forward only&17.01&7.05\\
+Bidirectional&13.93&6.02\\
+Endpoint correction&13.83&6.20\\
+Joint residual estimation&13.70&6.02\\\bottomrule\end{tabular}
+\end{table}
+
+Most of the improvement came when the model first saw the right-hand reports. Adding the joint correction to ordinary bidirectional forecasting reduced long-gap MAE by another 0.23 cases in 1966--67 and less than 0.01 in 1968--69. The paired intervals for joint minus bidirectional were $[-0.93,0.32]$ and $[-0.30,0.21]$. Across all gaps ordinary bidirectional forecasting had slightly lower MAE in both periods. The full framework is competitive, but these panels give little evidence that estimating the residual correlation adds a reliable margin.
+
+\subsection{What did Chronos recover?}
+A lower error need not mean a better estimate of a peak. To distinguish a vertical shift from a change in shape, we project errors within a gap onto a constant, a linear function of calendar week and the remaining orthogonal component. Their squared lengths add to total squared error. The first component measures an error in the average count; the last includes both curvature and reporting noise.
+
+\begin{figure*}[t]\centering\includegraphics[width=.82\textwidth]{figures/shape.pdf}
+\caption{Difference in mean squared error between Kalman and joint Chronos on long gaps in two later measles panels. Positive values favor Chronos. The large level contribution changes sign across periods.}
+\Description{A two-period bar chart decomposes the difference into level, slope and curvature.}
+\end{figure*}
+
+In 1972--73, Chronos reduced long-gap MAE from 13.26 to 11.97 relative to Kalman. Of its squared-error reduction, 82\% came from the mean level, 15\% from the slope and 3\% from the remaining shape. In 1970--71 its squared error was higher than Kalman's. The 82\% figure describes the period in which it gained. An independent check varied the left context from 26 to 156 weeks while holding the nearby observations, right context and targets fixed. In two later periods, about three quarters of the reduction in squared error also came from the level. A longer history can help estimate a typical count without identifying when a concealed surge occurred.
+
+\subsection{Return to wastewater forecasting}
+We applied the fixed rule at 12 previously unused CDC wastewater sites~\cite{cdcdata}. We selected sites from pre-2024 sampling metadata and estimated a daily residual correlation on 23 separate historical training sites. Neither the correction rule nor the forecasting head was tuned on the new sites. Each origin used 56 calendar days of history and a 14-day forecast horizon. The median history had only 16 measured days. Nondetects could enter the history at half the detection limit. Only exact future concentrations were scored, in $\log_{10}(1+\mathrm{copies/L})$.
+
+All variants used the same frozen Chronos forecaster on the same 381 origins and 1,746 measured future targets. MAE was 0.398 with linear interpolation, 0.377 with joint reconstruction and 0.353 with the original sparse histories. Raw histories beat joint reconstruction at 10 of 12 sites. The paired site interval for joint minus raw was $[0.009,0.039]$. Improving on linear interpolation as a forecast input was possible, yet explicitly filling the history was unnecessary for this forecaster. This application can check future predictions. It cannot establish what concentration went unmeasured on a particular past day.
+
+\paragraph{Reproducing the comparison.}
+The accompanying software includes a compact replay of the main benchmark and a single-window reconstruction demo. A user can start with the saved forecasts, reproduce the jurisdiction-weighted errors and inspect the predictions for any masked week. The reconstruction demo exposes the directional medians, the visible anchors and the learned lag correlation. This separates the calculation that depends on a model checkpoint from the calculation that combines the evidence. We verified the CDC evaluation by changing observations after a forecast origin and checking that its forecast stayed fixed.
+
+\section{Discussion and conclusion}
+For a historical report bounded by observations, asking the same frozen model to predict from both sides was the most dependable change we made. The harder question was how far to trust its shape between the anchors. Related forecast errors offer a principled reason to adjust a trajectory, but the extra correction had a small and uncertain effect. The Kalman smoother remains a strong choice, especially for the long internal gaps in our primary comparison.
+
+Two limits affect the interpretation. Artificial masking lets us score real reports, while natural omissions can follow a different process. If a reporting disruption coincides with an unusual event, our benchmark may understate the difficulty of recovering it. Also, these are retrospective snapshots. We lack historical publication versions, cannot rule out overlap with general model pretraining, and cannot equate reported counts with underlying incidence. Eight wastewater sites came from Illinois, so site resampling may understate uncertainty from regional changes.
+
+For a retrospective curve, we would report which weeks were observed and distinguish confidence in the gap average from confidence in a peak date. For a forecast, we would keep the raw incomplete input as a baseline even when a plausible reconstruction is available. Independent measurements during an apparent gap would be more informative about peak recovery than another adjustment to the same endpoint residuals.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,385 @@
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{booktabs,amsmath}
+\settopmatter{printacmref=false,printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference{}{}{}
+\acmYear{2026}
+\copyrightyear{2026}
+\setcopyright{none}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=black}
+\setlength{\emergencystretch}{1em}
+
+\begin{document}
+
+\title{Does Forecast-Guided Reconstruction Improve Sparse Wastewater Surveillance?}
+\subtitle{8803 EPI Project Milestone Report}
+
+\author{Lucheng Fu}
+\email{luchengfu@gatech.edu}
+\affiliation{
+  \institution{Georgia Institute of Technology}
+  \city{Atlanta}
+  \state{GA}
+  \country{USA}
+}
+
+\author{Arnav Hiray}
+\email{ahiray3@gatech.edu}
+\affiliation{
+  \institution{Georgia Institute of Technology}
+  \city{Atlanta}
+  \state{GA}
+  \country{USA}
+}
+
+\renewcommand{\shortauthors}{Fu and Hiray}
+
+\begin{abstract}
+Sparse wastewater observations make it difficult to forecast viral activity and recognize increases reliably. We propose Forecast-Guided Reconstruction (FGR), which fills historical gaps in four ways, obtains forecasts from a frozen Chronos model, and weights them using recent forecast errors. We evaluate both forecast accuracy and rise detection under native sampling, weekly thinning, and observation outages. Preliminary results from CDC, San Jos\'e, and Swiss data show little benefit from adaptive weighting over equal weighting. FGR improves on raw Chronos at some CDC sites but performs worse at every Swiss site in the weekly comparison. A simple Kalman model is competitive, motivating an exploratory Kalman--Chronos blend. On additional Oregon streams, the selected blend reduces MAE by about 5.6\% relative to raw Chronos, but does not establish an overall improvement in rise detection. Next, we will improve the candidate forecasts and weighting method, then test whether the revised approach detects sustained rises earlier with fewer false alerts.
+\end{abstract}
+
+\keywords{wastewater surveillance, sparse time series, forecast combination, rise detection}
+\maketitle
+
+\section{Introduction}
+
+Wastewater surveillance can track community viral activity without relying on people seeking clinical testing~\cite{kirby}. In practice, samples arrive intermittently, measurements contain noise, and changes in flow or laboratory conditions can affect concentrations. A useful forecasting method must work with these limitations and help identify increases without producing too many false alerts.
+
+Our project asks whether reconstructing missing observations can help a frozen time-series foundation model. Different reconstruction methods make different assumptions: carrying the latest value forward assumes stability, while interpolation and trend extrapolation introduce changes between observations. Rather than choosing one method in advance, we propose Forecast-Guided Reconstruction (FGR). It generates forecasts from four reconstructed histories and weights them according to recent forecast errors. The Chronos model remains frozen throughout.
+
+The main comparison is between FGR and an equal-weight average of the same four forecasts. This separates the benefit of adaptive weighting from the benefit of combining several reconstructions. We also compare with Chronos receiving missing inputs directly and with simple statistical baselines.
+
+Our evaluation asks two questions: does FGR improve forecasting under sparse observations, and do any improvements help detect rises in the wastewater signal? These outcomes need not agree. A method can reduce average error while missing rises, or detect more rises by issuing more false alerts.
+
+The preliminary results show limited gains from adaptive reconstruction. They also show that a local-level Kalman model is a strong baseline. We therefore explore Kalman--Chronos blends as a follow-up, then check one selected blend on additional Oregon streams. We report this follow-up separately from the original FGR experiments.
+
+\section{Response to Graded Proposal Feedback}
+
+\paragraph{Connect forecasting to practical epidemiological outcomes.}
+The practical surveillance question is whether the available wastewater data indicate an upcoming increase in community viral activity that warrants attention or follow-up. We therefore evaluate missed rises and false alerts: missed rises could delay recognition of increasing activity, while false alerts could prompt unnecessary investigation. This connects the forecasting task to surveillance decisions rather than numerical accuracy alone. 
+
+\paragraph{Evaluate detection under realistic sampling constraints.}
+We added rise-detection sensitivity and false-positive rate under native sampling, weekly thinning, observation outages, and reporting-delay settings. The preliminary results show that lower forecast MAE does not consistently lead to more reliable detection. FGR adds little over equal weighting, and the follow-up blends sometimes detect more rises at the cost of more false alerts. For the final report, we plan to compare methods at matched false-alarm burdens and measure detection delay for sustained rises. These analyses will assess whether any forecasting gains support more reliable or timely surveillance.
+
+\paragraph{Add Target Venue and Research Positioning.}
+We previously emailed the updated Target Venue and Research Positioning section to the TA and Professor Prakash, with the revised proposal containing this section attached.
+
+\section{Data and Evaluation Setup}
+\label{sec:data}
+
+\subsection{Data sources and preparation}
+
+We use three datasets: sparse CDC surveillance records, a daily San Jos\'e series for controlled thinning, and Swiss records with flow measurements. Table~\ref{tab:data} summarizes their sizes. Additional Oregon streams are used separately to evaluate a later model blend.
+
+\begin{table}[t]
+\caption{Dataset sizes before test-period eligibility filtering. Oregon is an additional cohort from the CDC source.}
+\label{tab:data}
+\centering
+\small
+\begin{tabular}{lrrl}
+\toprule
+Source & Sites & Reports & Main role \\
+\midrule
+CDC selected sites & 30 & 9,888 & Sparse surveillance \\
+San Jos\'e & 1 & 670 & Controlled thinning \\
+Swiss SARS-N2 & 14 & 5,525 & Multisite and flow \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{CDC}
+We selected one consistent assay stream at each of 30 NWSS monitoring sites based on coverage before 2024~\cite{cdcdata}. We exclude measurements with known uncorrected inhibition. Values below the detection limit may enter inputs at half that limit, but are excluded from forecast-error calculations and adaptive feedback. Fifteen sites provide uncensored test targets for error evaluation.
+
+\paragraph{San Jos\'e.}
+This dataset contains 670 consecutive daily observations from one wastewater plant~\cite{stanford,chan}. We forecast the N-gene/PMMoV ratio in settled solids. Its daily coverage allows us to hide observations and evaluate predictions against known measurements.
+
+\paragraph{Switzerland.}
+We use SARS-N2 measurements from 14 plants in the EpiSewer dataset, including flow measurements~\cite{swissdata}. We average replicates at the same dilution and exclude dates with ambiguous dilution records. Ten plants have test-period data.
+
+Median observed-day coverage is about 24\% for CDC, 100\% for San Jos\'e, and 62\% for Switzerland. CDC has more below-detection reports later in the record, while San Jos\'e and Swiss test signals have narrower ranges and weaker seven-day correlations than their training signals.
+
+We use $\log_{10}(1+C)$ for CDC and Swiss concentrations, and $\log_{10}(N/\mathrm{PMMoV})$ for San Jos\'e. Errors are reported separately because the target scales differ. All splits are chronological. Validation/test periods begin in January 2024/January 2025 for CDC, November 2021/May 2022 for San Jos\'e, and July 2024/January 2025 for Switzerland.
+
+\subsection{Sampling and forecasting settings}
+
+We evaluate native sampling, weekly thinning, and observation outages. Weekly thinning keeps the first available observation in each seven-day bin, with different starting offsets. Outages hide three weeks out of every twelve.
+
+The original experiments predict seven or fourteen days ahead using 256 days of history, with assumed reporting delays of zero, two, or seven days. Later blend and history-length experiments use fourteen-day forecasts with zero delay.
+
+At each forecast date, methods use only reports available under the assumed delay. Artificially hidden observations are used only for evaluation, never as inputs or adaptive feedback.
+
+\subsection{Evaluation metrics}
+
+We report forecast MAE, rise-detection sensitivity, and false-positive rate (FPR). Sensitivity measures the fraction of observed rises detected; FPR measures the fraction of non-rise cases incorrectly flagged.
+
+An observed rise occurs when the median wastewater signal in the final forecast week exceeds the preceding two-week baseline by more than 25\%. The baseline uses retained observations available at the forecast date. The forecast summary is the median of the seven daily predictions in that final week. Windows without sufficient uncensored observations are excluded.
+
+Results are averaged across forecast dates and sampling offsets within each site, then equally across sites. Paired uncertainty intervals resample sites and shared time blocks to account for correlated observations. These intervals describe the reported comparisons without adjustment for the multiple variants explored during development.
+
+\section{Forecast-Guided Reconstruction}
+\label{sec:methods}
+
+\subsection{Related work}
+
+Wastewater studies have examined sampling frequency~\cite{chan}, online trend estimation with state-space models~\cite{ensor}, and smoothing with censored measurements and outliers~\cite{scou}. More mechanistic approaches model infection, shedding, and dilution to estimate transmission dynamics~\cite{episewer}. These studies motivate realistic observation handling, although our task is narrower: preparing sparse histories for a frozen forecasting model.
+
+FGR builds on downstream-task evaluation of imputation~\cite{wang}, forecast combination~\cite{bates}, and exponential weighting~\cite{cesa}. Adaptive ensembles have also been studied for infectious-disease forecasting~\cite{tsang}. Our question is whether recent errors provide enough feedback to weight reconstruction-based forecasts in sparse wastewater surveillance.
+
+\subsection{Reconstruction and forecasting}
+
+At issuance day $t$, we construct four histories from the available observations: carry-forward, linear interpolation, smoothed interpolation, and a damped local trend. Each preserves observed values. Interpolation uses only endpoints already available at issuance.
+
+The frozen Chronos-Bolt Small model maps each reconstruction $R_k$ to a median forecast $f_k(t,h)$ at horizon $h$~\cite{chronos,bolt}. FGR combines these forecasts rather than combining the reconstructed histories.
+
+For a historical origin $u$ whose full forecast horizon has elapsed, let $J_u$ contain its retained, uncensored target dates. Its reconstruction-specific error is
+\begin{equation}
+e_{k,u}
+=
+\frac{1}{|J_u|}
+\sum_{j\in J_u}
+|f_k(u,t_j-u)-y_j|.
+\end{equation}
+
+We average eligible errors from the preceding 84 days:
+\begin{equation}
+L_{k,t}
+=
+\frac{1}{s|\mathcal M_t|}
+\sum_{u\in\mathcal M_t}e_{k,u},
+\end{equation}
+where $s$ is a scale estimated before validation and $\mathcal M_t$ contains eligible historical origins. Only completed forecast horizons with feedback available by $t$ enter this calculation.
+
+The weights and final forecast are
+\begin{equation}
+w_{k,t}
+=
+\frac{\exp(-\eta L_{k,t})}
+{\sum_r\exp(-\eta L_{r,t})},
+\qquad
+\widehat y(t,h)
+=
+\sum_k w_{k,t}f_k(t,h).
+\end{equation}
+
+We select $\eta$ on validation data and use equal weights when feedback is insufficient. The main comparison uses MAE guidance. We also implemented a direction-loss extension.
+
+\subsection{Baselines}
+
+\paragraph{Reconstruction controls.}
+Equal-four averages the same four Chronos forecasts with fixed equal weights. This is the main control for the adaptive weighting step. We also evaluate each fixed reconstruction and a select-best strategy.
+
+\paragraph{Raw Chronos.}
+Chronos-Bolt Small receives the available log-transformed observations on a daily grid, leaving unobserved dates missing. ``Raw'' refers to the absence of reconstruction, not the absence of preprocessing. All Chronos-based methods use the same frozen backbone and median predictions.
+
+\paragraph{Kalman and persistence.}
+The local-level Kalman baseline assumes
+$x_t=x_{t-1}+\epsilon_t$ and $y_t=x_t+\nu_t$.
+It updates when observations arrive. Missing days increase uncertainty while the point forecast remains flat. Validation selects the process-to-measurement variance ratio. Persistence simply carries the latest observation forward. These controls test whether the neural methods improve on simple estimates of the current signal.
+
+\section{Preliminary Results}
+\label{sec:results}
+
+\subsection{Does adaptive reconstruction help?}
+
+\input{all_sites_table.tex}
+
+Under weekly sampling, FGR outperforms raw Chronos at ten of fifteen CDC sites, but at none of the ten Swiss plants or the San Jos\'e plant (Table~\ref{tab:all}, Figure~\ref{fig:sites}). Its average errors are close to equal-four, and the paired interval for its small CDC advantage over equal weighting includes zero. These results suggest that reconstruction sometimes helps, but adaptive weighting adds little.
+
+Kalman is a strong baseline. It outperforms raw Chronos at all fifteen CDC sites and has lower average error than FGR. In Switzerland, it wins at six plants and loses at four, with average error close to raw Chronos. At San Jos\'e, raw Chronos performs better than both Kalman and FGR.
+
+Across native sampling, weekly thinning, and outages, FGR improves average error in CDC, remains worse in Switzerland, and has mixed results in San Jos\'e. More missing observations do not consistently make FGR more useful. Since the eligible targets differ across sampling conditions, these comparisons do not isolate the effect of sparsity alone.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\textwidth]{figures/sites.pdf}
+\caption{Change in site-level MAE relative to raw Chronos under weekly sampling, with fourteen-day forecasts, 256-day history, and zero reporting delay. Negative values indicate lower error. All eligible original test sites are included; horizontal scales differ by dataset.}
+\label{fig:sites}
+\Description{FGR has mixed results across CDC sites and performs worse at every Swiss site. Blends give small improvements at San Jose.}
+\end{figure*}
+
+\subsection{Follow-up: combining different models}
+\label{sec:blends}
+
+Since the reconstruction forecasts were often similar, we explored combining Kalman and raw Chronos instead:
+\begin{equation}
+\widehat y
+=
+(1-\alpha)\widehat y_{\rm Kalman}
++
+\alpha\widehat y_{\rm Chronos}.
+\end{equation}
+The utility-selected blend fits a fixed $\alpha$ and alert threshold on earlier data to maximize sensitivity within a false-positive budget. The shrinkage blend updates weights from past errors and moves them toward a fixed prior when feedback is limited or stale.
+
+Under weekly sampling, both blends reduce MAE relative to raw Chronos at all fifteen CDC sites and at San Jos\'e. In Switzerland, utility improves error at six plants and shrinkage at eight. Neither beats Kalman on average in CDC.
+
+Better forecasting does not consistently improve detection. Under the same weekly setting, shrinkage slightly increases both sensitivity and FPR relative to Kalman in CDC. At San Jos\'e, both blends match raw Chronos's sensitivity but add false alerts. In Switzerland, utility detects more rises but produces substantially more false alerts, while shrinkage remains closer to raw Chronos.
+
+Alert thresholds were fitted on earlier data and then fixed; these are not matched-FPR comparisons. The blend experiments are exploratory because the original test results had already been inspected during development.
+
+\subsection{Additional-site check in Oregon}
+
+\input{oregon_table.tex}
+
+We tested the utility blend on ten additional Oregon streams after fixing its parameters and alert rule. These streams were not used to choose the method, but remain part of the CDC network, so this is a retrospective new-site check.
+
+Under weekly sampling, utility reduces MAE by about 5.6\% relative to raw Chronos, with a paired interval favoring the blend. Its sensitivity advantage remains uncertain. Compared with Kalman, it detects more rises under the fitted alert rules but has higher FPR and MAE (Table~\ref{tab:oregon}). At a common alert threshold, Kalman is more sensitive, showing that threshold choice explains part of the apparent detection gain.
+
+Oregon therefore supports an accuracy improvement over raw Chronos, but not an overall surveillance benefit. Further method revisions will need a new untouched evaluation.
+
+\subsection{Other experiments}
+
+We tested a flow-informed reconstruction on Swiss data. It reconstructs a flow-adjusted signal, converts it back to concentration using past flow, and preserves observed values. It gives small, uncertain improvements without a demonstrated detection benefit.
+
+We also tested 28-, 56-, and 112-day input histories. None consistently improves performance across datasets, and shorter histories support fewer forecasts during outages. In Oregon, the small MAE gain at 112 days comes with lower rise sensitivity. We retain 256 days as the reference. Bias correction and robust trends also provide no consistent improvement.
+\section{Discussion and Remaining Work}
+\label{sec:next}
+
+\subsection{What the preliminary results suggest}
+
+FGR assumes that recent forecast errors can help choose which reconstruction to trust. The results provide limited support for this idea: different reconstructions often produce similar forecasts, and sparse observations provide little feedback for adjusting their weights. Recent rankings also poorly predict later performance, and removing repeated feedback did not solve the problem.
+
+The methods often underestimate rapid rises, though limited observations and the exclusion of below-detection values may partly explain this pattern. Detection labels also have limitations: many Oregon rises are based on a single measurement and may not represent sustained increases. Finally, assumed reporting delays cannot fully reproduce real-time conditions because historical release records are unavailable.
+
+\subsection{Plan for the final report}
+
+The core FGR implementation, flow extension, blend comparisons, and history-length experiments are complete. The remaining work will focus on improving the method and determining whether it offers more reliable rise detection.
+
+The preliminary results suggest that similar candidate forecasts and limited feedback weaken adaptive weighting. We will explore more diverse forecasts and adjust the weighting method to account for the amount and recency of available observations. Our goal is to improve on equal weighting and strong baselines such as Kalman without increasing false alerts.
+
+We will also evaluate whether the revised method detects sustained rises earlier and more reliably, rather than simply lowering average forecast error. Final evaluation will use data not used during method development. Clinical linkage will be considered if time permits, while the main focus remains wastewater forecasting and rise detection.
+
+\section{Team Contributions}
+
+We divided the work as follows. Lucheng Fu integrated the frozen Chronos model, implemented FGR and its weighting procedure, and ran ablation and follow-up model-blending experiments. He drafted the methods section.
+
+Arnav Hiray prepared the wastewater datasets, implemented candidate reconstructions and statistical baselines, and ran the forecasting and rise-detection evaluation. He drafted the data and evaluation section and prepared the result tables.
+
+We jointly designed the experiments, reviewed related work, and analyzed the preliminary findings. We also wrote the introduction, results, discussion, and responses to proposal feedback together, and revised the full milestone report.
+
+% \section{Target Venue and Research Positioning}
+
+% \textbf{Target venues and venue fit.}
+% Our primary target venue is the Conference on Health, Inference, and Learning (CHIL), and our alternative venue is the International Conference on Infectious Disease Dynamics. CHIL is a good fit because this project develops a machine learning method for a public health time-series problem. Recent CHIL papers illustrate the expected type of contribution. Toye et al.\ show the importance of evaluating imputation methods under realistic missingness patterns \cite{toye2025benchmarking}. Potosnak et al.\ demonstrate application-grounded forecasting for health time series \cite{potosnak2025global}, while Pillai et al.\ study foundation models for health sensing data \cite{pillai2025time2lang}. Together, these papers suggest that a suitable CHIL contribution should combine a clear methodological idea, a meaningful health problem, and careful evaluation under realistic data conditions. The International Conference on Infectious Disease Dynamics would be a suitable alternative if our main findings are more strongly focused on wastewater surveillance and epidemic monitoring.
+
+% \textbf{Research gap and proposed contribution.}
+% Methods such as BRITS and SAITS are mainly trained around reconstruction objectives \cite{cao2018brits,du2023saits}. Wang et al.\ consider downstream-task utility, but their approach requires a trainable downstream model and is applied offline \cite{wang2024task}. It therefore remains unclear how to adaptively choose among reconstructions when using a frozen time-series foundation model. This gap is important for wastewater surveillance, where observations are sparse and the goal is to preserve useful changes in the viral signal rather than only reconstruct missing values. We propose Forecast-Guided Reconstruction (FGR), a lightweight method that constructs several candidate reconstructions and uses recent, leakage-free backtests to weight the forecasts produced from them. The methodological contribution is a task-guided reconstruction strategy for frozen forecasting models. The empirical contribution is an analysis of when reconstruction accuracy and downstream forecasting utility agree or disagree under different observation conditions.
+
+% \textbf{Evaluation and success criteria.}
+% We will evaluate FGR on site-level SARS-CoV-2 wastewater data from the CDC National Wastewater Surveillance System. We will study reduced sampling frequency and contiguous observation gaps. FGR will be compared with each fixed reconstruction, an equal-weight forecast combination, and a select-best strategy. We will report forecast MAE, precision and recall for upward-trend detection, and additional inference cost. We will also test sensitivity to the trend threshold and remove the direction term from the weighting loss as an ablation. A meaningful result does not require FGR to achieve the best score in every setting. Success would be a clear and reproducible characterization of whether adaptive weighting helps, under which observation conditions it helps, and what additional computational cost it requires.
+
+% \textbf{Scope and feasibility.}
+% During the semester, we will focus on SARS-CoV-2, 20--30 wastewater monitoring sites, four candidate reconstructions, and Chronos-Bolt Small as the primary frozen forecasting model. If time permits, we will repeat the main experiment with TimesFM. This scope is sufficient to implement FGR and complete the main comparison, ablation, and sensitivity analysis. A full conference submission could later include additional pathogens, external datasets, more forecasting models, and prospective evaluation. Before submitting to either venue, we will check and follow its current policy on the use and disclosure of AI tools.
+
+% \begingroup
+% \interlinepenalty=10000
+% \begin{thebibliography}{17}
+
+% \bibitem{kirby}
+% Amy E. Kirby et al. 2021.
+% Using wastewater surveillance data to support the COVID-19 response---United States, 2020--2021.
+% \emph{MMWR} 70, 1242--1244.
+% \url{https://doi.org/10.15585/mmwr.mm7036a2}
+
+% \bibitem{chan}
+% Elana M. G. Chan, Lauren C. Kennedy, Marlene K. Wolfe, and Alexandria B. Boehm. 2023.
+% Identifying trends in SARS-CoV-2 RNA in wastewater to infer changing COVID-19 incidence: Effect of sampling frequency.
+% \emph{PLOS Water} 2, e0000088.
+% \url{https://doi.org/10.1371/journal.pwat.0000088}.
+% Correction (2025):
+% \url{https://doi.org/10.1371/journal.pwat.0000456}.
+
+% \bibitem{ensor}
+% Katherine B. Ensor et al. 2024.
+% Online trend estimation and detection of trend deviations in sub-sewershed time series of SARS-CoV-2 RNA measured in wastewater.
+% \emph{Scientific Reports} 14, 5575.
+% \url{https://doi.org/10.1038/s41598-024-56175-2}
+
+% \bibitem{scou}
+% Marie Courbariaux et al. 2022.
+% A flexible smoother adapted to censored data with outliers and its application to SARS-CoV-2 monitoring in wastewater.
+% \emph{Frontiers in Applied Mathematics and Statistics} 8, 836349.
+% \url{https://doi.org/10.3389/fams.2022.836349}
+
+% \bibitem{episewer}
+% Adrian Lison et al. 2026.
+% Real-time estimation of pathogen transmission dynamics from wastewater.
+% \emph{Nature Communications} 17, 8563.
+% \url{https://doi.org/10.1038/s41467-026-75380-3}
+
+% \bibitem{chronos}
+% Abdul Fatir Ansari et al. 2024.
+% Chronos: Learning the language of time series.
+% \emph{Transactions on Machine Learning Research}.
+% \url{https://arxiv.org/abs/2403.07815}
+
+% \bibitem{bolt}
+% Amazon Science.
+% Chronos forecasting: Chronos-Bolt model implementation and documentation.
+% Model revision 772f3d25d38aec6d914c8949dab4462e2d46f5d8.
+% \url{https://github.com/amazon-science/chronos-forecasting}
+
+% \bibitem{wang}
+% Zhixian Wang, Linxiao Yang, Liang Sun, Qingsong Wen, and Yi Wang. 2024.
+% Task-oriented time series imputation evaluation via generalized representers.
+% \emph{Advances in Neural Information Processing Systems} 37.
+% \url{https://arxiv.org/abs/2410.06652}
+
+% \bibitem{bates}
+% John M. Bates and Clive W. J. Granger. 1969.
+% The combination of forecasts.
+% \emph{Operational Research Quarterly} 20, 451--468.
+% \url{https://doi.org/10.1057/jors.1969.103}
+
+% \bibitem{cesa}
+% Nicol\`o Cesa-Bianchi and G\'abor Lugosi. 2006.
+% \emph{Prediction, Learning, and Games}.
+% Cambridge University Press.
+% \url{https://doi.org/10.1017/CBO9780511546921}
+
+% \bibitem{cdcdata}
+% Centers for Disease Control and Prevention.
+% CDC Wastewater Data for SARS-CoV-2.
+% Public dataset j9g8-acpt; local October 2026 snapshot.
+% \url{https://data.cdc.gov/d/j9g8-acpt}
+
+% \bibitem{stanford}
+% Elana M. G. Chan et al. 2022.
+% Data and R code for trend and downsampling analysis of wastewater SARS-CoV-2 RNA paper.
+% Stanford Digital Repository.
+% \url{https://doi.org/10.25740/yg713sw8276}
+
+% \bibitem{swissdata}
+% Adrian Lison et al.
+% EpiSewer study data and analysis code.
+% Snapshot c0202239d5d25d99aab3f8ccb677198965063350.
+% \url{https://github.com/adrian-lison/EpiSewer-study}
+
+% \bibitem{toye}
+% Adedolapo Aishat Toye, Asuman Celik, and Samantha Kleinberg. 2025.
+% Benchmarking missing data imputation methods for time series using real-world test cases.
+% \emph{Proceedings of CHIL}, PMLR 287, 480--501.
+% \url{https://proceedings.mlr.press/v287/toye25a.html}
+
+% \bibitem{tsang}
+% Tim K. Tsang et al. 2024.
+% An adaptive weight ensemble approach to forecast influenza activity in an irregular seasonality context.
+% \emph{Nature Communications} 15, 8625.
+% \url{https://doi.org/10.1038/s41467-024-52504-1}
+
+% \bibitem{potosnak2025global}
+% Willa Potosnak, Cristian Ignacio Challu, Kin G. Olivares, Keith A. Dufendach, and Artur Dubrawski. 2025.
+% Global Deep Forecasting with Patient-Specific Pharmacokinetics.
+% \emph{Proceedings of CHIL}, PMLR 287, 306--336.
+% \url{https://proceedings.mlr.press/v287/potosnak25a.html}
+
+% \bibitem{pillai2025time2lang}
+% Arvind Pillai, Dimitris Spathis, Subigya Nepal, Amanda C. Collins, Daniel M. Mackin, Michael V. Heinz, Tess Z. Griffin, Nicholas C. Jacobson, and Andrew Campbell. 2025.
+% Beyond Prompting: Time2Lang---Bridging Time-Series Foundation Models and Large Language Models for Health Sensing.
+% \emph{Proceedings of CHIL}, PMLR 287, 268--288.
+% \url{https://proceedings.mlr.press/v287/pillai25a.html}
+
+% \end{thebibliography}
+% \endgroup
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

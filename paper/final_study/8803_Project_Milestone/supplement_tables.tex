@@ -1,0 +1,105 @@
+\section{Original FGR forecast horizons}
+These use 256-day input histories and zero reporting lag. Sensitivity/FPR use a common forecast ratio of 1.25. Each horizon uses its eligible observations; labels differ by horizon and sampling condition.
+\begin{center}\small\begin{tabular}{llrrrr}\toprule
+Source & Sampling & Ahead (days) & MAE & Sens. (\%) & FPR (\%) \\ \midrule
+CDC & native & 7 & 0.5895 & 18.76 & 12.05 \\
+CDC & native & 14 & 0.6140 & 20.25 & 11.81 \\
+CDC & weekly & 7 & 0.6073 & 16.33 & 11.26 \\
+CDC & weekly & 14 & 0.6164 & 25.60 & 9.97 \\
+CDC & outage & 7 & 0.5784 & 18.90 & 10.96 \\
+CDC & outage & 14 & 0.5957 & 20.05 & 14.51 \\
+San Jos\'e & native & 7 & 0.1603 & 0.00 & 7.14 \\
+San Jos\'e & native & 14 & 0.1844 & 0.00 & 7.69 \\
+San Jos\'e & weekly & 7 & 0.2082 & 39.29 & 20.60 \\
+San Jos\'e & weekly & 14 & 0.2092 & 22.22 & 21.11 \\
+San Jos\'e & outage & 7 & 0.1789 & 0.00 & 2.56 \\
+San Jos\'e & outage & 14 & 0.1896 & 11.11 & 2.78 \\
+Swiss & native & 7 & 0.2318 & 23.83 & 13.38 \\
+Swiss & native & 14 & 0.2318 & 23.43 & 14.46 \\
+Swiss & weekly & 7 & 0.2590 & 24.86 & 15.73 \\
+Swiss & weekly & 14 & 0.2609 & 29.66 & 19.72 \\
+Swiss & outage & 7 & 0.2499 & 27.67 & 21.42 \\
+Swiss & outage & 14 & 0.2502 & 37.60 & 19.46 \\
+\bottomrule\end{tabular}\end{center}
+\section{Input-history sensitivity}
+These are fourteen-day forecasts only, with zero lag and fixed method parameters and alert thresholds. All four lengths, including 256 days, are retained. Common-date comparisons exclude dates unsupported by any length; availability is reported separately.
+\subsection{Original CDC: weekly sampling}
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+Method & Past days & MAE & Sens. (\%) & FPR (\%) \\ \midrule
+Raw Chronos & 28 & 0.5895 & 15.14 & 5.67 \\
+Raw Chronos & 56 & 0.6033 & 14.58 & 7.46 \\
+Raw Chronos & 112 & 0.6235 & 27.67 & 11.54 \\
+Raw Chronos & 256 & 0.6195 & 23.32 & 8.53 \\
+FGR & 28 & 0.5930 & 13.07 & 4.82 \\
+FGR & 56 & 0.5936 & 9.07 & 6.09 \\
+FGR & 112 & 0.6038 & 14.90 & 5.86 \\
+FGR & 256 & 0.5817 & 10.79 & 5.59 \\
+Kalman & 28 & 0.5362 & 15.73 & 5.66 \\
+Kalman & 56 & 0.5312 & 18.00 & 4.86 \\
+Kalman & 112 & 0.5290 & 16.74 & 4.56 \\
+Kalman & 256 & 0.5256 & 19.51 & 5.01 \\
+Utility blend & 28 & 0.5729 & 18.88 & 9.14 \\
+Utility blend & 56 & 0.5795 & 17.27 & 9.11 \\
+Utility blend & 112 & 0.5913 & 28.13 & 9.96 \\
+Utility blend & 256 & 0.5883 & 25.56 & 8.70 \\
+\bottomrule\end{tabular}\end{center}
+\subsection{San Jos\'e: weekly sampling}
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+Method & Past days & MAE & Sens. (\%) & FPR (\%) \\ \midrule
+Raw Chronos & 28 & 0.2474 & 5.56 & 17.69 \\
+Raw Chronos & 56 & 0.2430 & 50.00 & 51.79 \\
+Raw Chronos & 112 & 0.2302 & 22.22 & 37.35 \\
+Raw Chronos & 256 & 0.2033 & 66.67 & 0.00 \\
+FGR & 28 & 0.2173 & 16.67 & 13.33 \\
+FGR & 56 & 0.2120 & 16.67 & 14.02 \\
+FGR & 112 & 0.2051 & 16.67 & 4.44 \\
+FGR & 256 & 0.2092 & 22.22 & 21.11 \\
+Kalman & 28 & 0.2067 & 0.00 & 0.00 \\
+Kalman & 56 & 0.2067 & 0.00 & 0.00 \\
+Kalman & 112 & 0.2067 & 0.00 & 0.00 \\
+Kalman & 256 & 0.2067 & 0.00 & 0.00 \\
+Utility blend & 28 & 0.2123 & 33.33 & 33.59 \\
+Utility blend & 56 & 0.2098 & 55.56 & 38.80 \\
+Utility blend & 112 & 0.2075 & 44.44 & 43.93 \\
+Utility blend & 256 & 0.1947 & 66.67 & 17.01 \\
+\bottomrule\end{tabular}\end{center}
+\subsection{Swiss: weekly sampling}
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+Method & Past days & MAE & Sens. (\%) & FPR (\%) \\ \midrule
+Raw Chronos & 28 & 0.2519 & 1.11 & 0.00 \\
+Raw Chronos & 56 & 0.2573 & 2.53 & 0.00 \\
+Raw Chronos & 112 & 0.2623 & 10.22 & 3.21 \\
+Raw Chronos & 256 & 0.2459 & 4.24 & 1.07 \\
+FGR & 28 & 0.2709 & 9.54 & 6.46 \\
+FGR & 56 & 0.2681 & 4.68 & 2.71 \\
+FGR & 112 & 0.2641 & 9.61 & 4.27 \\
+FGR & 256 & 0.2614 & 13.73 & 6.75 \\
+Kalman & 28 & 0.2450 & 27.78 & 16.05 \\
+Kalman & 56 & 0.2451 & 32.10 & 16.30 \\
+Kalman & 112 & 0.2451 & 32.96 & 16.52 \\
+Kalman & 256 & 0.2451 & 32.96 & 16.52 \\
+Utility blend & 28 & 0.2449 & 23.54 & 10.43 \\
+Utility blend & 56 & 0.2458 & 29.91 & 14.37 \\
+Utility blend & 112 & 0.2460 & 28.26 & 13.95 \\
+Utility blend & 256 & 0.2429 & 31.13 & 14.70 \\
+\bottomrule\end{tabular}\end{center}
+\subsection{Oregon: weekly sampling}
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+Method & Past days & MAE & Sens. (\%) & FPR (\%) \\ \midrule
+Raw Chronos & 28 & 0.4946 & 7.54 & 5.19 \\
+Raw Chronos & 56 & 0.4847 & 12.70 & 8.97 \\
+Raw Chronos & 112 & 0.4834 & 20.42 & 12.27 \\
+Raw Chronos & 256 & 0.4848 & 19.71 & 14.82 \\
+FGR & 28 & 0.5176 & 10.65 & 7.54 \\
+FGR & 56 & 0.5047 & 8.62 & 7.71 \\
+FGR & 112 & 0.5078 & 10.13 & 8.01 \\
+FGR & 256 & 0.4858 & 10.23 & 8.72 \\
+Kalman & 28 & 0.4310 & 10.33 & 7.05 \\
+Kalman & 56 & 0.4235 & 12.44 & 6.01 \\
+Kalman & 112 & 0.4158 & 11.10 & 6.29 \\
+Kalman & 256 & 0.4145 & 11.53 & 5.98 \\
+Utility blend & 28 & 0.4742 & 12.62 & 7.47 \\
+Utility blend & 56 & 0.4609 & 15.42 & 7.40 \\
+Utility blend & 112 & 0.4533 & 18.08 & 10.04 \\
+Utility blend & 256 & 0.4556 & 20.56 & 10.18 \\
+\bottomrule\end{tabular}\end{center}
