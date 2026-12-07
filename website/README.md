@@ -4,6 +4,6 @@ Static GitHub Pages site. Serve this directory with `python3 -m http.server 8765
 
 Expected public address: https://ahiray.github.io/wastewater-fgr/
 
-The report is the user-supplied final PDF. The poster is a 24 × 36-inch draft with editable SVG source. The compact software archive replays the measles benchmark and example only; this limitation is stated on the page and in the archive.
+The report is the user-supplied final PDF. The poster is a 24 × 36-inch draft with editable SVG source. The final code-and-data archive includes measles, chickenpox and wastewater experiments, fitted correction parameters and an offline demo. Neural-model checkpoints are downloaded separately as described in its README. The legacy software.tar.gz URL serves the same final archive.
 
 GitHub Pages: select **GitHub Actions** as the source in Settings → Pages. The repository must have a plan/visibility that supports Pages. The Pages workflow deploys only this directory. Repository visibility is managed separately; do not publish research archives merely to deploy these selected assets.
