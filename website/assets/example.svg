@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 370" role="img">
+<rect width="940" height="370" fill="#eff6f6"/>
+<rect x="193" y="40" width="416" height="252" fill="#deebed"/>
+<line x1="65" y1="292.0" x2="865" y2="292.0" stroke="#cedde0"/>
+<text x="15" y="297.0" fill="#536973" font-family="Arial" font-size="16">0</text>
+<line x1="65" y1="223.42857142857144" x2="865" y2="223.42857142857144" stroke="#cedde0"/>
+<text x="15" y="228.42857142857144" fill="#536973" font-family="Arial" font-size="16">200</text>
+<line x1="65" y1="154.85714285714286" x2="865" y2="154.85714285714286" stroke="#cedde0"/>
+<text x="15" y="159.85714285714286" fill="#536973" font-family="Arial" font-size="16">400</text>
+<line x1="65" y1="86.2857142857143" x2="865" y2="86.2857142857143" stroke="#cedde0"/>
+<text x="15" y="91.2857142857143" fill="#536973" font-family="Arial" font-size="16">600</text>
+<polyline fill="none" stroke="#137c83" stroke-width="4" points="193,286.54591133408485 225,284.8420218494377 257,282.4660053849584 289,278.3827580699906 321,274.3730791015636 353,269.60338225669716 385,263.87926762721986 417,259.086423961561 449,252.1793727567615 481,249.3120597028132 513,241.41262537788714 545,240.0637285322232 577,237.5575178875652"/>
+<circle cx="65" cy="288.22857142857146" r="5" fill="#122e3b"/>
+<circle cx="97" cy="283.77142857142854" r="5" fill="#122e3b"/>
+<circle cx="129" cy="283.77142857142854" r="5" fill="#122e3b"/>
+<circle cx="161" cy="285.8285714285714" r="5" fill="#122e3b"/>
+<circle cx="609" cy="252.57142857142856" r="5" fill="#122e3b"/>
+<circle cx="641" cy="201.14285714285714" r="5" fill="#122e3b"/>
+<circle cx="673" cy="209.02857142857144" r="5" fill="#122e3b"/>
+<circle cx="705" cy="179.54285714285714" r="5" fill="#122e3b"/>
+<circle cx="737" cy="228.22857142857143" r="5" fill="#122e3b"/>
+<circle cx="769" cy="93.82857142857142" r="5" fill="#122e3b"/>
+<circle cx="801" cy="158.28571428571428" r="5" fill="#122e3b"/>
+<circle cx="833" cy="149.37142857142857" r="5" fill="#122e3b"/>
+<circle cx="865" cy="228.9142857142857" r="5" fill="#122e3b"/>
+<circle cx="193" cy="263.54285714285714" r="5" fill="none" stroke="#b96c32" stroke-width="2"/>
+<circle cx="225" cy="269.0285714285714" r="5" fill="none" stroke="#b96c32" stroke-width="2"/>
+<circle cx="257" cy="275.8857142857143" r="5" fill="none" stroke="#b96c32" stroke-width="2"/>
+<circle cx="289" cy="277.9428571428571" r="5" fill="none" stroke="#b96c32" stroke-width="2"/>
+<circle cx="321" cy="286.1714285714286" r="5" fill="none" stroke="#b96c32" stroke-width="2"/>
+<circle cx="353" cy="282.4" r="5" fill="none" stroke="#b96c32" stroke-width="2"/>
+<circle cx="385" cy="283.42857142857144" r="5" fill="none" stroke="#b96c32" stroke-width="2"/>
+<circle cx="417" cy="280.0" r="5" fill="none" stroke="#b96c32" stroke-width="2"/>
+<circle cx="449" cy="271.42857142857144" r="5" fill="none" stroke="#b96c32" stroke-width="2"/>
+<circle cx="481" cy="285.48571428571427" r="5" fill="none" stroke="#b96c32" stroke-width="2"/>
+<circle cx="513" cy="268.34285714285716" r="5" fill="none" stroke="#b96c32" stroke-width="2"/>
+<circle cx="545" cy="271.7714285714286" r="5" fill="none" stroke="#b96c32" stroke-width="2"/>
+<circle cx="577" cy="256.0" r="5" fill="none" stroke="#b96c32" stroke-width="2"/>
+<text x="65" y="318" font-family="Arial" font-size="16" fill="#536973">0</text>
+<text x="225" y="318" font-family="Arial" font-size="16" fill="#536973">5</text>
+<text x="385" y="318" font-family="Arial" font-size="16" fill="#536973">10</text>
+<text x="545" y="318" font-family="Arial" font-size="16" fill="#536973">15</text>
+<text x="705" y="318" font-family="Arial" font-size="16" fill="#536973">20</text>
+<text x="865" y="318" font-family="Arial" font-size="16" fill="#536973">25</text>
+<text x="65" y="23" font-family="Arial" font-size="17" fill="#122e3b">Reported measles cases · Connecticut, 1950</text>
+<text x="65" y="352" font-family="Arial" font-size="16" fill="#122e3b">Filled dots: visible reports</text>
+<text x="340" y="352" font-family="Arial" font-size="16" fill="#b96c32">Open dots: hidden reports</text>
+<text x="620" y="352" font-family="Arial" font-size="16" fill="#137c83">Line: joint estimate</text>
+</svg>

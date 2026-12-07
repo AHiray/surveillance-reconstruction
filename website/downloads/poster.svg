@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24in" height="36in" viewBox="0 0 1728 2592">
+<rect x="0" y="0" width="1728" height="2592" fill="#ffffff"/>
+<rect x="0" y="0" width="1728" height="16" fill="#137c83"/>
+<text x="72" y="67.78" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#137c83">GEORGIA TECH  /  CSE 8803 EPI  /  FALL 2026</text>
+<text x="72" y="156.76" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="700" fill="#122e3b">From Forecasting to Reconstruction</text>
+<text x="72" y="226.98" font-family="Arial,Helvetica,sans-serif" font-size="43" font-weight="400" fill="#122e3b">Evaluating time series foundation models</text>
+<text x="72" y="283.98" font-family="Arial,Helvetica,sans-serif" font-size="43" font-weight="400" fill="#122e3b">for epidemic surveillance</text>
+<text x="72" y="350.8" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#122e3b">Lucheng Fu  &amp;  Arnav Hiray</text>
+<text x="72" y="392.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#526973">Georgia Institute of Technology</text>
+<rect x="72" y="437" width="1584" height="180" fill="#122e3b"/>
+<text x="104" y="480.06" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#9ddbd3">THE TAKEAWAY</text>
+<text x="104" y="534.82" font-family="Arial,Helvetica,sans-serif" font-size="37" font-weight="700" fill="#ffffff">Using both sides helps reconstruct historical gaps. Filling a sparse history does not</text>
+<text x="104" y="579.22" font-family="Arial,Helvetica,sans-serif" font-size="37" font-weight="700" fill="#ffffff">necessarily improve its next forecast.</text>
+<text x="72" y="688.8" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#137c83">Two questions, two evaluations</text>
+<text x="72" y="736.22" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="400" fill="#122e3b">Can we recover a report hidden inside a historical gap? And</text>
+<text x="72" y="771.86" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="400" fill="#122e3b">does that reconstruction help a later forecast? We test these</text>
+<text x="72" y="807.5" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="400" fill="#122e3b">separately.</text>
+<text x="900" y="688.8" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#137c83">A measured target, not latent infections</text>
+<text x="900" y="736.22" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="400" fill="#122e3b">Mask observed weekly case reports to score reconstruction.</text>
+<text x="900" y="771.86" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="400" fill="#122e3b">Return to naturally sparse wastewater to evaluate future</text>
+<text x="900" y="807.5" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="400" fill="#122e3b">forecasts, not unmeasured past concentrations.</text>
+<text x="72" y="892.52" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#122e3b">METHOD  /  Predict from both sides, then use visible errors</text>
+<text x="72" y="972.7" font-family="Arial,Helvetica,sans-serif" font-size="45" font-weight="700" fill="#137c83">1</text>
+<text x="127" y="969.08" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700" fill="#122e3b">Bidirectional forecasts</text>
+<text x="72" y="1028.36" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="400" fill="#122e3b">Run frozen Chronos-Bolt Small on the left</text>
+<text x="72" y="1062.6799999999998" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="400" fill="#122e3b">prefix and reversed right suffix.</text>
+<text x="616" y="972.7" font-family="Arial,Helvetica,sans-serif" font-size="45" font-weight="700" fill="#137c83">2</text>
+<text x="671" y="969.08" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700" fill="#122e3b">Observable residuals</text>
+<text x="616" y="1028.36" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="400" fill="#122e3b">Extend each forecast to known reports on</text>
+<text x="616" y="1062.6799999999998" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="400" fill="#122e3b">the opposite side. Keep the gap hidden.</text>
+<text x="1160" y="972.7" font-family="Arial,Helvetica,sans-serif" font-size="45" font-weight="700" fill="#137c83">3</text>
+<text x="1215" y="969.08" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700" fill="#122e3b">Joint correction</text>
+<text x="1160" y="1028.36" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="400" fill="#122e3b">Use learned error correlations to adjust</text>
+<text x="1160" y="1062.6799999999998" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="400" fill="#122e3b">missing horizons, then blend the paths.</text>
+<rect x="72" y="1140" width="1584" height="100" fill="#edf5f5"/>
+<text x="100" y="1178.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#122e3b">Corrected forecast = directional median + scale x K_GO solve(K_OO, observed standardized errors)</text>
+<text x="100" y="1219.92" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="400" fill="#526973">Learn K on training reports; preserve observations. Later reports are allowed only within the reconstruction window.</text>
+<text x="72" y="1317.52" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#122e3b">RECONSTRUCTION  /  The correction helps selectively</text>
+<text x="72" y="1384.08" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700" fill="#137c83">US measles: most gains come from two directions</text>
+<text x="72" y="1429.78" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="400" fill="#526973">Long internal-gap MAE, weekly reported cases</text>
+<text x="72" y="1482.78" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#526973">Method</text>
+<text x="475" y="1482.78" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#526973">1966-67</text>
+<text x="657" y="1482.78" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#526973">1968-69</text>
+<text x="72" y="1531.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#122e3b">Forward only</text>
+<text x="475" y="1531.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#122e3b">17.01</text>
+<text x="657" y="1531.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#122e3b">7.05</text>
+<text x="72" y="1582.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#122e3b">Bidirectional</text>
+<text x="475" y="1582.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#122e3b">13.93</text>
+<text x="657" y="1582.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#122e3b">6.02</text>
+<rect x="64" y="1606" width="710" height="47" fill="#edf5f5"/>
+<text x="72" y="1633.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" fill="#122e3b">Joint correction</text>
+<text x="475" y="1633.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" fill="#122e3b">13.70</text>
+<text x="657" y="1633.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" fill="#122e3b">6.02</text>
+<text x="72" y="1684.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#122e3b">Kalman smoother</text>
+<text x="475" y="1684.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#122e3b">13.35</text>
+<text x="657" y="1684.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#122e3b">5.59</text>
+<text x="72" y="1765.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#122e3b">Joint correction has uncertain gains over bidirectional Chronos</text>
+<text x="72" y="1798.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#122e3b">on measles. Kalman leads on long gaps in both periods.</text>
+<line x1="838" y1="1360" x2="838" y2="1887" stroke="#d9e4e6" stroke-width="2"/>
+<text x="900" y="1384.08" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700" fill="#137c83">Chickenpox: transfer without refitting</text>
+<text x="900" y="1429.78" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="400" fill="#526973">2011-2014, 20 Hungarian regions; long-gap MAE</text>
+<text x="900" y="1494.64" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="400" fill="#122e3b">Bidirectional</text>
+<rect x="900" y="1512" width="492.52" height="24" fill="#9ab5bd"/>
+<text x="1480" y="1527.22" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700" fill="#122e3b">17.59</text>
+<text x="900" y="1589.64" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="400" fill="#122e3b">Joint correction</text>
+<rect x="900" y="1607" width="471.52" height="24" fill="#137c83"/>
+<text x="1480" y="1622.22" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700" fill="#122e3b">16.84</text>
+<text x="900" y="1684.64" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="400" fill="#122e3b">Kalman</text>
+<rect x="900" y="1702" width="479.91999999999996" height="24" fill="#6d7e89"/>
+<text x="1480" y="1717.22" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700" fill="#122e3b">17.14</text>
+<text x="900" y="1780.64" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="400" fill="#122e3b">Joint minus bidirectional: -0.75 cases; paired 95% interval [-1.255,</text>
+<text x="900" y="1812.3200000000002" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="400" fill="#122e3b">-0.260]. Improvement in 17 of 20 regions; the difference from Kalman</text>
+<text x="900" y="1844.0000000000002" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="400" fill="#122e3b">remains uncertain.</text>
+<rect x="72" y="1942" width="1584" height="308" fill="#edf5f5"/>
+<text x="102" y="1995.52" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#137c83">WASTEWATER  /  Raw sparse histories forecast best</text>
+<text x="102" y="2047.22" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="400" fill="#122e3b">12 new CDC sites. Same frozen forecaster, 56-day</text>
+<text x="102" y="2082.8599999999997" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="400" fill="#122e3b">histories and 14-day forecasts; 381 origins and 1,746</text>
+<text x="102" y="2118.4999999999995" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="400" fill="#122e3b">measured targets.</text>
+<text x="102" y="2181.08" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700" fill="#122e3b">Raw beats joint filling at 10 of 12 sites.</text>
+<text x="875" y="2041.78" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="400" fill="#122e3b">Raw history</text>
+<rect x="1070" y="2030" width="344.5952380952381" height="24" fill="#137c83"/>
+<text x="1500" y="2045.22" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700" fill="#122e3b">0.353</text>
+<text x="875" y="2109.78" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="400" fill="#122e3b">Joint fill</text>
+<rect x="1070" y="2098" width="368.0238095238095" height="24" fill="#9ab5bd"/>
+<text x="1500" y="2113.22" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700" fill="#122e3b">0.377</text>
+<text x="875" y="2177.78" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="400" fill="#122e3b">Linear fill</text>
+<rect x="1070" y="2166" width="388.5238095238096" height="24" fill="#9ab5bd"/>
+<text x="1500" y="2181.22" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700" fill="#122e3b">0.398</text>
+<text x="875" y="2238.2" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#526973">Forecast MAE in log10(1 + copies/L); lower is better.</text>
+<text x="72" y="2324.66" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="700" fill="#122e3b">Recovering the average is easier than locating the peak.</text>
+<text x="72" y="2372.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#122e3b">In the later measles period where Chronos gained, 82% of the MSE reduction came from gap level. Artificial masks and reported counts limit</text>
+<text x="72" y="2405.5" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#122e3b">inference about real missingness or infections. No earlier outbreak-detection benefit is established.</text>
+<line x1="72" y1="2476" x2="1656" y2="2476" stroke="#d9e4e6" stroke-width="2"/>
+<text x="72" y="2509.2" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#526973">Full methods, references and uncertainty: final report, Sections 4-6 and Tables 2-4.</text>
+<text x="72" y="2545.92" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#137c83">github.com/AHiray/wastewater-fgr</text>
+<text x="1330" y="2544.2" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#526973">POSTER DRAFT</text>
+</svg>
