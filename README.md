@@ -77,4 +77,4 @@ Sampling conditions are native reporting, weekly thinning and recurrent three-we
 The target is measured wastewater viral signal, not infections or a clinical outbreak. San José is one series from one plant; CDC is a selected cohort, not the full national database; Oregon is an additional cohort within the CDC source. Testing after inspecting outcomes is exploratory. A lower MAE does not guarantee fewer missed rises, matched alarm burden or earlier outbreak detection.
 
 The code has not been pushed or published automatically. This package does not assign an open-source license on the authors' behalf; dependency and data-provider terms remain separate. See [attribution and rights](NOTICE.md).
-# wastewater-fgr
+# surveillance-reconstruction

@@ -73,7 +73,7 @@ txt(72,2298,'Recovering the average is easier than locating the peak.',31,INK,Tr
 para(72,2351,'In the later measles period where Chronos gained, 82% of the MSE reduction came from gap level. Artificial masks and reported counts limit inference about real missingness or infections. No earlier outbreak-detection benefit is established.',1575,25)
 line(72,2476,1656,2476,'#d9e4e6')
 txt(72,2492,'Full methods, references and uncertainty: final report, Sections 4-6 and Tables 2-4.',20,GRAY)
-txt(72,2527,'github.com/AHiray/wastewater-fgr',22,TEAL,True);txt(1330,2527,'POSTER DRAFT',20,GRAY,True)
+txt(72,2527,'github.com/AHiray/surveillance-reconstruction',22,TEAL,True);txt(1330,2527,'POSTER DRAFT',20,GRAY,True)
 c.save();svg.append('</svg>');(OUT/'poster.svg').write_text('\n'.join(svg))
 # Website figure: archived example, in report coordinates
 p=json.loads((ROOT/'paper/final_study/8803_project_final_report/software/SRC/example.json').read_text());v=p['window'];hidden=p['hidden_weeks'];truth=p['hidden_truth'];joint=p['archived_joint']
