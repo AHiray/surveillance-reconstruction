@@ -17,3 +17,23 @@ nav a { padding: .8rem 0; border-top: 1px solid #dcd7ca; color: inherit; text-de
 nav small { display: block; font-size: .875rem; color: #52616b; }
 a:hover, a:focus-visible { color: #745b2d; }
 @media (max-width: 30rem) { nav { grid-template-columns: 1fr; } }
+main { max-width: 60rem; }
+.lead { font-size: 1.25rem; max-width: 43rem; }
+section { margin: 2.4rem 0; }
+section p { max-width: 47rem; }
+figure { margin: 1.25rem 0; }
+.method { display: block; width: 100%; height: auto; }
+figcaption, caption { color: #52616b; font-size: .95rem; }
+figcaption { margin-top: .7rem; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; margin: 1.4rem 0; }
+caption { text-align: left; padding-bottom: .45rem; }
+th, td { padding: .6rem; text-align: right; border-bottom: 1px solid #dcd7ca; }
+th:first-child { text-align: left; }
+thead { background: #f5f3ec; }
+h3 { font-size: 1.15rem; margin-bottom: .35rem; }
+.application { border-left: .25rem solid #aa915f; padding-left: 1.2rem; }
+nav { grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); }
+@media (max-width: 32rem) {
+  table { font-size: .9rem; }
+  th, td { padding: .5rem .22rem; overflow-wrap: anywhere; }
+}

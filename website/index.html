@@ -17,15 +17,38 @@
         <span><img src="assets/arnav.jpeg" alt=""> Arnav Hiray</span>
       </div>
     </header>
-    <p>How much of a missing stretch of weekly case reports can we recover from the weeks around it? We used Chronos to forecast into each gap from both sides. Where those forecasts reached known reports, we used their errors to correct the estimates inside the gap.</p>
+    <p class="lead">A missing week in a disease report leaves two clues: what happened before it and what happened next. Can a model trained to forecast the future use both clues to recover the missing count?</p>
     <section>
-      <h2>Results</h2>
-      <p>Across US measles and Hungarian chickenpox records, the method ranked first or second in mean absolute error in five of six comparisons among seven methods. On long chickenpox gaps, the correction learned from measles reduced error from 17.59 to 16.84 cases per week. In a separate wastewater experiment, forecasts were more accurate with the original sparse history at 10 of 12 sites.</p>
+      <h2>How we reconstruct a gap</h2>
+      <p>We run Chronos forward from the last report before a gap and backward from the first report after it. Each forecast continues far enough to reach known counts on the other side. If it misses those counts, we use error patterns learned from historical measles reports to adjust its estimates inside the gap. We then blend the two estimates, giving more weight to the nearer side.</p>
+      <figure>
+        <a href="assets/method.png" aria-label="Open the Connecticut reconstruction figure at full resolution"><img class="method" src="assets/method.png" width="3520" height="1320" alt="Three panels show the masked weekly measles counts, the forward and backward corrections, and the combined reconstruction."></a>
+        <figcaption>Connecticut measles, 1950. Hollow points are reports we hid for evaluation. The surrounding weeks help locate the level of the missing interval, but individual peaks are harder to recover.</figcaption>
+      </figure>
+    </section>
+    <section>
+      <h2>How close were the estimates?</h2>
+      <p>We hid recorded weekly counts in US measles and Hungarian chickenpox series and gave every method the same visible weeks. The table compares three of the seven methods on all gaps. Each number is the mean absolute error in weekly cases, averaged equally across regions. Lower is better.</p>
+      <table>
+        <caption>Reconstruction error on all gaps</caption>
+        <thead><tr><th scope="col">Dataset</th><th scope="col">Linear interpolation</th><th scope="col">Kalman smoother</th><th scope="col">Our method</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Measles, 1966–67</th><td>15.43</td><td>14.28</td><td><strong>13.76</strong></td></tr>
+          <tr><th scope="row">Measles, 1968–69</th><td>6.16</td><td><strong>5.50</strong></td><td>5.58</td></tr>
+          <tr><th scope="row">Chickenpox, 2011–14</th><td>18.21</td><td>16.58</td><td><strong>16.45</strong></td></tr>
+        </tbody>
+      </table>
+      <p>Linear interpolation had higher error in all three panels. Kalman was a closer competitor and had the lowest error on long internal gaps in both measles periods.</p>
+      <h3>What did the correction add?</h3>
+      <p>On long measles gaps in 1966–67, using both sides reduced error from 17.01 to 13.93 cases per week. Joint correction brought it to 13.70. On long chickenpox gaps, the same correction reduced error from 17.59 to 16.84 without retraining. The small chickenpox lead over Kalman was within statistical uncertainty.</p>
+    </section>
+    <section class="application">
+      <h2>Does filling gaps improve forecasts?</h2>
+      <p>We also asked Chronos to forecast the next 14 days at 12 wastewater sites. The original sparse history gave more accurate forecasts than the jointly reconstructed history at 10 sites. Recovering past measurements and predicting future ones are separate tests.</p>
     </section>
     <nav aria-label="Project downloads">
       <a href="downloads/report.pdf">Final report <small>PDF · includes proposal and milestone</small></a>
       <a href="downloads/poster.pdf">Poster <small>PDF</small></a>
-      <a href="downloads/slides.pdf">Presentation slides <small>PDF</small></a>
       <a href="downloads/software.tar.gz" download>Software and data <small>tar.gz · includes offline demo</small></a>
     </nav>
   </main>
