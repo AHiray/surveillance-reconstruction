@@ -24,3 +24,11 @@
 }
 .panel-stack svg { overflow: hidden; }
 @media (max-width: 460px) { h1 { font-size: clamp(35px, 10.5vw, 48px); } }
+.summary-table { min-width: 45rem; }
+.summary-table thead th[colspan] { text-align: center; }
+.summary-table thead th[scope="col"]:not([rowspan]) { text-align: right; }
+.summary-table tbody th { background: white; }
+.summary-table .full-method th { background: var(--soft); }
+.summary-table th[rowspan], .summary-table tbody th { position: sticky; left: 0; }
+.summary-table th[rowspan] { background: var(--ink); }
+#findings summary { cursor: pointer; }

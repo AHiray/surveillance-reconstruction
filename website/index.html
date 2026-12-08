@@ -178,79 +178,144 @@
     <p>
      We hid 25% or 50% of the recorded counts in each 26-week window. All methods saw the same remaining reports. We scored only the counts we hid and gave each region equal weight.
     </p>
-    <div aria-label="Reconstruction results" class="table-scroll" role="region" tabindex="0">
+    <div class="table-scroll" role="region" tabindex="0" aria-label="Mean absolute error (MAE) comparison">
      <table class="summary-table">
-      <caption>
-       All gaps, three of seven methods. Mean absolute error in weekly cases (lower is better).
-      </caption>
-      <thead>
-       <tr>
-        <th scope="col">
-         Dataset
-        </th>
-        <th scope="col">
-         Linear interpolation
-        </th>
-        <th scope="col">
-         Kalman smoother
-        </th>
-        <th scope="col">
-         Our method
-        </th>
-       </tr>
-      </thead>
-      <tbody>
-       <tr>
-        <th scope="row">
-         Measles, 1966&ndash;67
-        </th>
-        <td>
-         15.43
-        </td>
-        <td>
-         14.28
-        </td>
-        <td>
-         <strong>
-          13.76
-         </strong>
-        </td>
-       </tr>
-       <tr>
-        <th scope="row">
-         Measles, 1968&ndash;69
-        </th>
-        <td>
-         6.16
-        </td>
-        <td>
-         <strong>
-          5.50
-         </strong>
-        </td>
-        <td>
-         5.58
-        </td>
-       </tr>
-       <tr>
-        <th scope="row">
-         Chickenpox, 2011&ndash;14
-        </th>
-        <td>
-         18.21
-        </td>
-        <td>
-         16.58
-        </td>
-        <td>
-         <strong>
-          16.45
-         </strong>
-        </td>
-       </tr>
-      </tbody>
-     </table>
-    </div>
+     <caption>Mean absolute error (MAE) in weekly cases. Bold marks the lowest error in each column.</caption>
+     <colgroup span="1"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+     <thead><tr><th rowspan="2" scope="col">Method</th>
+     <th colspan="2" scope="colgroup">US measles, 1966–67</th>
+     <th colspan="2" scope="colgroup">US measles, 1968–69</th>
+     <th colspan="2" scope="colgroup">Hungarian chickenpox, 2011–14</th>
+     </tr><tr>
+     <th scope="col">All gaps</th><th scope="col">Long internal</th><th scope="col">All gaps</th><th scope="col">Long internal</th><th scope="col">All gaps</th><th scope="col">Long internal</th>
+     </tr></thead><tbody>
+     <tr><th scope="row">Mean imputation</th>
+     <td>15.38</td>
+     <td>14.72</td>
+     <td>5.83</td>
+     <td>5.85</td>
+     <td>18.10</td>
+     <td>18.84</td>
+     </tr>
+     <tr><th scope="row">Linear interpolation</th>
+     <td>15.43</td>
+     <td>14.01</td>
+     <td>6.16</td>
+     <td>6.45</td>
+     <td>18.21</td>
+     <td>18.37</td>
+     </tr>
+     <tr><th scope="row">PCHIP interpolation</th>
+     <td>15.92</td>
+     <td>14.52</td>
+     <td>6.28</td>
+     <td>6.62</td>
+     <td>18.66</td>
+     <td>19.54</td>
+     </tr>
+     <tr><th scope="row">Kalman smoother</th>
+     <td>14.28</td>
+     <td><strong>13.35</strong></td>
+     <td><strong>5.50</strong></td>
+     <td><strong>5.59</strong></td>
+     <td>16.58</td>
+     <td>17.14</td>
+     </tr>
+     <tr><th scope="row">Gaussian process regression</th>
+     <td>16.16</td>
+     <td>15.43</td>
+     <td>6.47</td>
+     <td>7.16</td>
+     <td>18.96</td>
+     <td>20.46</td>
+     </tr>
+     <tr><th scope="row">MOMENT</th>
+     <td>17.42</td>
+     <td>17.30</td>
+     <td>6.55</td>
+     <td>6.51</td>
+     <td>20.24</td>
+     <td>21.34</td>
+     </tr>
+     <tr class="full-method"><th scope="row">Ours (joint residual estimation)</th>
+     <td><strong>13.76</strong></td>
+     <td>13.70</td>
+     <td>5.58</td>
+     <td>6.02</td>
+     <td><strong>16.45</strong></td>
+     <td><strong>16.84</strong></td>
+     </tr>
+     </tbody></table></div>
+    <details><summary>Show root mean squared error (RMSE)</summary>
+     <div class="table-scroll" role="region" tabindex="0" aria-label="Root mean squared error (RMSE) comparison">
+     <table class="summary-table">
+     <caption>Root mean squared error (RMSE) in weekly cases. Bold marks the lowest error in each column.</caption>
+     <colgroup span="1"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+     <thead><tr><th rowspan="2" scope="col">Method</th>
+     <th colspan="2" scope="colgroup">US measles, 1966–67</th>
+     <th colspan="2" scope="colgroup">US measles, 1968–69</th>
+     <th colspan="2" scope="colgroup">Hungarian chickenpox, 2011–14</th>
+     </tr><tr>
+     <th scope="col">All gaps</th><th scope="col">Long internal</th><th scope="col">All gaps</th><th scope="col">Long internal</th><th scope="col">All gaps</th><th scope="col">Long internal</th>
+     </tr></thead><tbody>
+     <tr><th scope="row">Mean imputation</th>
+     <td>26.36</td>
+     <td>25.73</td>
+     <td>9.56</td>
+     <td>9.47</td>
+     <td>25.07</td>
+     <td>24.98</td>
+     </tr>
+     <tr><th scope="row">Linear interpolation</th>
+     <td>28.20</td>
+     <td>25.10</td>
+     <td>10.51</td>
+     <td>10.51</td>
+     <td>27.67</td>
+     <td>27.11</td>
+     </tr>
+     <tr><th scope="row">PCHIP interpolation</th>
+     <td>28.99</td>
+     <td>26.06</td>
+     <td>10.73</td>
+     <td>10.75</td>
+     <td>28.42</td>
+     <td>29.15</td>
+     </tr>
+     <tr><th scope="row">Kalman smoother</th>
+     <td>24.83</td>
+     <td><strong>23.77</strong></td>
+     <td><strong>9.22</strong></td>
+     <td><strong>9.14</strong></td>
+     <td><strong>24.09</strong></td>
+     <td><strong>23.43</strong></td>
+     </tr>
+     <tr><th scope="row">Gaussian process regression</th>
+     <td>29.78</td>
+     <td>26.63</td>
+     <td>10.96</td>
+     <td>11.41</td>
+     <td>29.58</td>
+     <td>30.67</td>
+     </tr>
+     <tr><th scope="row">MOMENT</th>
+     <td>29.94</td>
+     <td>30.21</td>
+     <td>10.68</td>
+     <td>10.60</td>
+     <td>27.93</td>
+     <td>28.32</td>
+     </tr>
+     <tr class="full-method"><th scope="row">Ours (joint residual estimation)</th>
+     <td><strong>24.72</strong></td>
+     <td>24.46</td>
+     <td>9.68</td>
+     <td>9.92</td>
+     <td>24.89</td>
+     <td>24.91</td>
+     </tr>
+     </tbody></table></div>
+    </details>
     <p>
      Across all six settings, our method had lower MAE than linear interpolation. Kalman smoothing performed best on measles gaps of eight weeks or longer with reports on both sides.
     </p>
