@@ -48,7 +48,7 @@
      for Missing Epidemic Data
     </p>
     <p class="intro">
-     A missing week in a disease report leaves two clues: what happened before it and what happened next. Can a model trained to forecast the future use both clues to recover the missing count?
+     When weekly case reports are missing, can a forecasting model use the weeks before and after the gap to estimate the missing counts? We tested this on US measles and Hungarian chickenpox reports.
     </p>
     <div class="buttons">
      <a class="button" href="downloads/report.pdf">
@@ -91,7 +91,7 @@
      Both sides of a gap help recover missing case counts.
     </h2>
     <p>
-     Most of the improvement on long measles gaps came from adding the observations after the gap. On chickenpox, a correction learned from measles reduced the error further.
+     On long measles gaps, using observations from both sides accounted for most of the improvement. On chickenpox, correcting the forecasts with a rule learned from measles reduced error further.
     </p>
    </section>
    <section class="section" id="method">
@@ -136,7 +136,7 @@
       </div>
      </div>
      <figcaption>
-      Connecticut measles, 1950. Hollow points show the reports hidden for evaluation. The estimates recover the general rise across the gap while missing some week-to-week changes.
+      Connecticut measles, 1950. Hollow points show the reports hidden for evaluation. The dark line estimates the level of the missing counts but misses several weekly fluctuations.
       <a href="assets/method.png">
        View full-size figure
       </a>
@@ -148,7 +148,7 @@
        A &middot; Forecast from Both Sides
       </h3>
       <p>
-       Forecast forward from the history before a gap and backward from the reversed history after it. Each forecast extends through the gap to all visible observations on the opposite side within the window.
+       We run Chronos-Bolt Small forward from the weeks before a gap and backward from the weeks after it. Each forecast continues past the gap to weeks with known counts.
       </p>
      </div>
      <div>
@@ -156,7 +156,7 @@
        B &middot; Correct Each Forecast
       </h3>
       <p>
-       Compare each forecast with those visible observations. Standardize the errors by the forecast spread, then use learned error relationships to infer corrections inside the gap. Correct the forward and reverse forecasts separately.
+       We check each forecast against those known counts. Errors at nearby weeks tend to be related. We learn that relationship from historical measles reports and use it to adjust each forecast inside the gap. The Chronos model weights stay fixed.
       </p>
      </div>
      <div>
@@ -164,19 +164,10 @@
        C &middot; Blend the Corrected Predictions
       </h3>
       <p>
-       Only after correction, combine the two estimates for each missing date. Favor the forward estimate near the left boundary and the reverse estimate near the right. The weights depend on position, not confidence. Preserve observed values.
+       For each missing week, we give more weight to the estimate from the nearer side. Halfway across the gap, the two estimates get equal weight. Reported counts stay as recorded.
       </p>
      </div>
     </div>
-    <p class="note">
-     <strong>
-      Component comparison:
-     </strong>
-     &ldquo;Bidirectional Chronos&rdquo; blends uncorrected forecasts. &ldquo;Bidirectional Chronos + Joint Correction&rdquo; is the full method. Both directions are part of our reconstruction procedure; the comparison isolates what residual correction adds.
-    </p>
-    <p class="note">
-     Reconstruction is retrospective and may use observations after a historical gap. In the forecasting experiment, every input is available by the forecast origin. Naturally missing observations have no known target to score and are not treated as zeros.
-    </p>
    </section>
    <section class="section" id="findings">
     <div class="sectionhead">
@@ -185,12 +176,12 @@
      </h2>
     </div>
     <p>
-     We hid recorded weekly counts in US measles and Hungarian chickenpox series and gave every method the same visible weeks. The table compares three of the seven methods on all gaps. Each number is the mean absolute error in weekly cases, averaged equally across regions. Lower is better.
+     We hid 25% or 50% of the recorded counts in each 26-week window. All methods saw the same remaining reports. We scored only the counts we hid and gave each region equal weight.
     </p>
     <div aria-label="Reconstruction results" class="table-scroll" role="region" tabindex="0">
      <table class="summary-table">
       <caption>
-       Reconstruction error on all gaps
+       All gaps, three of seven methods. Mean absolute error in weekly cases (lower is better).
       </caption>
       <thead>
        <tr>
@@ -261,7 +252,7 @@
      </table>
     </div>
     <p>
-     Linear interpolation had higher error in all three panels. Kalman was a closer competitor and had the lowest error on long internal gaps in both measles periods.
+     Our method had lower error than linear interpolation in all three comparisons. Kalman had the lowest error on long internal gaps in both measles periods. These gaps span at least eight weeks and have reports on both sides.
     </p>
     <div class="result-pair">
      <article>
@@ -269,7 +260,7 @@
        What did the correction add?
       </h3>
       <p>
-       On long measles gaps in 1966&ndash;67, using both sides reduced error from 17.01 to 13.93 cases per week. Joint correction brought it to 13.70. On long chickenpox gaps, the same correction reduced error from 17.59 to 16.84 without retraining. The small chickenpox lead over Kalman was within statistical uncertainty.
+       On long measles gaps in 1966&ndash;67, error fell from 17.01 cases per week with forward forecasts alone to 13.93 with both directions. Correction brought it to 13.70, a small and uncertain gain. On long chickenpox gaps, the measles correction reduced error from 17.59 to 16.84 without retraining. Its lead over Kalman on those gaps was too small to establish a clear difference.
       </p>
      </article>
      <article>
@@ -277,7 +268,7 @@
        Does filling gaps improve forecasts?
       </h3>
       <p>
-       We also asked Chronos to forecast the next 14 days at 12 wastewater sites. The original sparse history gave more accurate forecasts than the jointly reconstructed history at 10 sites. Recovering past measurements and predicting future ones are separate tests.
+       At 12 CDC wastewater sites, we used a separate correction fitted to daily measurements. We then asked Chronos to forecast the next 14 days using only data available at the time. At 10 sites, it forecast more accurately when we left the sampling gaps in place.
       </p>
      </article>
     </div>
