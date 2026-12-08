@@ -1,56 +1,326 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
+ <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Reconstructing missing weeks in measles and chickenpox reports with a pretrained forecasting model.">
-  <title>From Forecasting to Reconstruction: Adapting Pretrained Forecasting Models for Missing Epidemic Data</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main>
-    <header>
-      <p class="course">Georgia Institute of Technology · CSE 8803 EPI</p>
-      <h1>From Forecasting to Reconstruction<span>: Adapting Pretrained Forecasting Models for Missing Epidemic Data</span></h1>
-      <div class="authors">
-        <span><img src="assets/lucheng.jpeg" alt=""> Lucheng Fu</span>
-        <span><img src="assets/arnav.jpeg" alt=""> Arnav Hiray</span>
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta content="A Georgia Tech study of bidirectional time-series reconstruction and its value for epidemic surveillance." name="description">
+  <title>
+   From Forecasting to Reconstruction: Adapting Pretrained Forecasting Models for Missing Epidemic Data
+  </title>
+  <link href="style.css" rel="stylesheet">
+ </head>
+ <body>
+  <a class="skip" href="#main">
+   Skip to content
+  </a>
+  <header class="nav">
+   <a class="wordmark" href="#">
+    Epidemic time series
+    <span>
+     Georgia Tech &middot; CSE 8803 EPI
+    </span>
+   </a>
+   <nav aria-label="Main navigation">
+    <a href="#method">
+     Method
+    </a>
+    <a href="#findings">
+     Results
+    </a>
+    <a href="#resources">
+     Resources
+    </a>
+   </nav>
+  </header>
+  <main id="main">
+   <section class="hero">
+    <div class="eyebrow">
+     CSE 8803 EPI &middot; Fall 2026
+    </div>
+    <h1>
+     From Forecasting
+     <br>
+     to Reconstruction:
+    </h1>
+    <p class="subtitle">
+     Adapting Pretrained Forecasting Models
+     <br class="desktop">
+     for Missing Epidemic Data
+    </p>
+    <p class="intro">
+     A missing week in a disease report leaves two clues: what happened before it and what happened next. Can a model trained to forecast the future use both clues to recover the missing count?
+    </p>
+    <div class="buttons">
+     <a class="button" href="downloads/report.pdf">
+      Read the paper
+     </a>
+     <a class="button light" href="downloads/poster.pdf">
+      View poster
+     </a>
+    </div>
+    <div class="authors">
+     <div>
+      <img alt="Lucheng Fu" src="assets/lucheng.jpeg">
+      <span>
+       <strong>
+        Lucheng Fu
+       </strong>
+       <small>
+        Georgia Institute of Technology
+       </small>
+      </span>
+     </div>
+     <div>
+      <img alt="Arnav Hiray" src="assets/arnav.jpeg">
+      <span>
+       <strong>
+        Arnav Hiray
+       </strong>
+       <small>
+        Georgia Institute of Technology
+       </small>
+      </span>
+     </div>
+    </div>
+   </section>
+   <section class="takeaway">
+    <span class="eyebrow">
+     The central finding
+    </span>
+    <h2>
+     Both sides of a gap help recover missing case counts.
+    </h2>
+    <p>
+     Most of the improvement on long measles gaps came from adding the observations after the gap. On chickenpox, a correction learned from measles reduced the error further.
+    </p>
+   </section>
+   <section class="section" id="method">
+    <div class="sectionhead">
+     <span class="eyebrow">
+      The Method
+     </span>
+     <h2>
+      Bidirectional Reconstruction
+      <br>
+      with Joint Residual Correction
+     </h2>
+    </div>
+    <figure>
+     <a aria-label="Open the full reconstruction diagram" class="wide-figure" href="assets/method.png">
+      <img alt="Three stages of reconstructing a missing block in the 1950 Connecticut measles reports." height="1320" src="assets/method.png" width="3520">
+     </a>
+     <div class="panel-stack">
+      <div>
+       <strong>
+        Forecast from both sides
+       </strong>
+       <svg aria-label="Reported and withheld weekly counts." role="img" viewBox="0 52 275 321">
+        <image height="396" href="assets/method.png" width="1056">
+       </svg>
       </div>
-    </header>
-    <p class="lead">A missing week in a disease report leaves two clues: what happened before it and what happened next. Can a model trained to forecast the future use both clues to recover the missing count?</p>
-    <section>
-      <h2>How we reconstruct a gap</h2>
-      <p>We run Chronos forward from the last report before a gap and backward from the first report after it. Each forecast continues far enough to reach known counts on the other side. If it misses those counts, we use error patterns learned from historical measles reports to adjust its estimates inside the gap. We then blend the two estimates, giving more weight to the nearer side.</p>
-      <figure>
-        <a href="assets/method.png" aria-label="Open the Connecticut reconstruction figure at full resolution"><img class="method" src="assets/method.png" width="3520" height="1320" alt="Three panels show the masked weekly measles counts, the forward and backward corrections, and the combined reconstruction."></a>
-        <figcaption>Connecticut measles, 1950. Hollow points are reports we hid for evaluation. The surrounding weeks help locate the level of the missing interval, but individual peaks are harder to recover.</figcaption>
-      </figure>
-    </section>
-    <section>
-      <h2>How close were the estimates?</h2>
-      <p>We hid recorded weekly counts in US measles and Hungarian chickenpox series and gave every method the same visible weeks. The table compares three of the seven methods on all gaps. Each number is the mean absolute error in weekly cases, averaged equally across regions. Lower is better.</p>
-      <table>
-        <caption>Reconstruction error on all gaps</caption>
-        <thead><tr><th scope="col">Dataset</th><th scope="col">Linear interpolation</th><th scope="col">Kalman smoother</th><th scope="col">Our method</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Measles, 1966–67</th><td>15.43</td><td>14.28</td><td><strong>13.76</strong></td></tr>
-          <tr><th scope="row">Measles, 1968–69</th><td>6.16</td><td><strong>5.50</strong></td><td>5.58</td></tr>
-          <tr><th scope="row">Chickenpox, 2011–14</th><td>18.21</td><td>16.58</td><td><strong>16.45</strong></td></tr>
-        </tbody>
-      </table>
-      <p>Linear interpolation had higher error in all three panels. Kalman was a closer competitor and had the lowest error on long internal gaps in both measles periods.</p>
-      <h3>What did the correction add?</h3>
-      <p>On long measles gaps in 1966–67, using both sides reduced error from 17.01 to 13.93 cases per week. Joint correction brought it to 13.70. On long chickenpox gaps, the same correction reduced error from 17.59 to 16.84 without retraining. The small chickenpox lead over Kalman was within statistical uncertainty.</p>
-    </section>
-    <section class="application">
-      <h2>Does filling gaps improve forecasts?</h2>
-      <p>We also asked Chronos to forecast the next 14 days at 12 wastewater sites. The original sparse history gave more accurate forecasts than the jointly reconstructed history at 10 sites. Recovering past measurements and predicting future ones are separate tests.</p>
-    </section>
-    <nav aria-label="Project downloads">
-      <a href="downloads/report.pdf">Final report <small>PDF · includes proposal and milestone</small></a>
-      <a href="downloads/poster.pdf">Poster <small>PDF</small></a>
-      <a href="downloads/software.tar.gz" download>Software and data <small>tar.gz · includes offline demo</small></a>
-    </nav>
+      <div>
+       <strong>
+        Correct each forecast
+       </strong>
+       <svg aria-label="Forward and backward forecasts before and after correction." role="img" viewBox="290 51 415 322">
+        <image height="396" href="assets/method.png" width="1056">
+       </svg>
+      </div>
+      <div>
+       <strong>
+        Blend the corrected predictions
+       </strong>
+       <svg aria-label="The combined estimate and the withheld counts." role="img" viewBox="716 52 340 321">
+        <image height="396" href="assets/method.png" width="1056">
+       </svg>
+      </div>
+     </div>
+     <figcaption>
+      Connecticut measles, 1950. Hollow points show the reports hidden for evaluation. The estimates recover the general rise across the gap while missing some week-to-week changes.
+      <a href="assets/method.png">
+       View full-size figure
+      </a>
+     </figcaption>
+    </figure>
+    <div class="method">
+     <div>
+      <h3>
+       A &middot; Forecast from Both Sides
+      </h3>
+      <p>
+       Forecast forward from the history before a gap and backward from the reversed history after it. Each forecast extends through the gap to all visible observations on the opposite side within the window.
+      </p>
+     </div>
+     <div>
+      <h3>
+       B &middot; Correct Each Forecast
+      </h3>
+      <p>
+       Compare each forecast with those visible observations. Standardize the errors by the forecast spread, then use learned error relationships to infer corrections inside the gap. Correct the forward and reverse forecasts separately.
+      </p>
+     </div>
+     <div>
+      <h3>
+       C &middot; Blend the Corrected Predictions
+      </h3>
+      <p>
+       Only after correction, combine the two estimates for each missing date. Favor the forward estimate near the left boundary and the reverse estimate near the right. The weights depend on position, not confidence. Preserve observed values.
+      </p>
+     </div>
+    </div>
+    <p class="note">
+     <strong>
+      Component comparison:
+     </strong>
+     &ldquo;Bidirectional Chronos&rdquo; blends uncorrected forecasts. &ldquo;Bidirectional Chronos + Joint Correction&rdquo; is the full method. Both directions are part of our reconstruction procedure; the comparison isolates what residual correction adds.
+    </p>
+    <p class="note">
+     Reconstruction is retrospective and may use observations after a historical gap. In the forecasting experiment, every input is available by the forecast origin. Naturally missing observations have no known target to score and are not treated as zeros.
+    </p>
+   </section>
+   <section class="section" id="findings">
+    <div class="sectionhead">
+     <h2>
+      How close were the estimates?
+     </h2>
+    </div>
+    <p>
+     We hid recorded weekly counts in US measles and Hungarian chickenpox series and gave every method the same visible weeks. The table compares three of the seven methods on all gaps. Each number is the mean absolute error in weekly cases, averaged equally across regions. Lower is better.
+    </p>
+    <div aria-label="Reconstruction results" class="table-scroll" role="region" tabindex="0">
+     <table class="summary-table">
+      <caption>
+       Reconstruction error on all gaps
+      </caption>
+      <thead>
+       <tr>
+        <th scope="col">
+         Dataset
+        </th>
+        <th scope="col">
+         Linear interpolation
+        </th>
+        <th scope="col">
+         Kalman smoother
+        </th>
+        <th scope="col">
+         Our method
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <th scope="row">
+         Measles, 1966&ndash;67
+        </th>
+        <td>
+         15.43
+        </td>
+        <td>
+         14.28
+        </td>
+        <td>
+         <strong>
+          13.76
+         </strong>
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         Measles, 1968&ndash;69
+        </th>
+        <td>
+         6.16
+        </td>
+        <td>
+         <strong>
+          5.50
+         </strong>
+        </td>
+        <td>
+         5.58
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         Chickenpox, 2011&ndash;14
+        </th>
+        <td>
+         18.21
+        </td>
+        <td>
+         16.58
+        </td>
+        <td>
+         <strong>
+          16.45
+         </strong>
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <p>
+     Linear interpolation had higher error in all three panels. Kalman was a closer competitor and had the lowest error on long internal gaps in both measles periods.
+    </p>
+    <div class="result-pair">
+     <article>
+      <h3>
+       What did the correction add?
+      </h3>
+      <p>
+       On long measles gaps in 1966&ndash;67, using both sides reduced error from 17.01 to 13.93 cases per week. Joint correction brought it to 13.70. On long chickenpox gaps, the same correction reduced error from 17.59 to 16.84 without retraining. The small chickenpox lead over Kalman was within statistical uncertainty.
+      </p>
+     </article>
+     <article>
+      <h3>
+       Does filling gaps improve forecasts?
+      </h3>
+      <p>
+       We also asked Chronos to forecast the next 14 days at 12 wastewater sites. The original sparse history gave more accurate forecasts than the jointly reconstructed history at 10 sites. Recovering past measurements and predicting future ones are separate tests.
+      </p>
+     </article>
+    </div>
+   </section>
+   <section class="section" id="resources">
+    <h2>
+     Project resources
+    </h2>
+    <div class="resources">
+     <a href="downloads/report.pdf">
+      <strong>
+       Final report
+      </strong>
+      <span>
+       PDF &middot; includes proposal and milestone
+      </span>
+     </a>
+     <a href="downloads/poster.pdf">
+      <strong>
+       Poster
+      </strong>
+      <span>
+       PDF
+      </span>
+     </a>
+     <a href="downloads/software.tar.gz">
+      <strong>
+       Software and data
+      </strong>
+      <span>
+       tar.gz &middot; includes offline demo
+      </span>
+     </a>
+    </div>
+   </section>
   </main>
-</body>
+  <footer>
+   <span>
+    Lucheng Fu &amp; Arnav Hiray
+   </span>
+   <span>
+    Georgia Institute of Technology &middot; CSE 8803 EPI &middot; 2026
+   </span>
+  </footer>
+ </body>
 </html>
